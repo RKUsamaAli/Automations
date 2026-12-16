@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo hospital fly-through</title>
+<meta name="claude:search" content="A scroll-driven 3D website sample: scrolling flies a camera from above a hospital building, through its front doors and along a corridor past eight department bays, each with a large screen where a product film will play, then back out to an aerial view. Night-time teal scene with lit windows, text cards for each department and a dot rail to jump between stops. Similar to Apple-style scrollytelling product pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1d19;--ink:#eef6f3;--soft:#a9c2ba;--brand:#2d6254;--mint:#5fe0b5;--glass:rgba(9,26,22,.78);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#track{position:relative;pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);z-index:5;background:linear-gradient(rgba(9,26,22,.7),transparent)}
+.logo{font:700 22px 'Space Grotesk',sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--brand);display:grid;place-items:center;font-style:normal;font-size:16px;color:var(--mint)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:var(--mint);color:#082019;font-weight:600;text-decoration:none;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.rail button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.layer{position:fixed;z-index:3;transition:opacity .5s,transform .5s;pointer-events:none}
+.layer.on{pointer-events:auto}
+.hero{left:max(5vw,16px);right:max(5vw,16px);top:22vh;max-width:640px}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero p{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:46ch}
+.cue{margin-top:28px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.cue b{width:22px;height:34px;border:2px solid var(--soft);border-radius:12px;position:relative}
+.cue b::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--mint);animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(10px);opacity:0}}
+.card{left:max(4vw,16px);bottom:6vh;width:min(420px,calc(100vw - 32px));background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px 24px;opacity:0;transform:translateY(16px)}
+.card.on{opacity:1;transform:none}
+.card small{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.card small b{color:var(--c);font-weight:600}
+.card h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px}
+.card p{margin:0 0 14px;font-size:17px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;color:var(--soft)}
+.card li{display:grid;grid-template-columns:14px 1fr;gap:8px}
+.card li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c);margin-top:7px}
+.film{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.film i{width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal;color:#082019;font-size:12px}
+.step{left:50%;top:18vh;transform:translateX(-50%);text-align:center;opacity:0}
+.step.on{opacity:1}
+.step h2{font-size:clamp(28px,4vw,44px)}
+.step p{color:var(--soft);margin:8px 0 0}
+.end{left:max(5vw,16px);right:max(5vw,16px);top:18vh;max-width:680px;opacity:0;transform:translateY(16px)}
+.end.on{opacity:1;transform:none}
+.end h1{font-size:clamp(36px,5.6vw,60px)}
+.end p{color:var(--soft);font-size:18px;margin:14px 0 24px}
+.end .row{display:flex;flex-wrap:wrap;gap:10px}
+.hero,.step,.end,.card{opacity:0}
+.hero.on{opacity:1}
+.rail{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:4px}
+.rail button{width:44px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;position:relative;padding:0}
+.rail button::before{content:'';width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.rail button.on::before{background:var(--c);transform:scale(1.5)}
+.rail button span{position:absolute;right:40px;white-space:nowrap;font-size:13px;background:var(--glass);padding:3px 9px;border-radius:6px;opacity:0;transition:.2s;pointer-events:none}
+.rail button:hover span,.rail button:focus-visible span,.rail button.on span{opacity:1}
+.scrim{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgba(9,26,22,.88) 0%,rgba(9,26,22,.55) 45%,transparent 70%);opacity:0;transition:opacity .5s}.scrim.on{opacity:1}
+@media(max-width:700px){.scrim{background:linear-gradient(rgba(9,26,22,.92) 0%,rgba(9,26,22,.75) 55%,transparent 85%)}}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--mint);z-index:6;width:0}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:var(--bg);color:var(--soft);transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+.note{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-size:13px;color:var(--soft);z-index:2;white-space:nowrap}
+@media(max-width:700px){
+ .card{bottom:12px;left:12px;width:calc(100vw - 24px);padding:16px 18px}
+ .card ul{display:none}.card p{margin-bottom:6px}
+ .rail{right:2px}.rail button span{display:none}
+ .note{display:none}.hero{top:16vh}
+}
+@media(prefers-reduced-motion:reduce){.layer,.card,.end{transition:none}.cue b::after{animation:none}}
+</style></head><body>
+<div id="load">Building the hospital…</div>
+<div class="bar" id="bar"></div><div class="scrim" id="scrim"></div>
+<header class="top">
+ <a class="logo" href="https://tranzlo.app"><i>T</i>Tranzlo</a>
+ <a class="btn" href="https://tranzlo.app">Book a demo</a>
+</header>
+<canvas id="gl" aria-label="3D hospital that the camera flies through as you scroll"></canvas>
+
+<section class="layer hero on" id="hero">
+ <h1>Walk through a hospital that runs on one system.</h1>
+ <p>Eight departments, one patient record. Scroll to step inside and see each one at work.</p>
+ <div class="cue"><b></b>Scroll to enter</div>
+</section>
+
+<section class="layer step" id="enter"><h2>Step inside</h2><p>Every department, one corridor.</p></section>
+
+<div id="cards"></div>
+
+<section class="layer end" id="end">
+ <h1>Every patient. Every department. One system.</h1>
+ <p>From the first slip to the last payslip, Tranzlo runs the whole hospital. Watch the full 9-minute film or book a demo with our team.</p>
+ <div class="row">
+  <button class="btn" type="button" id="full">&#9654; Watch the full film (9:13)</button>
+  <a class="btn ghost" href="https://tranzlo.app">Book a demo</a>
+ </div>
+</section>
+
+<nav class="rail" id="rail" aria-label="Departments"></nav>
+<div class="note">Sample design: screens show placeholders, the films go in next.</div>
+<div id="track"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+const D=[
+ {n:'Patient Care',len:'1:22',c:'#5fe0b5',h:'One patient. One record. The whole hospital.',p:['Registered once, one MR number everywhere','Appointments and a token queue','OPD notes with allergy alerts','Lab, radiology, wards, OT, physio, dialysis']},
+ {n:'Stores & Supply',len:'1:19',c:'#6ec3ff',h:'The whole hospital\u2019s stock in one place.',p:['Department demands approved in one click','Batch and expiry tracked, alerts before expiry','Purchase, gate check and quality pass','Pharmacy counter sales in minutes']},
+ {n:'Billing & Panels',len:'1:17',c:'#ff9f7a',h:'Every bill. Every panel. Every rupee.',p:['Rates set for cash and panel patients','Doctor\u2019s orders flow into the bill','Panel cover, limits and pre-approval','Claims, dues and doctor share tracked']},
+ {n:'Finance',len:'1:21',c:'#ffd166',h:'The hospital\u2019s full accounts, every day.',p:['Every bill and purchase posts itself','Cash book and bank book always ready','Withholding tax, challans and certificates','Trial balance to cash flow in one click']},
+ {n:'People',len:'1:15',c:'#c3a6ff',h:'All staff. All attendance. All pay.',p:['Duty rosters for every ward','Mobile or biometric attendance','Leave and shift swaps from the phone','Payroll with tax, EOBI, payslips, bank file']},
+ {n:'Trust & NGO',len:'1:17',c:'#ff8fb8',h:'Every donation. Every rupee. Every result.',p:['Zakat, sadqa and every fund kept apart','Donor receipts and full donor history','Grants, work plans and budget control','Beneficiary lists and donor reports']},
+ {n:'Patient Contact',len:'1:13',c:'#4fd6e6',h:'Every patient reached. Every task tracked.',p:['WhatsApp or SMS the moment they book','Reminders and follow-up dates, automatic','Online booking with OTP','Every query a case, every case a task']},
+ {n:'Documents',len:'1:15',c:'#c6e57a',h:'Every document. Every approval. Every signature.',p:['One library for every policy and SOP','Versions, approvals and read receipts','Consent signed before surgery','Licences flagged before they expire']}
+];
+const $=id=>document.getElementById(id);
+$('cards').innerHTML=D.map((d,i)=>`<section class="layer card" style="--c:${d.c}"><small><b>Department ${i+1} of 8</b><span>Film ${i+1} \u00b7 ${d.len}</span></small><h2>${d.n}</h2><p>${d.h}</p><ul>${d.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="film"><i>&#9654;</i>Playing on the screen: ${d.n} film</div></section>`).join('');
+const cards=[...document.querySelectorAll('.card')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const T=THREE,cv=$('gl');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new T.Scene();S.background=new T.Color('#0b1d19');S.fog=new T.Fog('#0b1d19',40,160);
+const cam=new T.PerspectiveCamera(55,1,.1,500);
+S.add(new T.HemisphereLight('#d7ecff','#173029',.75));
+const sun=new T.DirectionalLight('#ffe7c4',.9);sun.position.set(40,60,30);S.add(sun);
+
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...o});
+const glow=c=>new T.MeshBasicMaterial({color:c});
+const add=(g,m,x,y,z,ry=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.y=ry;S.add(o);return o};
+const box=(w,h,d,m,x,y,z)=>add(new T.BoxGeometry(w,h,d),m,x,y,z);
+const plane=(w,h,m,x,y,z,ry=0)=>add(new T.PlaneGeometry(w,h),m,x,y,z,ry);
+const tex=(w,h,draw,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();if(rx!==1||ry!==1){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry)}return t};
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+function build(){
+ // ground, road, trees
+ const ground=plane(600,600,mat('#0f2723'),0,0,-20);ground.rotation.x=-Math.PI/2;
+ const road=plane(10,600,mat('#141c1b'),0,.02,-20);road.rotation.x=-Math.PI/2;road.rotation.z=Math.PI/2;road.position.z=24;
+ const path=plane(6,14,mat('#26403a'),0,.03,12);path.rotation.x=-Math.PI/2;
+ const trunk=mat('#4a3a2c'),leaf=mat('#2f7a5a');
+ for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,r=34+rnd()*70,x=Math.cos(a)*r,z=Math.sin(a)*r-20;if(Math.abs(z-24)<8)continue;const s=.8+rnd()*1.2;
+  add(new T.CylinderGeometry(.15*s,.2*s,1.4*s,6),trunk,x,.7*s,z);add(new T.ConeGeometry(1.2*s,3.2*s,7),leaf,x,2.8*s,z)}
+ // windows texture (one bay 4 units wide, 4.5 high)
+ const win=(rx,ry)=>tex(256,288,(g,w,h)=>{g.fillStyle='#e6ece9';g.fillRect(0,0,w,h);g.fillStyle=rnd()>.35?'#ffd99a':'#2b4a55';g.fillRect(36,70,184,150);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(126,70,4,150);g.fillStyle='#cdd6d2';g.fillRect(0,250,w,10)},rx,ry);
+ // lit / dark variety by mixing two window textures per face
+ const wall=mat('#e6ece9');
+ const front=tex(1400,900,(g,w,h)=>{g.fillStyle='#e6ece9';g.fillRect(0,0,w,h);
+  for(let c=0;c<4;c++){g.fillStyle=c%2?'#ffd99a':'#2b4a55';g.fillRect(60+c*340,110,220,180)}
+  g.fillStyle='#2d6254';g.fillRect(0,400,w,90);g.fillStyle='#fff';g.font='700 64px "Space Grotesk",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('TRANZLO  HOSPITAL',w/2,447);
+  g.fillStyle='#9fd9c8';g.fillRect(450,520,500,380);g.fillStyle='#bfeee0';g.fillRect(470,540,215,360);g.fillRect(715,540,215,360);
+  for(const x of [60,1120]){g.fillStyle='#ffd99a';g.fillRect(x,560,220,180)}});
+ const roof=mat('#c9d3cf');
+ const shell=box(14,9,48,[mat('#fff',{map:win(12,2)}),mat('#fff',{map:win(12,2)}),roof,roof,mat('#fff',{map:front}),mat('#fff',{map:win(3.5,2)})],0,4.5,-20);
+ // side wing, canopy, helipad
+ box(12,6,22,[mat('#fff',{map:win(5.5,1.3)}),mat('#fff',{map:win(5.5,1.3)}),roof,roof,mat('#fff',{map:win(3,1.3)}),mat('#fff',{map:win(3,1.3)})],14,3,-14);
+ box(12,6,22,[mat('#fff',{map:win(5.5,1.3)}),mat('#fff',{map:win(5.5,1.3)}),roof,roof,mat('#fff',{map:win(3,1.3)}),mat('#fff',{map:win(3,1.3)})],-14,3,-26);
+ box(9,.35,5,mat('#2d6254'),0,4.4,6.6);for(const x of[-4,4])box(.3,4.3,.3,mat('#dfe7e3'),x,2.15,8.8);
+ const pad=add(new T.CylinderGeometry(4,4,.15,40),mat('#fff',{map:tex(256,256,(g,w,h)=>{g.fillStyle='#2b3b38';g.fillRect(0,0,w,h);g.strokeStyle='#ffd166';g.lineWidth=12;g.beginPath();g.arc(128,128,100,0,7);g.stroke();g.fillStyle='#fff';g.font='700 140px Space Grotesk,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('H',128,138)})}),0,9.08,-30);
+ // interior: room box seen from inside
+ const inner=box(13.6,4.4,47.6,[mat('#eef2f0',{side:T.BackSide}),mat('#eef2f0',{side:T.BackSide}),mat('#f7f9f8',{side:T.BackSide}),mat('#d9e1de',{side:T.BackSide}),mat('#eef2f0',{side:T.BackSide}),mat('#eef2f0',{side:T.BackSide})],0,2.2,-20);
+ const fl=plane(3,47,mat('#c5d2cd'),0,.01,-20);fl.rotation.x=-Math.PI/2;
+ for(let z=2;z>-44;z-=4){const l=plane(3,.6,glow('#fffbe8'),0,4.38,z);l.rotation.x=Math.PI/2}
+ const inLight=new T.PointLight('#fff4dc',.8,60);inLight.position.set(0,3.8,-20);S.add(inLight);
+ // department bays
+ D.forEach((d,i)=>{const z=Z(i),s=i%2?1:-1,x=s*6.7;
+  for(const dz of[-2.6,2.6])box(3.2,4.3,.15,mat('#dfe7e3'),s*5.2,2.15,z+dz);
+  box(.25,2.7,4.7,mat('#1b2624'),x+s*.05,2.15,z);
+  d.scr=plane(4.4,2.475,new T.MeshBasicMaterial({map:filmTex(d,i),toneMapped:false}),x-s*.09,2.15,z,-s*Math.PI/2);
+  plane(4,.62,new T.MeshBasicMaterial({map:signTex(d,i),toneMapped:false}),x-s*.09,3.85,z,-s*Math.PI/2);
+  const strip=plane(3,4.8,glow(d.c),s*5.1,.03,z);strip.rotation.x=-Math.PI/2;strip.material.transparent=true;strip.material.opacity=.35;
+  box(1.6,1,.7,mat(d.c,{roughness:.6}),s*3.9,.5,z+1.7);
+  box(.9,.55,2,mat('#ffffff'),s*4.4,.45,z-1.6);box(.9,.2,.5,mat('#cfe0f0'),s*4.4,.82,z-2.3);
+  const l=new T.PointLight(d.c,.7,7);l.position.set(s*4.5,3.6,z);S.add(l);
+  // opposite wall: benches and a window
+  box(.6,.45,2.4,mat('#2d6254'),-s*6.3,.25,z);
+ });
+}
+const Z=i=>-2-i*5.3;
+function filmTex(d,i){return tex(1280,720,(g,w,h)=>{
+ g.fillStyle='#0f2420';g.fillRect(0,0,w,h);g.fillStyle='#2d6254';g.fillRect(0,0,w,64);
+ g.fillStyle='#fff';g.font='600 30px Inter,sans-serif';g.textBaseline='middle';g.fillText('Tranzlo  \u00b7  '+d.n,28,33);
+ g.fillStyle='#173a33';g.fillRect(0,64,220,h);for(let k=0;k<7;k++){g.fillStyle=k==1?d.c:'#2c544b';rr(g,24,100+k*52,172,30,6);g.fill()}
+ for(let k=0;k<6;k++){g.fillStyle='#1d3d36';rr(g,252,100+k*70,w-290,48,8);g.fill();g.fillStyle='#3b6359';rr(g,272,116+k*70,160+((k*97)%260),16,4);g.fill()}
+ g.fillStyle='rgba(8,20,17,.55)';g.fillRect(0,64,w,h);
+ g.fillStyle=d.c;g.beginPath();g.arc(w/2,h/2-20,70,0,7);g.fill();g.fillStyle='#0f2420';g.beginPath();g.moveTo(w/2-22,h/2-58);g.lineTo(w/2+38,h/2-20);g.lineTo(w/2-22,h/2+18);g.fill();
+ g.fillStyle='#fff';g.font='700 54px "Space Grotesk",sans-serif';g.textAlign='center';g.fillText(d.n,w/2,h/2+110);
+ g.fillStyle='#a9c2ba';g.font='500 28px Inter,sans-serif';g.fillText('Film '+(i+1)+'  \u00b7  '+d.len+'  \u00b7  placeholder',w/2,h/2+165)})}
+function signTex(d,i){return tex(1024,160,(g,w,h)=>{g.fillStyle='#2d6254';g.fillRect(0,0,w,h);g.fillStyle=d.c;g.fillRect(0,h-14,w,14);
+ g.fillStyle='#fff';g.font='700 76px "Space Grotesk",sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillText(d.n,w/2,h/2-4)})}
+
+// camera stops: [position, look-at]
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const K=[[V(30,22,40),V(0,3,-14)],[V(0,3,20),V(0,3,0)],[V(0,2.2,1.2),V(0,2,-12)]];
+D.forEach((d,i)=>{const s=i%2?1:-1,z=Z(i);K.push([V(s*1.6,2.15,z+2.2),V(s*6.7,2.1,z-.2)])});
+K.push([V(22,13,-72),V(0,4,-20)],[V(-34,30,-86),V(0,2,-20)]);
+const N=K.length,STOP0=3,END=N-1;
+
+const track=$('track'),pos=V(0,0,0),look=V(0,0,0),tp=V(0,0,0),tl=V(0,0,0);
+let t=0,first=true,vw=1,vh=1,lastOy=null;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function target(tt){const s=Math.min(Math.floor(tt),N-2),f=ease((tt-s-.2)/.6),a=K[s],b=K[s+1];tp.lerpVectors(a[0],b[0],f);tl.lerpVectors(a[1],b[1],f)}
+function size(){vw=innerWidth;vh=innerHeight;R.setSize(vw,vh,false);cam.aspect=vw/vh;cam.fov=vw<vh?72:52;
+ track.style.height=(N-1)*vh+vh+'px';
+ if(vw>900)cam.setViewOffset(vw,vh,-vw*.14,0,vw,vh);else lastOy=null;
+ cam.updateProjectionMatrix()}
+addEventListener('resize',size);
+
+$('rail').innerHTML=D.map((d,i)=>`<button type="button" style="--c:${d.c}" aria-label="${d.n}"><span>${d.n}</span></button>`).join('');
+const dots=[...document.querySelectorAll('.rail button')];
+dots.forEach((b,i)=>b.addEventListener('click',()=>scrollTo({top:(STOP0+i)*vh+1,behavior:reduce?'auto':'smooth'})));
+$('full').addEventListener('click',()=>{$('full').textContent='Full film plays here in the final page'});
+
+function ui(){const k=Math.round(t),near=Math.abs(t-k)<.32;
+ $('hero').classList.toggle('on',t<.35);$('enter').classList.toggle('on',k==2&&near);$('end').classList.toggle('on',t>END-.35);$('scrim').classList.toggle('on',t<.35||t>END-.35);
+ cards.forEach((c,i)=>c.classList.toggle('on',near&&k==STOP0+i));
+ dots.forEach((b,i)=>b.classList.toggle('on',k==STOP0+i));
+ $('bar').style.width=(t/(N-1)*100)+'%'}
+let last=performance.now();
+function frame(now){const dt=Math.min((now-last)/1000,.1);last=now;
+ t=Math.max(0,Math.min(N-1,scrollY/vh));target(t);
+ const a=first||reduce?1:1-Math.exp(-dt*5);pos.lerp(tp,a);look.lerp(tl,a);first=false;
+ if(vw<=900){const oy=Math.round(vh*(t<.5||t>END-.5?-.2:.16));if(oy!==lastOy){cam.setViewOffset(vw,vh,0,oy,vw,vh);cam.updateProjectionMatrix();lastOy=oy}}
+ cam.position.copy(pos);cam.lookAt(look);ui();R.render(S,cam);requestAnimationFrame(frame)}
+
+(document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>{
+ build();size();requestAnimationFrame(frame);$('load').classList.add('gone')});
+}
+</script>
+</body></html>
