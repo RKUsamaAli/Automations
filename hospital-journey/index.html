@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo patient journey</title>
+<meta name="claude:search" content="An illustrated scroll story for a hospital software product. The visitor picks single doctor, clinic or hospital; the hospital path follows one patient from the entrance to the reception desk, where she is found, registered with an MR number, booked into OPD and given a receipt and token, then follows signs to the OPD. Each step shows the matching software screen beside a flat, light 2.5D illustration that pans and zooms as you scroll, like a product scrollytelling page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--mint:#eef6f3;--mint2:#e2efe9;--line:#d3e3dc;--ink:#1f3a36;--mut:#586870;--brand:#2d6254;--amber:#a86a12;--red:#c5221f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08;font-weight:800}
+p{margin:0}
+button{font:inherit}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--mint2)}
+.top img{height:26px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #7fb8a6;outline-offset:3px}
+
+/* choose */
+.choose{min-height:100vh;padding:96px max(5vw,16px) 48px;background:linear-gradient(#eef6f3 0 62%,#fff 62%);display:flex;flex-direction:column;justify-content:center}
+.wrap{max-width:1200px;margin:0 auto;width:100%}
+.choose h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+.choose .lead{font-size:18px;color:var(--mut);max-width:56ch;margin-top:14px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.opt{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:0;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.opt:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,58,54,.1)}
+.opt .pic{height:150px;display:block;width:100%}
+.opt .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.opt b{font-size:22px;font-weight:800}
+.opt span.d{color:var(--mut);font-size:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.steps i{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--brand)}
+.opt .go{margin-top:auto;padding-top:12px;font-weight:800;color:var(--brand);font-size:15px}
+.opt .tag{position:absolute;top:14px;right:14px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mut)}
+.opt.main{border:2px solid var(--brand)}
+.opt.main .tag{background:var(--brand);color:#fff;border-color:var(--brand)}
+.opt .msg{display:none;font-size:14px;color:var(--amber);font-weight:600}
+.opt.said .msg{display:block}
+.c1{background:#f8f5fd}.c2{background:#fef4f3}.c3{background:#f1f9f5}
+
+/* journey */
+#walk{display:none;position:relative}
+#walk.open{display:block}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#f8fbfa}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chap{position:absolute;top:66px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:5px;z-index:5;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.chap span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.chap span img{width:16px;height:16px}
+.chap span.on{background:var(--brand);color:#fff}
+.chap span.soon{opacity:.55}
+.panel{position:absolute;z-index:6;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(31,58,54,.12);transition:opacity .35s,transform .35s}
+.panel.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.story{left:max(3vw,16px);bottom:4vh;width:380px;padding:20px 22px}
+.story .k{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--brand)}
+.story .k em{font-style:normal;color:var(--mut);font-weight:600}
+.story h2{font-size:28px;margin:8px 0 8px}
+.story p{color:var(--mut);font-size:15.5px}
+.story ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:7px;font-size:14.5px}
+.story li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}
+.story li::before{content:'';width:18px;height:18px;border-radius:50%;margin-top:1px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.5' fill='none' stroke='%232d6254' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.story .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.app{right:max(3vw,16px);top:calc(50% + 24px);transform:translateY(-50%);width:410px;overflow:hidden}
+.app.hide{transform:translateY(calc(-50% + 12px))}
+.bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:#f4f9f7;border-bottom:1px solid var(--mint2)}
+.bar i{width:8px;height:8px;border-radius:50%}
+.bar span{margin-left:8px;font-size:11px;font-weight:600;color:var(--mut);background:#fff;border-radius:999px;padding:2px 10px}
+.win{display:flex}
+.side{flex:0 0 40px;background:#f4f9f7;border-right:1px solid var(--mint2);display:flex;flex-direction:column;align-items:center;gap:11px;padding-top:12px}
+.side img{width:18px;height:18px;opacity:.5}.side img.on{opacity:1}
+.body{flex:1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.body h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--mint2);color:var(--brand);white-space:nowrap}
+.pill.a{background:#fbf3e4;color:var(--amber)}
+.fld{display:grid;gap:3px}
+.fld label{font-size:11px;font-weight:700;color:var(--mut)}
+.fld div{border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.fld div.hl{border-color:var(--brand);box-shadow:0 0 0 3px #e2efe9}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.ok{color:#1e8e5a;font-weight:700}
+.mr{display:flex;align-items:center;justify-content:space-between;background:var(--brand);color:#fff;border-radius:12px;padding:10px 14px}
+.mr b{font-size:22px;letter-spacing:.02em}
+.mr small{font-size:11px;opacity:.85;display:block}
+.abtn{align-self:flex-start;background:var(--brand);color:#fff;border-radius:9px;padding:7px 14px;font-weight:700;font-size:13px}
+.tbl{display:grid;gap:5px}
+.tbl div{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;background:#f6faf8;font-weight:600}
+.tbl div.me{background:#e2efe9;outline:2px solid var(--brand)}
+.tbl b{font-size:15px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat div{background:#f4f9f7;border-radius:10px;padding:8px 9px}
+.stat small{display:block;font-size:10.5px;color:var(--mut);font-weight:600}
+.stat b{font-size:18px}
+.slip{align-self:center;width:230px;background:#fff;border:1px dashed #b8cfc6;border-radius:6px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;box-shadow:0 6px 14px rgba(0,0,0,.06)}
+.slip .h{text-align:center;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px}
+.slip .tk{text-align:center;margin:8px 0;padding:6px;background:#f4f9f7;border-radius:6px;font-family:'Plus Jakarta Sans',sans-serif}
+.slip .tk b{display:block;font-size:30px;line-height:1;color:var(--brand)}
+.slip p{display:flex;justify-content:space-between}
+.card{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:linear-gradient(90deg,#fff,#f4f9f7)}
+.card .ph{width:38px;height:38px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-weight:800;color:#8a4e33}
+.card .bc{margin-left:auto;width:70px;height:26px;background:repeating-linear-gradient(90deg,#1f3a36 0 2px,#fff 2px 4px,#1f3a36 4px 5px,#fff 5px 8px)}
+.sample{position:absolute;right:max(3vw,16px);bottom:10px;font-size:12px;color:var(--mut);z-index:6}
+.prog{position:absolute;left:0;bottom:0;height:4px;background:var(--brand);z-index:7;width:0}
+.after{padding:64px max(5vw,16px);background:var(--mint)}
+.after h2{font-size:clamp(28px,4vw,40px)}
+.after p{color:var(--mut);margin-top:10px;max-width:60ch}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:24px}
+.road div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.road img{width:28px;height:28px}
+.road b{font-size:16px}
+.road span{font-size:13px;color:var(--mut)}
+.road .done{border:2px solid var(--brand)}
+.road .done span{color:var(--brand);font-weight:700}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px max(5vw,16px);font-size:14px;border-top:1px solid var(--mint2)}
+footer div{display:flex;flex-wrap:wrap;gap:18px;color:var(--brand);font-weight:600}
+
+/* scene animation */
+.leg,.arm{transform-box:fill-box;transform-origin:50% 0}
+.walk .l1,.walk .a2{animation:sw .55s ease-in-out infinite alternate}
+.walk .l2,.walk .a1{animation:sw .55s ease-in-out infinite alternate-reverse}
+.walk .bod{animation:bob .275s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+.blink{animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.35}}
+.type .kb{animation:ty .4s infinite alternate}
+@keyframes ty{to{transform:translateY(3px)}}
+
+@media(max-width:900px){
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .opt{flex-direction:row}.opt .pic{width:120px;height:auto;flex:none}
+ .choose{background:linear-gradient(#eef6f3 0 40%,#fff 40%)}
+}
+@media(max-width:760px){
+ .story{left:10px;right:10px;width:auto;bottom:10px;padding:14px 16px}
+ .story h2{font-size:21px;margin:4px 0}
+ .story p{font-size:14px}
+ .story ul{display:none}
+ .app{left:10px;right:10px;width:auto;top:auto;bottom:var(--sh,190px);transform:none;max-height:34vh;zoom:.86}
+ .app.hide{transform:translateY(12px)}
+ .app .side{display:none}
+ .body{padding:10px 12px;gap:7px;font-size:12px}
+ .sample{display:none}
+ .chap{top:60px}.chap span.soon{font-size:0;gap:0;padding:5px 7px}
+ .opt .pic{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.walk .leg,.walk .arm,.walk .bod,.blink,.type .kb{animation:none}.panel,.opt{transition:none}}
+</style></head><body>
+<header class="top">
+ <a href="#top"><img src="img/tranzlo.png" alt="Tranzlo"></a>
+ <a class="btn" href="https://www.tranzlo.com">Book a free demo</a>
+</header>
+
+<section class="choose" id="top">
+ <div class="wrap">
+  <h1>From a single doctor to a full hospital.</h1>
+  <p class="lead">Pick the place that looks like yours, then follow a patient through it and see what Tranzlo does at every step.</p>
+  <div class="opts" id="opts"></div>
+ </div>
+</section>
+
+<section id="walk" aria-label="Hospital walk-through">
+ <div class="stage">
+  <svg id="scene" role="img" aria-label="Illustration of the patient's walk from the hospital entrance to reception"></svg>
+  <nav class="chap" id="chap" aria-label="Chapters"></nav>
+  <article class="panel story" id="story" aria-live="polite"></article>
+  <aside class="panel app hide" id="app"></aside>
+  <div class="sample">Names, numbers and fees are sample data.</div>
+  <div class="prog" id="prog"></div>
+ </div>
+</section>
+
+<section class="after" id="after" hidden>
+ <div class="wrap">
+  <h2>Chapter 1 done: reception.</h2>
+  <p>Sana now has one MR number, a paid receipt and her token. The next chapters follow her into the OPD, the lab and radiology, then the back office: billing, pharmacy stock, accounts and staff.</p>
+  <div class="road" id="road"></div>
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://www.tranzlo.com">Book a free demo</a><a class="btn ghost" href="#top" id="again">Choose another place</a></div>
+ </div>
+</section>
+<footer><b>Tranzlo</b><div><span>+92 371 2359006</span><span>sales@tranzlo.com</span><a href="https://www.tranzlo.com" style="color:inherit">www.tranzlo.com</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IC={opd:'img/opd.svg',lab:'img/lab.svg',rad:'img/radiology.svg',bill:'img/bms.svg',pat:'img/patient.svg',appt:'img/appointment.svg',ims:'img/ims.svg',ipd:'img/ipd.svg',fas:'img/fas-dashboard.svg',hr:'img/employee.svg',pay:'img/payroll.svg'};
+
+/* ---------- choose screen ---------- */
+const pic=(kind,bg)=>{
+ const base=`<rect width="320" height="150" fill="${bg}"/><rect y="128" width="320" height="22" fill="#e2efe9"/>`;
+ if(kind==='doc')return `<svg class="pic" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" style="background:${bg}" aria-hidden="true">${base}
+  <rect x="96" y="54" width="128" height="74" rx="6" fill="#fff" stroke="#d3e3dc" stroke-width="2"/><rect x="108" y="66" width="42" height="62" rx="3" fill="#cfe5dc"/><rect x="162" y="66" width="50" height="30" rx="3" fill="#e6f2ee"/>
+  <rect x="88" y="40" width="144" height="18" rx="4" fill="#2d6254"/><text x="160" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">DR. CLINIC</text>
+  <circle cx="246" cy="96" r="16" fill="#b9dccd"/><rect x="244" y="104" width="4" height="24" fill="#8a6b4d"/></svg>`;
+ if(kind==='clinic')return `<svg class="pic" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" style="background:${bg}" aria-hidden="true">${base}
+  <rect x="62" y="38" width="196" height="90" rx="6" fill="#fff" stroke="#d3e3dc" stroke-width="2"/><rect x="62" y="38" width="196" height="16" rx="6" fill="#2d6254"/>
+  ${[80,128,176,224].map(x=>`<rect x="${x-8}" y="62" width="32" height="22" rx="3" fill="#cfe5dc"/>`).join('')}
+  <rect x="140" y="92" width="40" height="36" rx="3" fill="#9fd0bf"/><text x="160" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">FAMILY CLINIC</text>
+  <circle cx="40" cy="98" r="18" fill="#b9dccd"/><rect x="38" y="108" width="4" height="20" fill="#8a6b4d"/></svg>`;
+ return `<svg class="pic" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid meet" style="background:${bg}" aria-hidden="true">${base}
+  <rect x="40" y="20" width="240" height="108" rx="6" fill="#fff" stroke="#d3e3dc" stroke-width="2"/><rect x="40" y="20" width="240" height="12" rx="6" fill="#2d6254"/>
+  ${[0,1,2].map(r=>[58,96,134,172,210,248].map(x=>`<rect x="${x-8}" y="${40+r*22}" width="26" height="14" rx="2" fill="${(x+r)%3?'#cfe5dc':'#f3dfb8'}"/>`).join('')).join('')}
+  <rect x="124" y="104" width="72" height="24" rx="2" fill="#9fd0bf"/><rect x="152" y="2" width="16" height="16" rx="3" fill="#ea4335"/><rect x="158" y="5" width="4" height="10" fill="#fff"/><rect x="155" y="8" width="10" height="4" fill="#fff"/></svg>`;
+};
+const OPTS=[
+ {k:'doc',t:'Single doctor',d:'One doctor, one room. Booking, token, checkup, prescription and bill.',s:['Reception','Checkup','Prescription','Bill'],bg:'#f8f5fd',tag:'Next'},
+ {k:'clinic',t:'Clinic',d:'A few doctors with a small lab and a pharmacy counter.',s:['Reception','OPD','Lab','Pharmacy'],bg:'#fef4f3',tag:'Next'},
+ {k:'hosp',t:'Hospital',d:'Every department, from the front door to discharge.',s:['Reception','OPD','Lab','Radiology','Admission'],bg:'#f1f9f5',tag:'Start here',main:1}
+];
+$('opts').innerHTML=OPTS.map(o=>`<button class="opt${o.main?' main':''}" type="button" data-k="${o.k}">${pic(o.k,o.bg)}<span class="tag">${o.tag}</span><span class="tx"><b>${o.t}</b><span class="d">${o.d}</span><span class="steps">${o.s.map(x=>`<i>${x}</i>`).join('')}</span><span class="msg">This path comes next, once the hospital walk-through is approved.</span><span class="go">${o.main?'Start the walk-through \u2192':'See this path \u2192'}</span></span></button>`).join('');
+
+/* ---------- scene drawing ---------- */
+const sh=(c,a=-18)=>{const n=parseInt(c.slice(1),16);let r=(n>>16)+a,g=(n>>8&255)+a,b=(n&255)+a;const f=v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b)};
+function person(o){const f=o.top,lo=o.long?-58:-92;
+ return `<g class="leg l2"><rect x="-1" y="-100" width="15" height="94" rx="7" fill="${sh(o.bottom)}"/><rect x="-3" y="-10" width="24" height="10" rx="5" fill="${sh(o.shoe||'#3b3b3b',-10)}"/></g>
+ <g class="bod"><g class="arm a2"><rect x="-2" y="-172" width="14" height="80" rx="7" fill="${sh(f)}"/><circle cx="5" cy="-92" r="7" fill="${sh(o.skin,-8)}"/></g></g>
+ <g class="leg l1"><rect x="-13" y="-100" width="15" height="94" rx="7" fill="${o.bottom}"/><rect x="-15" y="-10" width="24" height="10" rx="5" fill="${o.shoe||'#3b3b3b'}"/></g>
+ <g class="bod">
+  <path d="M-24,-180 Q0,-190 24,-180 Q30,-130 ${o.long?33:27},${lo} L${o.long?-33:-27},${lo} Q-30,-130 -24,-180Z" fill="${f}"/>
+  ${o.coat?`<path d="M-24,-180 Q0,-190 24,-180 Q30,-130 30,-64 L-30,-64 Q-30,-130 -24,-180Z" fill="#fff" stroke="#dfe8e4"/><rect x="2" y="-176" width="3" height="110" fill="#e6eeea"/>`:''}
+  <rect x="-6" y="-196" width="12" height="16" fill="${sh(o.skin,-10)}"/>
+  <circle cx="2" cy="-210" r="21" fill="${o.skin}"/>
+  ${o.scarf?`<path d="M-22,-206 Q-24,-236 2,-236 Q24,-236 22,-214 Q14,-226 -2,-224 Q-10,-212 -14,-190 Q-6,-180 20,-178 Q28,-150 12,-128 Q-26,-150 -28,-180Z" fill="${o.scarf}"/>`
+   :`<path d="M-19,-212 Q-22,-236 4,-234 Q24,-232 22,-216 Q8,-224 -4,-218 Q-10,-206 -12,-196 Q-22,-200 -19,-212Z" fill="${o.hair}"/>${o.bun?`<circle cx="-18" cy="-222" r="9" fill="${o.hair}"/>`:''}`}
+  ${o.cap?`<path d="M-16,-226 Q2,-240 20,-226 L18,-218 L-14,-218Z" fill="#fff" stroke="#dfe8e4"/>`:''}
+  <circle cx="13" cy="-212" r="2.2" fill="#2a2a2a"/><path d="M12,-200 q4,2 7,-1" stroke="#9b5a45" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g class="arm a1"><rect x="-10" y="-172" width="14" height="80" rx="7" fill="${f}"/><circle cx="-3" cy="-92" r="7" fill="${o.skin}"/></g>
+  ${o.hold?`<g id="${o.hold}" opacity="0"><rect x="-6" y="-104" width="20" height="28" rx="2" fill="#fff" stroke="#c9d8d2"/><rect x="-2" y="-98" width="12" height="2" fill="#9fb3ab"/><rect x="-2" y="-93" width="9" height="2" fill="#9fb3ab"/></g>`:''}
+ </g>`}
+function sitter(o){return `<g transform="translate(${o.x},${o.y}) scale(${o.s||1})">
+  <rect x="-6" y="-94" width="46" height="16" rx="8" fill="${o.bottom}"/><rect x="28" y="-90" width="15" height="84" rx="7" fill="${o.bottom}"/><rect x="26" y="-10" width="26" height="10" rx="5" fill="#3b3b3b"/>
+  <path d="M-22,-176 Q0,-186 22,-176 Q26,-130 22,-86 L-22,-86 Q-26,-130 -22,-176Z" fill="${o.top}"/>
+  <rect x="-5" y="-192" width="12" height="16" fill="${sh(o.skin,-10)}"/><circle cx="2" cy="-206" r="20" fill="${o.skin}"/>
+  <path d="M-18,-210 Q-20,-232 4,-230 Q22,-228 20,-214 Q8,-220 -4,-214 Q-10,-202 -11,-194 Q-20,-198 -18,-210Z" fill="${o.hair}"/>
+  <circle cx="12" cy="-208" r="2.1" fill="#2a2a2a"/>
+  <rect x="-2" y="-168" width="14" height="66" rx="7" fill="${sh(o.top)}" transform="rotate(-30 5 -168)"/></g>`}
+const plant=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22,0 L-26,-46 L26,-46 L22,0Z" fill="#e8d9c0"/><rect x="-28" y="-52" width="56" height="8" rx="3" fill="#dccaa9"/>${[[-18,-90,22],[12,-104,26],[0,-130,24],[-24,-120,18],[22,-74,18]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="${r*.6}" ry="${r}" fill="${b<-100?'#6fae94':'#8cc2ab'}" transform="rotate(${a} ${a} ${b})"/>`).join('')}</g>`;
+const tree=(x,s=1)=>`<g transform="translate(${x},760) scale(${s})"><rect x="-6" y="-120" width="12" height="120" fill="#a08566"/><circle cx="0" cy="-160" r="58" fill="#b9dccd"/><circle cx="-30" cy="-130" r="38" fill="#a7d1bf"/><circle cx="34" cy="-128" r="34" fill="#c6e3d6"/></g>`;
+const chair=(x)=>`<g transform="translate(${x},760)"><rect x="-26" y="-74" width="52" height="10" rx="4" fill="#7fb8a6"/><rect x="18" y="-140" width="10" height="72" rx="4" fill="#7fb8a6"/><rect x="-22" y="-66" width="5" height="66" fill="#9aa9a4"/><rect x="16" y="-66" width="5" height="66" fill="#9aa9a4"/></g>`;
+const door=(x,lab,icon,room)=>`<g transform="translate(${x},0)"><rect x="-70" y="440" width="140" height="320" fill="#d9e9e2"/><rect x="-70" y="440" width="140" height="320" fill="none" stroke="#b7d0c6" stroke-width="6"/><rect x="-60" y="452" width="120" height="300" fill="url(#deep)"/>
+ <rect x="-90" y="372" width="180" height="52" rx="10" fill="#fff" stroke="#d3e3dc" stroke-width="2"/><image href="${icon}" x="-78" y="382" width="32" height="32"/><text x="-38" y="405" font-size="19" font-weight="800" fill="#1f3a36">${lab}</text><text x="-38" y="420" font-size="11" font-weight="600" fill="#586870">${room}</text></g>`;
+
+function scene(){
+ const W=4600;
+ const P={skin:'#e5b08c',scarf:'#c9a3d9',top:'#7d6bb5',bottom:'#5b4b8f',shoe:'#6b4b3b',long:1,hold:'hand'};
+ return `<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f0eb"/><stop offset="1" stop-color="#f8fbfa"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7ebe4"/><stop offset=".5" stop-color="#bfe0d4"/><stop offset="1" stop-color="#d7ebe4"/></linearGradient>
+ <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe5dc"/><stop offset="1" stop-color="#eef6f3"/></linearGradient>
+ <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c7a69"/><stop offset="1" stop-color="#2d6254"/></linearGradient>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1f3a36" flood-opacity=".12"/></filter>
+ </defs>
+ <g id="world" font-family="Plus Jakarta Sans, sans-serif">
+ <rect x="-2000" y="-600" width="${W+4000}" height="1360" fill="url(#sky)"/>
+ <circle cx="420" cy="110" r="60" fill="#fff6e2"/>
+ ${[[-300,380],[-140,300],[20,420],[120,330],[1330,0]].map(([x,h],i)=>i<4?`<rect x="${x}" y="${760-h}" width="140" height="${h}" fill="#dcebe5"/>${[0,1,2,3,4,5].map(r=>`<rect x="${x+20}" y="${790-h+r*48}" width="100" height="14" fill="#e9f3ef"/>`).join('')}`:'').join('')}
+ ${tree(40,1.1)}${tree(-200,.9)}
+ <!-- pavement -->
+ <rect x="-2000" y="760" width="${W+4000}" height="400" fill="#e6ece9"/>
+ <rect x="-2000" y="760" width="1330" height="12" fill="#d5dfdb"/>
+ ${Array.from({length:40},(_,i)=>`<rect x="${-2000+i*120}" y="772" width="2" height="128" fill="#dbe3df"/>`).join('')}
+ <!-- car -->
+ <g transform="translate(-60,760)"><path d="M-110,-30 Q-112,-62 -80,-66 L-40,-100 Q-20,-112 30,-110 L70,-110 Q92,-108 104,-70 L120,-64 Q134,-60 132,-30Z" fill="#7aa7c7"/><path d="M-34,-94 L-2,-104 L28,-104 L28,-70 L-58,-68Z" fill="#dff0f8"/><path d="M38,-104 L66,-104 Q80,-102 88,-72 L38,-70Z" fill="#dff0f8"/><circle cx="-66" cy="-26" r="24" fill="#34433f"/><circle cx="-66" cy="-26" r="10" fill="#c9d3cf"/><circle cx="88" cy="-26" r="24" fill="#34433f"/><circle cx="88" cy="-26" r="10" fill="#c9d3cf"/></g>
+ <!-- hospital facade -->
+ <g filter="url(#soft)"><rect x="260" y="150" width="1070" height="610" fill="#fff"/></g>
+ <rect x="260" y="150" width="1070" height="24" fill="#2d6254"/>
+ ${[0,1].map(r=>[330,470,1010,1150].concat(r?[]:[610,750,890]).map(x=>`<rect x="${x}" y="${210+r*130}" width="100" height="84" rx="4" fill="url(#glass)" stroke="#c4d9d1" stroke-width="4"/><rect x="${x+48}" y="${210+r*130}" width="4" height="84" fill="#c4d9d1"/>`).join('')).join('')}
+ <rect x="560" y="352" width="470" height="70" rx="12" fill="#2d6254"/><image href="${IC.opd}" x="580" y="364" width="46" height="46"/><text x="642" y="400" font-size="34" font-weight="800" fill="#fff">City Care Hospital</text>
+ <!-- entrance -->
+ <rect x="600" y="500" width="320" height="22" rx="4" fill="#2d6254"/><rect x="612" y="522" width="8" height="238" fill="#c4d9d1"/><rect x="900" y="522" width="8" height="238" fill="#c4d9d1"/>
+ <rect x="630" y="536" width="260" height="224" fill="#cfe5dc"/>
+ <rect x="630" y="536" width="260" height="224" fill="url(#deep)" opacity=".7"/>
+ <g id="doorL"><rect x="630" y="536" width="130" height="224" fill="url(#glass)" opacity=".92" stroke="#9fc2b5" stroke-width="4"/><rect x="742" y="610" width="6" height="60" rx="3" fill="#9fc2b5"/></g>
+ <g id="doorR"><rect x="760" y="536" width="130" height="224" fill="url(#glass)" opacity=".92" stroke="#9fc2b5" stroke-width="4"/><rect x="772" y="610" width="6" height="60" rx="3" fill="#9fc2b5"/></g>
+ <text x="760" y="516" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">MAIN ENTRANCE</text>
+ ${plant(560,760,1.2)}${plant(960,760,1.2)}
+ <rect x="1060" y="560" width="200" height="200" fill="#f4f9f7" stroke="#c4d9d1" stroke-width="4"/><rect x="1050" y="520" width="220" height="34" rx="6" fill="#c5221f"/><text x="1160" y="543" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">EMERGENCY</text>
+ <!-- interior -->
+ <rect x="1330" y="0" width="${W-1330}" height="760" fill="#f4f9f7"/>
+ <rect x="1330" y="0" width="${W-1330}" height="70" fill="#fff"/>
+ ${Array.from({length:14},(_,i)=>`<rect x="${1420+i*230}" y="62" width="120" height="10" rx="4" fill="#fff8e6" stroke="#efe3c4"/>`).join('')}
+ <rect x="1330" y="580" width="${W-1330}" height="180" fill="#e2efe9"/><rect x="1330" y="580" width="${W-1330}" height="6" fill="#d3e3dc"/>
+ <rect x="1330" y="760" width="${W-1330}" height="400" fill="#eaf1ee"/>
+ ${Array.from({length:28},(_,i)=>`<rect x="${1330+i*120}" y="760" width="2" height="160" fill="#dce6e2"/>`).join('')}
+ <rect x="1300" y="0" width="40" height="760" fill="#d3e3dc"/>
+ <!-- inside entrance -->
+ <rect x="1380" y="440" width="150" height="320" fill="url(#glass)" stroke="#9fc2b5" stroke-width="5"/><rect x="1450" y="440" width="5" height="320" fill="#9fc2b5"/>
+ <rect x="1380" y="754" width="150" height="10" rx="4" fill="#2d6254" opacity=".6"/>
+ <!-- waiting bench -->
+ ${chair(1620)}${chair(1680)}${sitter({x:1622,y:760,s:.92,skin:'#c99a78',hair:'#d9d9d9',top:'#8a9fb0',bottom:'#55616b'})}
+ ${plant(1760,760,1)}
+ <!-- reception -->
+ <g filter="url(#soft)"><rect x="1700" y="150" width="520" height="78" rx="16" fill="#fff"/></g>
+ <image href="${IC.pat}" x="1724" y="166" width="46" height="46"/><text x="1784" y="196" font-size="30" font-weight="800" fill="#1f3a36">Reception</text><text x="1786" y="217" font-size="15" font-weight="600" fill="#586870">Registration · Appointments · Tokens</text>
+ <circle cx="2330" cy="200" r="34" fill="#fff" stroke="#d3e3dc" stroke-width="5"/><path d="M2330,178 V200 L2346,210" stroke="#1f3a36" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <rect x="2000" y="290" width="300" height="12" rx="4" fill="#e8d9c0"/>${[2020,2060,2100,2140,2220].map((x,i)=>`<rect x="${x}" y="${250-i%2*10}" width="28" height="${40+i%2*10}" rx="3" fill="${['#b7d6ca','#f3dfb8','#cfc2e6','#b7d6ca','#f6cfc5'][i]}"/>`).join('')}
+ <g id="rec" class="type" transform="translate(2150,640) scale(-1,1)">
+  <path d="M-26,-12 Q-30,-70 -22,-100 Q0,-110 22,-100 Q30,-70 26,-12Z" fill="#2d6254"/>
+  <rect x="-6" y="-116" width="12" height="16" fill="#b9805f"/><circle cx="2" cy="-130" r="21" fill="#c98f6b"/>
+  <path d="M-20,-134 Q-22,-156 4,-154 Q24,-152 22,-136 Q8,-144 -4,-138 Q-10,-126 -12,-116 Q-22,-120 -20,-134Z" fill="#2b2220"/><circle cx="-18" cy="-142" r="9" fill="#2b2220"/>
+  <circle cx="13" cy="-132" r="2.2" fill="#2a2a2a"/>
+  <g class="kb"><rect x="2" y="-92" width="44" height="13" rx="6" fill="#246052"/><circle cx="46" cy="-86" r="7" fill="#c98f6b"/></g>
+ </g>
+ <rect x="2040" y="446" width="120" height="84" rx="8" fill="#1f3a36"/><rect x="2047" y="453" width="106" height="70" rx="4" fill="url(#scr)"/>
+ <rect x="2056" y="462" width="40" height="6" rx="3" fill="#bfe0d4"/><rect x="2056" y="474" width="86" height="5" rx="2" fill="#5f9b8a"/><rect x="2056" y="484" width="70" height="5" rx="2" fill="#5f9b8a"/><rect x="2056" y="494" width="78" height="5" rx="2" fill="#5f9b8a"/><rect x="2104" y="506" width="40" height="10" rx="3" fill="#8fd0bb" class="blink"/>
+ <rect x="2094" y="530" width="12" height="18" fill="#9aa9a4"/><rect x="2076" y="544" width="48" height="6" rx="3" fill="#9aa9a4"/>
+ <g id="rcpt" opacity="0"><rect x="1950" y="476" width="34" height="62" rx="2" fill="#fff" stroke="#c9d8d2"/><rect x="1956" y="486" width="22" height="3" fill="#9fb3ab"/><rect x="1956" y="494" width="16" height="3" fill="#9fb3ab"/><text x="1967" y="520" text-anchor="middle" font-size="14" font-weight="800" fill="#2d6254">14</text></g>
+ <rect x="1936" y="520" width="62" height="30" rx="6" fill="#dfe7e3"/><rect x="1944" y="518" width="46" height="5" rx="2" fill="#8a9a94"/>
+ <g id="pcard" opacity="0"><rect x="2208" y="508" width="52" height="34" rx="4" fill="#fff" stroke="#9fc2b5" stroke-width="2"/><rect x="2208" y="508" width="52" height="9" rx="3" fill="#2d6254"/><rect x="2214" y="524" width="22" height="3" fill="#9fb3ab"/><rect x="2214" y="531" width="30" height="3" fill="#9fb3ab"/></g>
+ <rect x="2196" y="530" width="76" height="22" rx="6" fill="#cfd9d5"/>
+ <rect x="1900" y="550" width="400" height="18" rx="6" fill="#cfe5dc"/>
+ <rect x="1910" y="566" width="380" height="194" rx="4" fill="#2d6254"/><rect x="1910" y="566" width="380" height="14" fill="#245246"/>
+ <rect x="1930" y="600" width="340" height="2" fill="#3f7666"/><text x="2100" y="680" text-anchor="middle" font-size="22" font-weight="800" fill="#bfe0d4">RECEPTION</text>
+ <!-- sign board + corridor -->
+ ${chair(2480)}${chair(2540)}${sitter({x:2482,y:760,s:.94,skin:'#e0ac8a',hair:'#3a2a22',top:'#e39a7a',bottom:'#455a64'})}
+ <g filter="url(#soft)"><rect x="2620" y="110" width="660" height="296" rx="18" fill="#fff"/></g>
+ <rect x="2620" y="110" width="660" height="50" rx="18" fill="#2d6254"/><rect x="2620" y="140" width="660" height="20" fill="#2d6254"/>
+ <text x="2950" y="144" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Departments</text>
+ <rect x="2940" y="80" width="6" height="30" fill="#9aa9a4"/><rect x="2954" y="80" width="6" height="30" fill="#9aa9a4"/>
+ ${[['OPD','opd','\u2192'],['Laboratory','lab','\u2192'],['Radiology','rad','\u2192'],['Billing','bill','\u2190'],['Pharmacy','ims','\u2190'],['Wards','ipd','\u2191']].map(([n,k,a],i)=>{const cx=2650+(i%2)*320,cy=178+Math.floor(i/2)*72;return `<g id="sg${i}"><rect x="${cx}" y="${cy}" width="300" height="60" rx="12" fill="${i==0?'#e2efe9':'#f6faf8'}" ${i==0?'stroke="#2d6254" stroke-width="3"':''}/><image href="${IC[k]}" x="${cx+12}" y="${cy+12}" width="36" height="36"/><text x="${cx+60}" y="${cy+38}" font-size="22" font-weight="700" fill="#1f3a36">${n}</text><text x="${cx+280}" y="${cy+40}" text-anchor="end" font-size="30" font-weight="800" fill="#2d6254">${a}</text></g>`}).join('')}
+ ${door(3420,'OPD',IC.opd,'Rooms 1 \u2013 8')}${door(3760,'Laboratory',IC.lab,'Sample collection')}${door(4100,'Radiology',IC.rad,'X-ray \u00b7 Ultrasound')}
+ ${plant(3590,760,1)}${plant(3930,760,.9)}
+ <g transform="translate(3880,760) scale(.95)">${person({skin:'#d8a383',hair:'#2b2220',top:'#7fb8a6',bottom:'#5e9c88',shoe:'#fff',cap:1,bun:1})}</g>
+ <!-- exterior cover, fades out when the camera goes inside -->
+ <g id="cover"><rect x="1300" y="-600" width="2000" height="750" fill="#e6f1ed"/><rect x="1300" y="150" width="1500" height="610" fill="#fff"/><rect x="1300" y="150" width="1500" height="24" fill="#2d6254"/>
+ ${[0,1].map(r=>[1430,1570,1710,1850,1990,2130,2270,2410,2550].map(x=>`<rect x="${x}" y="${210+r*130}" width="100" height="84" rx="4" fill="url(#glass)" stroke="#c4d9d1" stroke-width="4"/><rect x="${x+48}" y="${210+r*130}" width="4" height="84" fill="#c4d9d1"/>`).join('')).join('')}
+ ${[1460,1640,1820,2000,2180,2360,2540].map(x=>`<rect x="${x}" y="500" width="110" height="160" rx="4" fill="url(#glass)" stroke="#c4d9d1" stroke-width="4"/>`).join('')}${tree(1500,1)}${tree(2300,1.15)}</g>
+ <!-- the patient -->
+ <g id="pat"><g id="pp">${person(P)}</g></g>
+ </g>`}
+$('scene').innerHTML=scene();
+
+/* ---------- story data ---------- */
+const sideIcons=a=>`<div class="side">${['pat','appt','opd','lab','rad','bill'].map(k=>`<img src="${IC[k]}" alt="" class="${k===a?'on':''}">`).join('')}</div>`;
+const win=(a,inner)=>`<div class="bar"><i style="background:#f28b82"></i><i style="background:#fbd36b"></i><i style="background:#8fd0bb"></i><span>app.tranzlo.com</span></div><div class="win">${sideIcons(a)}<div class="body">${inner}</div></div>`;
+const S=[
+ {k:'Arrival',h:'A patient walks in.',p:'Sana Tariq, 34, has had a fever for three days. It is her first visit to this hospital.',l:['Without a system: a paper slip, a long line and a new file at every desk','With Tranzlo: one record, one receipt, one token'],cam:[720,470,.85],x:500},
+ {k:'At the door',h:'The front desk is ready before she reaches it.',p:'Reception sees the whole day on one screen: who is registered, which doctors are in and how long their queues are.',l:['Every doctor\u2019s queue live at the desk','Appointments booked online show up here too'],cam:[790,560,1.3],x:700,
+  app:win('appt',`<h3>Front desk, today <span class="pill">Live</span></h3><div class="stat"><div><small>Registered</small><b>38</b></div><div><small>OPD visits</small><b>142</b></div><div><small>Doctors in</small><b>9</b></div></div><div class="tbl"><div><b>Dr.</b><span>Hamza Rafiq, General Physician</span><span class="pill">13 waiting</span></div><div><b>Dr.</b><span>Ayesha Malik, Gynae</span><span class="pill">8 waiting</span></div><div><b>Dr.</b><span>Bilal Ahmed, Child Specialist</span><span class="pill">5 waiting</span></div></div>`)},
+ {k:'Reception',h:'First, find the patient.',p:'The receptionist searches by mobile number. A returning patient comes up in seconds, so nobody is registered twice.',l:['Search by mobile, MR number, name or CNIC','Scan the patient card to open the file','No match? Register in the same screen'],cam:[1995,480,1.15],x:1830,
+  app:win('pat',`<h3>Find patient <span class="pill">Search by mobile</span></h3><div class="fld"><div class="hl">0300 123 4567 <span>\u2315</span></div></div><div class="note">No patient found with this number.</div><span class="abtn">+ Register new patient</span><div class="note" style="margin-top:4px">Returning patients open with their full history, every branch.</div>`)},
+ {k:'Registration',h:'Registered once, for life.',p:'Tranzlo gives Sana an MR number. The same number follows her to every department, every visit and every branch.',l:['MR number assigned on save','Fake or duplicate CNIC numbers are refused','Allergies and emergency contact on file','Patient card printed with barcode and QR'],cam:[1995,480,1.15],x:1830,
+  app:win('pat',`<h3>Register patient <span class="pill">New</span></h3><div class="mr"><span><small>MR number, assigned on save</small><b>MR-000124</b></span><span class="pill" style="background:#fff">Saved</span></div><div class="g2"><div class="fld"><label>Name</label><div>Sana Tariq</div></div><div class="fld"><label>Age / gender</label><div>34 \u00b7 Female</div></div><div class="fld"><label>Mobile</label><div>0300 123 4567</div></div><div class="fld"><label>CNIC</label><div>35202-\u2022\u2022\u2022\u2022\u2022\u2022\u2022-4 <span class="ok">\u2713</span></div></div></div><div class="fld"><label>Allergies</label><div>Penicillin</div></div><div class="card"><span class="ph">ST</span><span><b>Sana Tariq</b><br><span class="note">MR-000124 \u00b7 Patient card</span></span><span class="bc"></span></div>`)},
+ {k:'Booking',h:'Book the OPD visit.',p:'She needs a doctor. The receptionist picks one, and the fee, discount and tax fill in from the price list.',l:['The right OPD fee for every doctor, every time','Cash, card, online or credit','Panel patients are billed to their company'],cam:[1995,480,1.15],x:1830,
+  app:win('opd',`<h3>Book consultation <span class="pill">OPD</span></h3><div class="fld"><label>Patient</label><div>Sana Tariq <span class="note">MR-000124</span></div></div><div class="fld"><label>Doctor</label><div class="hl">Dr. Hamza Rafiq \u00b7 General Physician</div></div><div class="g2"><div class="fld"><label>Fee (from price list)</label><div>1,500</div></div><div class="fld"><label>Payment</label><div>Cash</div></div></div><div class="g2"><div class="fld"><label>Discount</label><div>0</div></div><div class="fld"><label>Total</label><div><b>1,500</b></div></div></div><span class="abtn">Save &amp; print</span>`)},
+ {k:'Receipt & token',h:'One click: receipt and token.',p:'Her receipt prints with her token number, and her visit is already in Dr. Hamza\u2019s OPD queue.',l:['Token numbers per doctor, reset every day','The visit appears on the doctor\u2019s screen at once','The bill posts to accounts and doctor share by itself'],cam:[1990,500,1.25],x:1860,
+  app:win('bill',`<div class="slip"><div class="h">City Care Hospital</div><p><span>Receipt</span><span>OPD-2026-08812</span></p><p><span>MR</span><span>MR-000124</span></p><p><span>Patient</span><span>Sana Tariq</span></p><p><span>Doctor</span><span>Dr. Hamza Rafiq</span></p><div class="tk"><small>Your token</small><b>14</b></div><p><span>Paid (cash)</span><span>1,500</span></p></div><h3 style="margin-top:2px">Dr. Hamza Rafiq \u00b7 OPD queue</h3><div class="tbl"><div><b>12</b><span>In consultation</span><span class="pill">Now</span></div><div><b>13</b><span>Waiting</span><span></span></div><div class="me"><b>14</b><span>Sana Tariq</span><span class="pill a">Just added</span></div></div>`)},
+ {k:'Directions',h:'Which way to the doctor?',p:'Signs show every department. Her receipt names her doctor, so she heads straight to the OPD.',l:['The same MR number in OPD, lab, radiology and pharmacy','No new file and no new slip at any desk','Whatever the doctor orders lands in her file'],cam:[2960,420,1.05],x:2920,my:330,mApp:0,
+  app:win('pat',`<h3>Sana Tariq <span class="pill">MR-000124</span></h3><div class="tbl"><div><b>\u2713</b><span>Registered</span><span class="note">09:41</span></div><div><b>\u2713</b><span>OPD booked, paid</span><span class="note">09:43</span></div><div class="me"><b>14</b><span>Waiting for Dr. Hamza</span><span class="pill">OPD</span></div><div><b>\u2022</b><span>Lab, radiology, pharmacy</span><span class="note">if ordered</span></div></div>`)},
+ {k:'On to the OPD',h:'Next: the OPD.',p:'She walks to the OPD to wait for token 14. Chapter 2 follows her into the waiting area and the doctor\u2019s checkup.',l:[],end:1,cam:[3330,470,1.1],x:3360}
+];
+const N=S.length;
+const CH=[['Reception','pat',1],['OPD','opd'],['Laboratory','lab'],['Radiology','rad'],['Pharmacy','ims'],['Admission','ipd'],['Billing','bill']];
+$('chap').innerHTML=CH.map(([n,k,on])=>`<span class="${on?'on':'soon'}"><img src="${IC[k]}" alt="">${n}</span>`).join('');
+$('road').innerHTML=CH.map(([n,k,on])=>`<div class="${on?'done':''}"><img src="${IC[k]}" alt=""><b>${n}</b><span>${on?'Done':'Coming next'}</span></div>`).join('')+[['Accounts','fas'],['Staff & payroll','hr']].map(([n,k])=>`<div><img src="${IC[k]}" alt=""><b>${n}</b><span>Back office film</span></div>`).join('');
+
+/* ---------- motion ---------- */
+const walk=$('walk'),world=document.getElementById('world'),pat=$('pat'),pp=$('pp'),story=$('story'),app=$('app');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const my=d=>d.my??d.cam[1]*.4+690*.6;
+let vw=innerWidth,vh=innerHeight,shown=-1,px=S[0].x,cam=[...S[0].cam,my(S[0])];
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function size(){vw=innerWidth;vh=innerHeight;walk.style.height=(N*vh)+'px';$('scene').setAttribute('viewBox',`0 0 ${vw} ${vh}`)}
+function tAt(){return Math.max(0,Math.min(N-1,(scrollY-walk.offsetTop)/vh))}
+function goal(t){const s=Math.min(Math.floor(t),N-2),f=ease((t-s-.2)/.6),a=S[s],b=S[s+1],ca=[...a.cam,my(a)],cb=[...b.cam,my(b)];
+ return {c:ca.map((v,i)=>v+(cb[i]-v)*f),x:a.x+(b.x-a.x)*f}}
+function setStory(i){if(i===shown)return;shown=i;const d=S[i];
+ story.classList.add('hide');app.classList.add('hide');
+ setTimeout(()=>{
+  story.innerHTML=`<div class="k"><span>Hospital \u00b7 Step ${i+1} of ${N}</span><em>${d.k}</em></div><h2>${d.h}</h2><p>${d.p}</p>${d.l.length?`<ul>${d.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${d.end?`<div class="row"><a class="btn" href="#after" id="nx">See what comes next</a></div>`:''}`;
+  story.classList.remove('hide');
+  if(d.app&&!(vw<760&&d.mApp===0)){app.innerHTML=d.app;app.classList.remove('hide')}
+  document.documentElement.style.setProperty('--sh',(story.offsetHeight+22)+'px');
+  const nx=$('nx');if(nx)nx.onclick=e=>{e.preventDefault();$('after').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ },shown<0?0:220)}
+let last=performance.now();
+function frame(now){const dt=Math.min((now-last)/1000,.1);last=now;
+ if(walk.classList.contains('open')){
+  const t=tAt(),g=goal(t),a=reduce?1:1-Math.exp(-dt*6);
+  cam=cam.map((v,i)=>v+(g.c[i]-v)*a);const nx=px+(g.x-px)*a,moving=Math.abs(g.x-px)>3;px=nx;
+  const mob=vw<760,z=cam[2]*(vh/900)*(mob?.78:.92),fx=mob?.5:.49,fy=mob?.3:.56,cy=mob?cam[3]:cam[1];
+  world.setAttribute('transform',`translate(${vw*fx-cam[0]*z},${vh*fy-cy*z}) scale(${z})`);
+  const inside=px>790&&px<1420;
+  document.getElementById('cover').style.opacity=Math.max(0,Math.min(1,(1500-cam[0])/400));
+  pat.setAttribute('transform',`translate(${px},760)`);pat.style.opacity=inside?0:1;
+  pp.classList.toggle('walk',moving&&!reduce);
+  const open=px>480&&px<1000?1:0,dl=document.getElementById('doorL'),dr=document.getElementById('doorR');
+  dl.style.transform=`translateX(${-open*110}px)`;dr.style.transform=`translateX(${open*110}px)`;
+  document.getElementById('pcard').style.opacity=t>2.7?1:0;
+  document.getElementById('rcpt').style.opacity=t>4.6&&t<5.4?1:0;
+  document.getElementById('hand').style.opacity=t>5.4?1:0;
+  const i=Math.round(t);setStory(i);
+  $('prog').style.width=(t/(N-1)*100)+'%';
+  $('after').hidden=false;
+ }
+ requestAnimationFrame(frame)}
+['doorL','doorR'].forEach(id=>{const e=document.getElementById(id);e.style.transition='transform .6s ease'});
+
+function open(){walk.classList.add('open');size();$('after').hidden=false;
+ requestAnimationFrame(()=>scrollTo({top:walk.offsetTop,behavior:reduce?'auto':'smooth'}))}
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+ if(b.dataset.k==='hosp'){open();history.replaceState(null,'','#hospital')}else{b.classList.add('said')}}));
+$('again').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+addEventListener('resize',size);
+if(location.hash==='#hospital'){walk.classList.add('open');size();$('after').hidden=false;setTimeout(()=>scrollTo(0,walk.offsetTop),50)}
+size();requestAnimationFrame(frame);
+}
+</script>
+</body></html>
