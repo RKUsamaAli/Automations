@@ -119,8 +119,7 @@ body.rec{background:var(--bg);display:block}
 body.rec #fit{transform:none!important}
 </style></head><body>
 <div id="fit"><div id="v">
- <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"><span class="badge">HOSPITAL PROBLEM #1</span></div>
- <div class="ex" id="ex">EXAMPLE FIGURES</div>
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"></div>
 
  <!-- A: hook -->
  <section class="sc" id="sA">
@@ -286,7 +285,6 @@ function caption(t) {
 
 function render(t) {
   for (const [id, a, b] of SC) { const o = win(t, a, b, .35); const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${(1 - ez(cl((t - a) / .45))) * 40}px)`; e.style.visibility = o > 0 ? 'visible' : 'hidden'; }
-  $('ex').style.opacity = (t < 10 || (t > 57.4 && t < 68.6)) ? .75 : 0;
   // A
   $('cA1').textContent = fmt(50 * out((t - .5) / 1.4));
   $('cA2').textContent = fmt(38 * out((t - 1.6) / 1.4));
