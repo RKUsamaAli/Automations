@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo Pharmacy · full module video</title>
+<meta name="claude:search" content="Animated video, about four minutes, walking through a pharmacy software module in a clean mint and pastel style: medicines given but not billed and expired stock, re-order list with minimum and maximum, purchase order with bonus units, goods received with batch and expiry, generic grouping, sale from the doctor's prescription, drug allergy block, batch choice, FBR invoicing, sale returns, ward requisitions onto the IPD bill, expiry status, purchase return, stock adjustment with reasons and approval, sale profit and automatic accounts, item ledger and the owner's dashboard. Mobile 9:16 and desktop 16:9 layouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#1c3a33;--body:#4f5a58;--mut:#6a7472;--brand:#2f6052;--gold:#b8802a;--mint:#edf7f3;--band:#f4f8f7;--line:#e3ebe8;--bad:#b4493b;--good:#1f8a57;
+ --t-blue:#eff7ff;--b-blue:#d9e8fb;--c-blue:#3078e0;
+ --t-red:#fff4f3;--b-red:#f6dad6;--c-red:#d9483f;
+ --t-pur:#f8f5fd;--b-pur:#e6ddf6;--c-pur:#8a63c9;
+ --t-pink:#faf5f9;--b-pink:#f0dce9;--c-pink:#a2437a;
+ --t-cyan:#f0f9fd;--b-cyan:#d4ecf5;--c-cyan:#1f9cbc;
+ --t-grn:#eff9f4;--b-grn:#d3ece0;--c-grn:#1f9a5c;
+ --t-gold:#fbf8f0;--b-gold:#efe4c8;--c-gold:#b08a1f;
+ --t-cream:#fef7ec;--b-cream:#f3dfba;--c-cream:#a06818;
+ --t-ph:#fbf6ee;--b-ph:#ecdcc4;--c-ph:#8f6330}
+*{box-sizing:border-box;margin:0}
+html,body{background:#d9e4e0;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#fit{position:relative}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;overflow:hidden;transform-origin:0 0}
+#hero{position:absolute;left:0;right:0;top:0;height:500px;background:var(--mint)}
+#hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:70px}
+.top{position:absolute;left:0;right:0;top:0;height:140px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.top img{height:56px}
+.top span{font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+#lp{position:absolute;left:60px;top:170px;width:960px;z-index:4}
+#kk{font-size:30px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+#hd{font-size:78px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin-top:14px}
+#stage{position:absolute;left:60px;top:500px;width:960px;height:1040px}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.cap{position:absolute;left:70px;right:70px;top:1580px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:52px;line-height:1.2;font-weight:700;letter-spacing:-.02em;z-index:6}
+.cap>div{max-width:100%}.cap span{color:#c2ccc9}.cap span.on{color:var(--ink)}.cap span.key{color:var(--brand);font-weight:800}
+.prog{position:absolute;left:0;bottom:0;height:10px;background:var(--brand);z-index:7}
+
+/* components */
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:30px 32px;box-shadow:0 14px 34px rgba(28,58,51,.06)}
+.win{background:#fff;border:2px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(28,58,51,.08)}
+.wc{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:2px solid var(--line)}
+.wc i{width:14px;height:14px;border-radius:50%;display:block}
+.wc i:nth-child(1){background:#ef7b70}.wc i:nth-child(2){background:#f2c45a}.wc i:nth-child(3){background:#69c48a}
+.wc em{font-style:normal;margin-left:14px;font-size:22px;font-weight:600;color:var(--mut);background:var(--band);border-radius:999px;padding:6px 20px}
+.wb{display:flex}
+.side{width:78px;flex:none;border-right:2px solid var(--line);padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.side span{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.side span.on{background:var(--t-ph);outline:2px solid var(--b-ph)}
+.side img{width:34px;height:34px}
+.main{flex:1;min-width:0;padding:24px 28px 28px}
+.wt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.wt b{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.wt small{font-size:24px;font-weight:600;color:var(--mut)}
+.r{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;margin-top:12px;font-size:32px;font-weight:700;background:#fff}
+.r .n{flex:1;min-width:0}.r .n small{display:block;font-size:23px;color:var(--mut);font-weight:600;margin-top:2px}
+.r.hl{background:var(--t-ph);border-color:var(--b-ph)}
+.r.hl.on{border-color:var(--c-ph)}
+.r.red{background:var(--t-red);border-color:var(--b-red)}
+.r.redo{background:var(--t-red);border-color:var(--c-red)}
+.r.grn{background:var(--t-grn);border-color:var(--b-grn)}
+.r.cream{background:var(--t-cream);border-color:var(--b-cream)}
+.r b.bad{color:var(--bad)}
+.b{display:inline-block;font-size:21px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:7px 15px;border-radius:999px;border:2px solid var(--b-grn);color:var(--brand);background:#fff;white-space:nowrap}
+.b.red{color:var(--bad);border-color:var(--b-red);background:var(--t-red)}
+.b.gold{color:var(--c-cream);border-color:var(--b-cream);background:var(--t-cream)}
+.b.pink{color:var(--c-pink);border-color:var(--b-pink);background:var(--t-pink)}
+.b.solid{color:#fff;background:var(--brand);border-color:var(--brand)}
+.b.ok{color:var(--good);border-color:var(--b-grn);background:var(--t-grn)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:800;color:var(--brand);background:#fff;border:2px solid var(--brand);border-radius:16px;padding:14px 24px;margin-top:14px}
+.btn.press{background:var(--brand);color:#fff}
+.tile{border-radius:24px;padding:24px 26px;border:2px solid var(--line);background:#fff}
+.tile img{width:54px;height:54px;display:block}
+.tile b{display:block;font-size:34px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+.tile small{display:block;font-size:25px;color:var(--mut);font-weight:600;margin-top:4px}
+.tile.blue{background:var(--t-blue);border-color:var(--b-blue)}.tile.red{background:var(--t-red);border-color:var(--b-red)}.tile.pur{background:var(--t-pur);border-color:var(--b-pur)}.tile.pink{background:var(--t-pink);border-color:var(--b-pink)}.tile.cyan{background:var(--t-cyan);border-color:var(--b-cyan)}.tile.grn{background:var(--t-grn);border-color:var(--b-grn)}.tile.gold{background:var(--t-gold);border-color:var(--b-gold)}.tile.cream{background:var(--t-cream);border-color:var(--b-cream)}
+.kick{font-size:22px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.kpis div{background:var(--band);border-radius:18px;padding:16px 20px}
+.kpis small{display:block;font-size:22px;color:var(--mut);font-weight:700}.kpis b{font-size:40px;font-weight:800}
+.kpis .g b{color:var(--good)}.kpis .o b{color:var(--c-cream)}.kpis .rd b{color:var(--bad)}
+.seg{display:flex;background:var(--band);border-radius:16px;padding:6px;gap:6px;margin-top:14px}
+.seg span{flex:1;text-align:center;font-size:27px;font-weight:700;color:var(--mut);padding:12px 0;border-radius:12px}
+.seg span.on{background:#fff;color:var(--brand);font-weight:800;box-shadow:0 2px 8px rgba(28,58,51,.12)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--t-cream);color:var(--c-cream);display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.pt{display:flex;align-items:center;gap:18px;margin-top:6px}.pt b{display:block;font-size:34px}.pt span{font-size:24px;color:var(--mut);font-weight:600}
+.sw{width:72px;height:40px;border-radius:999px;background:#d6dfdc;position:relative;display:inline-block;vertical-align:middle;margin-right:12px}
+.sw::after{content:'';position:absolute;left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;transition:none}
+.sw.on{background:var(--brand)}.sw.on::after{left:37px}
+
+/* hook */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat{border-radius:28px;padding:30px 32px;border:2px solid var(--b-blue);background:var(--t-blue)}
+.stat img{width:56px;height:56px}
+.stat small{display:block;font-size:30px;font-weight:700;color:var(--mut);margin-top:12px}
+.stat b{display:block;font-size:150px;line-height:1;font-weight:800;letter-spacing:-.05em;margin-top:6px}
+.stat.bad{background:var(--t-red);border-color:var(--b-red)}.stat.bad b{color:var(--bad)}
+.alert{align-self:center;display:inline-flex;align-items:center;gap:16px;font-size:42px;font-weight:800;color:var(--bad);background:var(--t-red);border:2px solid var(--b-red);border-radius:999px;padding:16px 34px}
+.alert.ok{color:var(--good);background:var(--t-grn);border-color:var(--b-grn)}
+.big{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.x{color:var(--bad);font-weight:800;font-size:32px;margin-top:10px}
+.v{color:var(--brand);font-weight:800;font-size:32px;margin-top:10px}
+/* ask list */
+.ask{display:flex;align-items:center;gap:24px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:30px 30px}
+.ask i{font-style:normal;width:68px;height:68px;border-radius:50%;background:#fae9cf;color:#a06818;display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.ask p{flex:1;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.ask p small{display:block;font-size:27px;font-weight:600;color:var(--mut);margin-top:6px;letter-spacing:0}
+/* steps */
+.idc{align-self:flex-start;font-size:46px;font-weight:800;color:var(--brand);background:var(--mint);border:2px solid var(--b-grn);border-radius:20px;padding:12px 28px}
+.stp{display:flex;align-items:center;gap:22px;border-radius:24px;padding:18px 24px;border:2px solid var(--line);background:#fff;font-size:38px;font-weight:800;color:#9aa6a3}
+.stp .ic{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--band)}
+.stp .ic img{width:42px;height:42px;opacity:.45}
+.stp em{margin-left:auto;font-style:normal;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;background:#d6dfdc}
+.stp.on{color:var(--ink)}.stp.on .ic img{opacity:1}.stp.on em{background:var(--good)}
+.stp.on.c1{background:var(--t-blue);border-color:var(--b-blue)}.stp.on.c2{background:var(--t-pur);border-color:var(--b-pur)}.stp.on.c3{background:var(--t-red);border-color:var(--b-red)}.stp.on.c4{background:var(--t-grn);border-color:var(--b-grn)}.stp.on.c5{background:var(--t-cyan);border-color:var(--b-cyan)}
+.stp.on .ic{background:#fff}
+/* dropdown */
+.dd{border:2px solid var(--b-pink);border-radius:18px;overflow:hidden;margin-top:10px;background:#fff;box-shadow:0 12px 26px rgba(28,58,51,.1)}
+.dd div{font-size:30px;font-weight:700;padding:16px 24px;border-top:2px solid var(--line)}
+.dd div:first-child{border-top:0}.dd div.on{background:var(--t-pink);color:var(--c-pink);font-weight:800}
+/* receipt */
+.rc{align-self:center;width:640px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px 30px;box-shadow:0 14px 30px rgba(28,58,51,.08)}
+.rc .h{display:flex;justify-content:space-between;font-size:28px;font-weight:800;padding-bottom:10px;border-bottom:2px dashed var(--line)}
+.rc .l{display:flex;justify-content:space-between;font-size:27px;font-weight:600;color:var(--body);margin-top:10px}
+.rc .o{margin-top:10px;font-size:25px;font-weight:800;color:var(--c-pink);background:var(--t-pink);border-radius:12px;padding:8px 14px}
+.rc .t{display:flex;justify-content:space-between;font-size:30px;font-weight:800;margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
+/* tubes */
+.tubes{display:flex;gap:36px;justify-content:center;align-items:flex-end;padding:10px 0 4px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:26px;font-weight:800;color:var(--mut)}
+.tb i{display:block;width:70px;height:200px;border-radius:12px 12px 35px 35px;background:linear-gradient(#fff 0 25%,#f7d6d6 25% 100%);border:3px solid var(--line);position:relative}
+.tb i::before{content:'';position:absolute;left:-6px;right:-6px;top:-22px;height:34px;border-radius:10px;background:var(--c)}
+.lbl{border:2px dashed #c9d8d2;border-radius:18px;padding:18px 24px;font-size:26px;font-weight:700;background:#fff;position:relative;overflow:hidden;margin-top:14px;color:var(--body)}
+.bars{height:70px;margin:10px 0;background:repeating-linear-gradient(90deg,#1c3a33 0 4px,#fff 4px 8px,#1c3a33 8px 10px,#fff 10px 16px,#1c3a33 16px 22px,#fff 22px 26px)}
+.scan{position:absolute;left:0;right:0;height:6px;background:var(--c-red);box-shadow:0 0 18px var(--c-red);top:40%;opacity:0}
+/* result table */
+.th,.tr{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:10px;align-items:center}
+.th{font-size:22px;font-weight:800;color:var(--mut);padding:6px 22px 0;letter-spacing:.06em;text-transform:uppercase}
+.tr{border:2px solid var(--line);border-radius:18px;padding:16px 22px;font-size:32px;font-weight:700;margin-top:10px}
+.tr small{font-size:24px;color:var(--mut);font-weight:600}
+.tr.hi{background:var(--t-red);border-color:var(--b-red)}.tr.hi b{color:var(--bad)}
+.tr.crit{background:var(--t-red);border-color:var(--c-red)}.tr.crit b{color:var(--bad)}
+.sens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sens div{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-size:28px;font-weight:700}
+.sens b{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px}
+.sens .s b{background:var(--t-grn);color:var(--good)}.sens .rr b{background:var(--t-red);color:var(--bad)}
+/* timers */
+.tm{border:2px solid var(--line);border-radius:18px;padding:16px 22px;margin-top:12px}
+.tm .l{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700}
+.tm .l small{font-size:24px;color:var(--mut);font-weight:700}
+.tmb{height:14px;border-radius:999px;background:var(--band);margin-top:12px;overflow:hidden}
+.tmb span{display:block;height:100%;width:0;background:var(--c-grn);border-radius:999px}
+.tm.late{background:var(--t-red);border-color:var(--b-red)}.tm.late .tmb span{background:var(--c-red)}.tm.late .l b{color:var(--bad)}
+.sig{display:flex;align-items:center;gap:18px;margin-top:14px;font-size:28px;font-weight:700}
+.sig em{font-family:'Brush Script MT','Segoe Script',cursive;font-size:48px;color:var(--brand);font-style:normal}
+.sig small{display:block;font-size:22px;color:var(--mut)}
+/* lab-to-lab */
+.lf{display:flex;align-items:center;gap:14px}
+.lf .tile{flex:none;width:300px;text-align:center}.lf .tile img{margin:0 auto}
+.lf .ar{flex:1;height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lf .ar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brand)}
+/* QR + phone */
+.qrw{display:flex;gap:28px;align-items:center}
+.qrw img.q{width:200px;height:200px;flex:none;padding:12px;border:2px solid var(--line);border-radius:18px}
+.phone{width:560px;align-self:center;border:16px solid var(--ink);border-radius:60px;background:#fff;padding:36px 28px 32px;box-shadow:0 26px 50px rgba(28,58,51,.16)}
+.phone .ph{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:.12em}
+.phone h3{font-size:40px;font-weight:800;margin:6px 0 10px;letter-spacing:-.02em}
+.fld{border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-size:30px;font-weight:700;margin-top:10px}
+.fld small{display:block;font-size:20px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;align-items:center;background:var(--band);border-radius:16px;padding:16px 22px;margin-top:10px;font-size:30px;font-weight:700}
+.kv b{font-size:36px}.kv.r b{color:var(--bad)}
+/* ledger */
+.led{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;align-items:center;font-size:29px;font-weight:700;border:2px solid var(--line);border-radius:16px;padding:14px 22px;margin-top:10px}
+.led span:nth-child(n+2){text-align:right}.led.h{border:0;font-size:22px;color:var(--mut);padding:4px 22px 0;letter-spacing:.06em;text-transform:uppercase}
+/* timeline */
+.tl{position:relative;padding-left:64px}
+.tl::before{content:'';position:absolute;left:22px;top:40px;bottom:40px;width:4px;background:var(--line);border-radius:2px}
+.tl .e{position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 26px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:800}
+.tl .e::before{content:'';position:absolute;left:-54px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--dc,var(--brand));border:6px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.tl .e small{display:block;font-size:24px;color:var(--mut);font-weight:600}
+.tl .e time{font-size:30px;color:var(--brand)}
+/* dashboard */
+.dash{position:relative}
+.barsv{display:flex;align-items:flex-end;gap:14px;height:170px;margin-top:14px;padding:0 4px}
+.barsv span{flex:1;border-radius:10px 10px 4px 4px;background:#d3ece0;height:0}
+.barsv span:last-child{background:var(--brand)}
+.dot{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin-top:12px}
+.dot i{width:16px;height:16px;border-radius:50%;background:var(--c-grn)}.dot i.o{background:#e9a940}
+.float{position:absolute;right:-6px;bottom:-40px;width:330px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px 26px;box-shadow:0 20px 44px rgba(28,58,51,.14)}
+.float small{font-size:24px;font-weight:700;color:var(--mut)}
+.float b{display:block;font-size:64px;font-weight:800;letter-spacing:-.03em}
+.float b em{font-style:normal;font-size:28px;color:var(--good);margin-left:8px}
+/* CTA */
+.offer{background:var(--t-cream);border:2px solid var(--b-cream);border-radius:28px;padding:34px 38px}
+.offer .kick{color:var(--c-cream)}
+.offer h3{font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.offer p{font-size:30px;color:var(--body);margin-top:8px;line-height:1.4;font-weight:500}
+.dm{align-self:center;font-size:56px;font-weight:800;color:#fff;background:var(--brand);border-radius:28px;padding:30px 60px;box-shadow:0 18px 36px rgba(47,96,82,.25)}
+.contact{display:flex;justify-content:center;gap:34px;font-size:32px;font-weight:700;color:var(--brand)}
+
+.tile.down{background:var(--t-red);border-color:var(--b-red)}
+.tubes{margin-top:26px}
+.pills{display:flex;justify-content:center;gap:16px}.pills span{font-size:30px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:12px 28px;background:#fff}
+.dm{margin-top:10px}
+
+/* pharmacy */
+.b.ph{color:var(--c-ph);border-color:var(--b-ph);background:var(--t-ph)}
+.stp.on.c6{background:var(--t-ph);border-color:var(--b-ph)}
+.mm{display:flex;gap:14px}.mm span{font-size:26px;font-weight:700;color:var(--mut);background:var(--band);border-radius:14px;padding:8px 16px}.mm b{color:var(--ink);font-size:30px}
+.kpis.k3 b{font-size:32px}
+.tr .bon{color:var(--good)}
+.miss{color:var(--bad);font-size:26px;font-weight:700;font-style:italic}
+.gh{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-ph);margin:18px 4px 0}
+.rx{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:var(--t-ph);border:2px solid var(--b-ph);border-radius:18px;padding:14px 20px;font-size:28px;font-weight:600;color:var(--body)}.rx b{color:var(--ink)}
+.ban{margin-top:12px;background:var(--t-red);border:2px solid var(--c-red);border-radius:18px;padding:16px 22px;font-size:28px;font-weight:800;color:var(--bad);line-height:1.3}
+.dd.ph{border-color:var(--b-ph)}.dd.ph div{display:grid;grid-template-columns:1fr 1.2fr .9fr;align-items:center}.dd.ph div span:last-child{text-align:right;color:var(--mut)}
+.dd.ph div.on{background:var(--t-ph);color:var(--c-ph)}.dd.ph div.on span:last-child{color:var(--c-ph)}
+.cardr{box-shadow:0 14px 34px rgba(28,58,51,.06);padding:24px 28px}
+.lf.sm .tile{padding:16px 18px;display:flex;align-items:center;gap:14px;width:auto}.lf.sm .tile img{width:42px;height:42px;margin:0}.lf.sm .tile b{margin:0;font-size:30px}
+.float em.up{display:block;font-style:normal;font-size:24px;font-weight:800;color:var(--good);margin-top:4px}
+.sc.tight{gap:16px}
+.wb{position:relative}.wb .side{position:absolute;left:0;top:0;bottom:0;overflow:hidden}.wb .main{margin-left:78px}
+/* desktop 16:9 */
+body.land #v{width:1920px;height:1080px;background:var(--mint)}
+body.land #hero{display:none}
+body.land .top{padding:0 110px}
+body.land #lp{left:110px;top:250px;width:800px}
+body.land #hd{font-size:92px}
+body.land #stage{left:1010px;top:125px;transform:scale(.84);transform-origin:0 0}
+body.land .cap{left:110px;right:auto;width:800px;top:620px;height:300px;justify-content:flex-start;align-items:flex-start;text-align:left;font-size:48px}
+body.land .cap span{color:#b7c6c1}body.land .cap span.on{color:var(--ink)}body.land .cap span.key{color:var(--brand)}
+
+#ctl{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:600 14px system-ui;z-index:9}
+#ctl button{font:inherit;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+#ctl input{width:min(50vw,360px)}
+body.rec #ctl{display:none}
+body.rec{background:#fff;display:block}
+</style></head><body>
+<div id="fit"><div id="v">
+ <div id="hero"><svg viewBox="0 0 1080 70" preserveAspectRatio="none"><path d="M0 40 C 260 0, 520 70, 760 34 S 1000 10, 1080 26 L1080 70 L0 70 Z" fill="#fff"/></svg></div>
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"><span>Pharmacy</span></div>
+ <div id="lp"><div id="kk">Pharmacy</div><div id="hd"></div></div>
+ <div id="stage">
+
+ <!-- V1 hook -->
+ <section class="sc" id="v1">
+  <div class="stats">
+   <div class="stat" data-a=".2"><img src="img/pharmacy.svg" alt=""><small>Medicines given</small><b data-c="340" data-ca=".5">0</b></div>
+   <div class="stat" data-a="3.2" data-on="4.4" data-cls="bad"><img src="img/bms.svg" alt=""><small>Billed</small><b data-c="318" data-ca="3.4">0</b></div>
+  </div>
+  <div class="alert" data-a="4.6" data-m="pop">✕ 22 never billed</div>
+  <div class="tile cream" data-a="6.6"><div class="kick" style="color:var(--c-cream)">Expired stock · thrown this year</div><div class="big">Rs <span data-c="185000" data-ca="6.9">0</span></div><div class="x" data-a="8.8">✕ Nobody saw it coming</div></div>
+ </section>
+
+ <!-- V2 questions -->
+ <section class="sc" id="v2">
+  <div class="ask" data-a=".3"><i>1</i><p>Kaunsi dawai khatam hone wali hai?<small>Which medicine is about to run out?</small></p><span class="b red" data-a="1.8" data-m="pop">Pata nahi</span></div>
+  <div class="ask" data-a="3.3"><i>2</i><p>Kaunsa batch expire ho raha hai?<small>Which batch is about to expire?</small></p><span class="b red" data-a="4.8" data-m="pop">Pata nahi</span></div>
+  <div class="ask" data-a="6.3"><i>3</i><p>Har dawai par kitna munafa?<small>What profit does each medicine make?</small></p><span class="b red" data-a="7.8" data-m="pop">Pata nahi</span></div>
+ </section>
+
+ <!-- V3 one box -->
+ <section class="sc" id="v3">
+  <div class="idc" data-a=".6" data-m="pop">Batch PX-2207 · Exp 03/2027</div>
+  <div class="stp c1" data-a="1.4" data-on="3.4" data-cls="on"><span class="ic"><img src="img/cart.svg" alt=""></span>Ordered<em>✓</em></div>
+  <div class="stp c6" data-a="1.6" data-on="4.0" data-cls="on"><span class="ic"><img src="img/ims.svg" alt=""></span>Received<em>✓</em></div>
+  <div class="stp c2" data-a="1.8" data-on="4.6" data-cls="on"><span class="ic"><img src="img/pharmacy.svg" alt=""></span>On the shelf<em>✓</em></div>
+  <div class="stp c5" data-a="2.0" data-on="5.2" data-cls="on"><span class="ic"><img src="img/patient.svg" alt=""></span>Sold<em>✓</em></div>
+  <div class="stp c4" data-a="2.2" data-on="5.8" data-cls="on"><span class="ic"><img src="img/fas-dashboard.svg" alt=""></span>In the accounts<em>✓</em></div>
+ </section>
+
+ <!-- V4 re-order list -->
+ <section class="sc" id="v4">
+  <div class="r cardr" data-a="0" style="margin:0"><span class="n">Cap Risek 20MG<small>Stock level · Main store</small></span><span class="mm"><span>Min <b>80</b></span><span>Max <b>300</b></span></span></div>
+  <div class="win" data-a="3.8" data-url="app.tranzlo.com/inventory/reorder-list" data-act="ims"><div class="main">
+   <div class="wt"><b>Re-order list</b><span class="b gold">3 medicines</span></div>
+   <div class="r red" data-a="4.6" data-m="x"><span class="n">Tab Panadol 500MG<small>On hand 0 · Min 200</small></span><span class="b red">Out of stock</span></div>
+   <div class="r cream" data-a="5.0" data-m="x"><span class="n">Cap Augmentin 625MG<small>On hand 12 · Min 60</small></span><span class="b gold">Critical</span></div>
+   <div class="r" data-a="5.4" data-m="x"><span class="n">Cap Risek 20MG<small>On hand 48 · Min 80</small></span><span class="b ph">Re-order</span></div>
+   <div class="kpis k3" data-a="8.4"><div><small>Panadol</small><b>Order 400</b></div><div><small>Augmentin</small><b>Order 120</b></div><div><small>Risek</small><b>Order 252</b></div></div>
+  </div></div>
+ </section>
+
+ <!-- V5 purchase order + bonus -->
+ <section class="sc" id="v5">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/purchase/order" data-act="ims"><div class="main">
+   <div class="wt"><b>Purchase order</b><span class="b gold">PO-2026-0042</span></div>
+   <div class="pt"><div class="av" style="background:var(--t-blue);color:var(--c-blue)">SD</div><div><b>Sitara Distributors</b><span>Supplier</span></div></div>
+   <div class="th" style="margin-top:14px"><span>Medicine</span><span>Qty</span><span>Bonus</span></div>
+   <div class="tr" data-a=".8" data-m="x"><span>Tab Panadol 500MG</span><b>400</b><b class="bon" data-a="4.4" data-m="pop">+ 40</b></div>
+   <div class="tr" data-a="1.2" data-m="x"><span>Cap Augmentin 625MG</span><b>120</b><b class="bon" data-a="4.8" data-m="pop">+ 12</b></div>
+   <div class="tr" data-a="1.6" data-m="x"><span>Cap Risek 20MG</span><b>252</b><small>—</small></div>
+  </div></div>
+  <div class="kpis" data-a="8.0" style="margin:0"><div><small>Paid qty</small><b>772</b></div><div class="g"><small>Bonus</small><b>52</b></div><div><small>Into stock</small><b>824</b></div></div>
+  <div class="r grn" data-a="9.6" style="margin:0"><span class="n">Supplier's bill<small>Charged on paid qty only</small></span><span class="b ok">Correct</span></div>
+ </section>
+
+ <!-- V6 GRN -->
+ <section class="sc" id="v6">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/inventory/grn" data-act="ims"><div class="main">
+   <div class="wt"><b>Goods received</b><span class="b gold">GRN-118</span></div>
+   <div style="font-size:25px;font-weight:600;color:var(--mut)">Against PO-2026-0042 · Sitara Distributors</div>
+   <div class="th" style="margin-top:12px"><span>Medicine</span><span>Batch</span><span>Expiry</span></div>
+   <div class="tr" data-a=".6" data-m="x"><span>Tab Panadol 500MG</span><b>PX-2207</b><b>03/2027</b></div>
+   <div class="tr" data-a="1.0" data-m="x" data-on="3.4" data-to="6.6" data-cls="crit"><span>Cap Augmentin 625MG</span><b><span data-off="6.6" class="miss">empty</span><span data-show="6.6">AG-5531</span></b><b><span data-off="6.6" class="miss">empty</span><span data-show="6.6">11/2027</span></b></div>
+   <div class="r redo" data-a="3.8" data-off="6.6" style="padding:14px 20px"><span class="n" style="font-size:28px;color:var(--bad)">Batch and expiry are required</span><span class="b red">Not saved</span></div>
+   <div class="tr" data-a="1.4" data-m="x"><span>Cap Risek 20MG</span><b>RS-0913</b><b>06/2028</b></div>
+  </div></div>
+  <div class="card" data-a="8.6" style="padding:24px 28px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:34px">Stock in · Main store</b><span class="b ok" data-a="9.4" data-m="pop">Saved</span></div>
+   <div class="kpis"><div><small>Items</small><b>824</b></div><div><small>Batches</small><b>3</b></div><div class="g"><small>Cost</small><b>1.18 L</b></div></div>
+  </div>
+ </section>
+
+ <!-- V7 generics -->
+ <section class="sc" id="v7">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/inventory/products" data-act="ims"><div class="main">
+   <div class="wt"><b>Medicines</b><span class="b ph" data-a="3.6" data-m="pop">Group by: Generic</span></div>
+   <div data-off="4.0">
+    <div class="r"><span class="n">Tab Panadol 500MG (Paracetamol)</span></div>
+    <div class="r"><span class="n">Cap Risek 20MG (Omeprazole)</span></div>
+    <div class="r"><span class="n">Syp Calpol 120MG/5ML (Paracetamol)</span></div>
+   </div>
+   <div data-show="4.0">
+    <div class="gh" data-a="4.0">Paracetamol · 2 brands</div>
+    <div class="r" data-a="4.3" data-m="x"><span class="n">Tab Panadol 500MG<small>Stock 400</small></span><span class="b ok">In stock</span></div>
+    <div class="r" data-a="4.6" data-m="x"><span class="n">Syp Calpol 120MG/5ML<small>Stock 64</small></span><span class="b ok">In stock</span></div>
+    <div class="gh" data-a="5.0">Omeprazole · 2 brands</div>
+    <div class="r" data-a="5.3" data-m="x"><span class="n">Cap Risek 20MG<small>Stock 48</small></span><span class="b gold">Low</span></div>
+    <div class="r" data-a="5.6" data-m="x"><span class="n">Cap Omega 20MG<small>Stock 210</small></span><span class="b ok">In stock</span></div>
+   </div>
+  </div></div>
+ </section>
+
+ <!-- V8 prescription -->
+ <section class="sc" id="v8">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/sales/sale" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>Pharmacy counter</b><span class="b gold">Sale</span></div>
+   <div class="pt"><div class="av">ST</div><div><b>Sana Tariq</b><span>MR-000124</span></div></div>
+   <div class="btn" data-a="2.4" data-on="3.4" data-cls="press">↓ Load last prescription</div>
+   <div class="rx" data-a="4.0"><span>Prescribed by <b>Dr. Hamza Rafiq</b></span><span data-a="8.6" data-m="pop" class="b ph">Today 10:40</span></div>
+   <div class="r" data-a="4.6" data-m="x"><span class="n">Tab Panadol 500MG<small>× 20</small></span><b>80</b></div>
+   <div class="r" data-a="5.0" data-m="x"><span class="n">Cap Risek 20MG<small>× 14</small></span><b>420</b></div>
+   <div class="r" data-a="5.4" data-m="x"><span class="n">Syp Brufen 100MG/5ML<small>× 1</small></span><b>180</b></div>
+   <div class="kv" data-a="6.4"><span>Total</span><b>Rs 680</b></div>
+  </div></div>
+ </section>
+
+ <!-- V9 allergy -->
+ <section class="sc" id="v9">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/sales/sale" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>Sale · Sana Tariq</b><small>MR-000124</small></div>
+   <div class="r red" data-a=".4"><span class="n">Recorded allergy<small>Patient file</small></span><span class="b red">Amoxicillin</span></div>
+   <div class="r"><span class="n">Tab Panadol 500MG<small>× 20</small></span><b>80</b></div>
+   <div class="r" data-a="3.2" data-m="x" data-on="4.2" data-cls="redo" data-off="10.0"><span class="n">Cap Amoxil 500MG<small>Amoxicillin</small></span><b class="bad" data-a="4.2">✕</b></div>
+   <div class="ban" data-a="5.0" data-off="10.0">✕ Cap Amoxil clashes with the allergy: Amoxicillin. Sale not saved.</div>
+  </div></div>
+  <div class="alert" data-a="7.2" data-m="pop" data-off="10.0">✕ Sale blocked</div>
+  <div class="alert ok" data-show="10.0" data-a="10.0" data-m="pop">✓ Line removed · saved safely</div>
+ </section>
+
+ <!-- V10 batch -->
+ <section class="sc" id="v10">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/sales/sale" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>Choose batch</b><small>Tab Panadol 500MG</small></div>
+   <div class="dd ph" data-a=".6">
+    <div data-on="5.2" data-cls="on"><span>PX-2104</span><span>Exp 02/2027</span><span>60 left</span></div>
+    <div><span>PX-2207</span><span>Exp 03/2027</span><span>400 left</span></div>
+    <div><span>PX-2290</span><span>Exp 09/2027</span><span>120 left</span></div>
+   </div>
+  </div></div>
+  <div class="r grn" data-a="6.4" style="margin:0"><span class="n">Stock out · batch PX-2104<small>Only from this batch</small></span><b>− 20</b></div>
+ </section>
+
+ <!-- V11 receipt + FBR -->
+ <section class="sc tight" id="v11">
+  <div class="rc" data-a=".2" data-m="pop">
+   <div class="h"><span>City Care Pharmacy · Receipt</span><span>SL-3310</span></div>
+   <div class="l"><span>Tab Panadol 500MG × 20</span><span>80</span></div>
+   <div class="l"><span>Cap Risek 20MG × 14</span><span>420</span></div>
+   <div class="l"><span>Syp Brufen 100MG/5ML × 1</span><span>180</span></div>
+   <div class="t"><span>Total paid</span><span>Rs 680</span></div>
+   <div class="o" data-a="4.4">FBR invoice no. · 1203·2612·0042</div>
+  </div>
+  <div class="win" data-a="6.6" data-url="app.tranzlo.com/sales/e-invoice-vouchers" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>E-invoice vouchers</b><small>Today</small></div>
+   <div class="r" data-a="7.2" data-m="x"><span class="n">SL-3310<small>FBR POS</small></span><span class="b ok">Submitted</span></div>
+   <div class="r cream" data-a="8.0" data-m="x"><span class="n">SL-3312<small>Not sent yet</small></span><span class="b gold">Pending</span></div>
+  </div></div>
+ </section>
+
+ <!-- V12 return -->
+ <section class="sc" id="v12">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/sales/sale-return" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>Sale return</b><span class="b gold">Against SL-3310</span></div>
+   <div class="r" data-a=".6"><span class="n">Tab Panadol 500MG<small>Sold 20</small></span><b>20</b></div>
+   <div class="r" data-a=".9"><span class="n">Cap Risek 20MG<small>Sold 14</small></span><b>14</b></div>
+   <div class="r hl" data-a="1.2" data-on="2.6" data-cls="on"><span class="n">Syp Brufen 100MG/5ML<small>Sold 1 · returning 1</small></span><span class="b ph">Return 1</span></div>
+  </div></div>
+  <div class="stats" data-a="5.6">
+   <div class="tile grn" style="display:flex;align-items:center;gap:18px"><img src="img/ims.svg" alt=""><div><b style="margin:0">Back in stock</b><small>+ 1 bottle</small></div></div>
+   <div class="tile cream" style="display:flex;align-items:center;gap:18px"><img src="img/bms.svg" alt=""><div><b style="margin:0">Refund</b><small>Rs 180 settled</small></div></div>
+  </div>
+ </section>
+
+ <!-- V13 ward -->
+ <section class="sc tight" id="v13">
+  <div class="lf sm" data-a=".2">
+   <div class="tile blue"><img src="img/ipd.svg" alt=""><b>Ward 3 · Nurse</b></div>
+   <div class="ar"><span data-w="100" data-wa=".8"></span></div>
+   <div class="tile cream"><img src="img/pharmacy.svg" alt=""><b>Pharmacy</b></div>
+  </div>
+  <div class="win" data-a="1.6" data-url="app.tranzlo.com/inventory/demand" data-act="ipd"><div class="main">
+   <div class="wt"><b>Ward requisition</b><span class="b gold">WR-77</span></div>
+   <div style="font-size:25px;font-weight:600;color:var(--mut)">Bed 12 · Ahmed Raza · IPD-0391</div>
+   <div class="r" data-a="2.2" data-m="x"><span class="n">Inj Ceftriaxone 1G<small>× 3</small></span><span class="b ok" data-a="5.4" data-m="pop">Delivered</span></div>
+   <div class="r" data-a="2.6" data-m="x"><span class="n">Inf Normal Saline 1000ML<small>× 2</small></span><span class="b ok" data-a="5.8" data-m="pop">Delivered</span></div>
+  </div></div>
+  <div class="card" data-a="8.6" style="padding:24px 28px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:34px">Ahmed Raza · IPD bill</b><span class="b">Automatic</span></div>
+   <div class="r hl" data-a="9.2" data-m="x"><span class="n">Medicines · WR-77<small>From pharmacy</small></span><b>Rs 2,460</b></div>
+  </div>
+ </section>
+
+ <!-- V14 expiry -->
+ <section class="sc" id="v14">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/inventory/report/expiry-status" data-act="ims"><div class="main">
+   <div class="wt"><b>Expiry status</b><small>Near expiry: 90 days</small></div>
+   <div class="seg"><span data-on="9.0" data-cls="on">Expired 3</span><span data-on="4.0" data-to="9.0" data-cls="on">Near expiry 9</span><span data-to="4.0" data-cls="on">Valid 412</span></div>
+   <div class="r" data-a=".8" data-m="x"><span class="n">Tab Panadol 500MG · PX-2207<small>450 days left</small></span><span class="b ok">Valid</span></div>
+   <div class="r cream" data-a="4.2" data-m="x"><span class="n">Syp Brufen 100MG/5ML · BR-1902<small>41 days left · Rs 6,300</small></span><span class="b gold">Near expiry</span></div>
+   <div class="r red" data-a="9.2" data-m="x"><span class="n">Cap Augmentin 625MG · AG-4410<small>Expired 12 days ago · Rs 8,400</small></span><span class="b red">Expired</span></div>
+  </div></div>
+  <div class="alert" data-a="10.6" data-m="pop">3 expired batches · Rs 14,900</div>
+ </section>
+
+ <!-- V15 purchase return -->
+ <section class="sc" id="v15">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/purchase/purchase-return" data-act="ims"><div class="main">
+   <div class="wt"><b>Purchase return</b><span class="b gold">PR-019</span></div>
+   <div class="pt"><div class="av" style="background:var(--t-blue);color:var(--c-blue)">SD</div><div><b>Sitara Distributors</b><span>Supplier</span></div></div>
+   <div class="r cream" data-a=".8" data-m="x"><span class="n">Syp Brufen 100MG/5ML · BR-1902<small>Near expiry · 35 bottles</small></span><b>6,300</b></div>
+  </div></div>
+  <div class="stats" data-a="4.4">
+   <div class="tile grn" style="display:flex;align-items:center;gap:18px"><img src="img/ims.svg" alt=""><div><b style="margin:0">Stock out</b><small>− 35 bottles</small></div></div>
+   <div class="tile blue" style="display:flex;align-items:center;gap:18px"><img src="img/fas-dashboard.svg" alt=""><div><b style="margin:0">Supplier</b><small>− Rs 6,300 owed</small></div></div>
+  </div>
+  <div class="alert ok" data-a="7.4" data-m="pop">✓ Loss saved before expiry</div>
+ </section>
+
+ <!-- V16 stock adjustment -->
+ <section class="sc" id="v16">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/inventory/stock-adjustment" data-act="ims"><div class="main">
+   <div class="wt"><b>Stock adjustment</b><span class="b gold" data-off="9.2">Needs approval</span><span class="b solid" data-show="9.2" data-a="9.2" data-m="pop">Approved</span></div>
+   <div class="r" data-a="2.8" data-m="x"><span class="n">Tab Panadol 500MG<small>Reason: Damage</small></span><b class="bad">− 10</b></div>
+   <div class="r" data-a="3.4" data-m="x"><span class="n">Cap Augmentin 625MG<small>Reason: Expiry</small></span><b class="bad">− 20</b></div>
+   <div class="r" data-a="4.0" data-m="x"><span class="n">Syp Calpol 120MG/5ML<small>Reason: Count correction</small></span><b style="color:var(--good)">+ 2</b></div>
+   <div class="sig" data-a="8.2"><em>U. Ali</em><div>Owner<small>Approved 6:15 pm</small></div></div>
+  </div></div>
+ </section>
+
+ <!-- V17 profit + accounts -->
+ <section class="sc tight" id="v17">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/sales/report/sale-profit" data-act="pharmacy"><div class="main">
+   <div class="wt"><b>Sale profit</b><span class="b gold">December</span></div>
+   <div class="r" data-a=".5" data-m="x"><span class="n">Cap Augmentin 625MG<small>Sale 42,000 · Cost 33,600</small></span><b style="color:var(--good)">20%</b></div>
+   <div class="r" data-a=".9" data-m="x"><span class="n">Tab Panadol 500MG<small>Sale 8,000 · Cost 5,600</small></span><b style="color:var(--good)">30%</b></div>
+  </div></div>
+  <div class="win" data-a="5.0" data-url="app.tranzlo.com/accounts/journal" data-act="fas-dashboard"><div class="main">
+   <div class="wt"><b>Accounts · SL-3310</b><span class="b" data-a="8.6" data-m="pop">Posted by itself</span></div>
+   <div class="led" data-a="5.6" data-m="x"><span>Cash</span><span>680</span><span></span></div>
+   <div class="led" data-a="6.0" data-m="x"><span>Pharmacy sales</span><span></span><span>680</span></div>
+   <div class="led" data-a="8.8" data-m="x"><span>Cost of goods</span><span>512</span><span></span></div>
+   <div class="led" data-a="9.2" data-m="x"><span>Stock</span><span></span><span>512</span></div>
+  </div></div>
+ </section>
+
+ <!-- V18 item ledger -->
+ <section class="sc" id="v18">
+  <div class="kick" data-a="0" style="color:var(--brand)">Tab Panadol 500MG · Batch PX-2207</div>
+  <div class="tl">
+   <div class="e" data-a=".3" data-m="x" style="--dc:var(--c-blue)"><div>Received · GRN-118<small>Store · Kamran · 2 Dec</small></div><time>+ 400</time></div>
+   <div class="e" data-a=".9" data-m="x" style="--dc:var(--c-cream)"><div>Sold · SL-3310<small>Counter · Ali · 5 Dec</small></div><time>− 20</time></div>
+   <div class="e" data-a="1.5" data-m="x" style="--dc:var(--c-pur)"><div>Ward · WR-77<small>Ward 3 · Nurse Sadia · 6 Dec</small></div><time>− 30</time></div>
+   <div class="e" data-a="2.1" data-m="x" style="--dc:var(--c-red)"><div>Adjusted · Damage<small>Approved · Owner · 9 Dec</small></div><time>− 10</time></div>
+   <div class="e" data-a="2.7" data-m="x" style="--dc:var(--c-grn)"><div>Balance<small>On the shelf now</small></div><time>340</time></div>
+  </div>
+ </section>
+
+ <!-- V19 dashboard -->
+ <section class="sc" id="v19">
+  <div class="dash" data-a=".2">
+   <div class="win" data-url="app.tranzlo.com/inventory/dashboard" data-act="ims"><div class="main">
+    <div class="wt"><b>Pharmacy dashboard</b><span class="b ok">All branches</span></div>
+    <div class="kpis"><div><small>Stock value</small><b>18.4 L</b></div><div class="o"><small>Re-order</small><b>12</b></div><div class="rd"><small>Stock-outs</small><b>3</b></div></div>
+    <div class="kpis"><div class="o"><small>Near expiry</small><b>9</b></div><div class="rd"><small>Expired</small><b>3</b></div><div><small>Dead stock</small><b>21</b></div></div>
+    <div style="font-size:24px;font-weight:700;color:var(--mut);margin-top:18px">Pharmacy sales, last 7 days</div>
+    <div class="barsv" style="padding-bottom:0"><span data-h="52" data-ha="1.0"></span><span data-h="64" data-ha="1.15"></span><span data-h="48" data-ha="1.3"></span><span data-h="72" data-ha="1.45"></span><span data-h="60" data-ha="1.6"></span><span data-h="80" data-ha="1.75"></span><span data-h="94" data-ha="1.9"></span></div>
+    <div style="height:60px"></div>
+   </div></div>
+   <div class="float" data-a="4.0" data-m="pop" style="width:330px"><small>Sales today</small><b>96,400</b><em class="up">▲ 7% vs yesterday</em></div>
+  </div>
+ </section>
+
+ <!-- V20 CTA -->
+ <section class="sc" id="v20">
+  <div class="offer" data-a=".3"><div class="kick">Free offer</div><h3>Stock &amp; expiry review</h3><p>We check one month of your pharmacy stock and show you what was lost.</p></div>
+  <div class="dm" data-a="2.4" data-m="pop">Demo ke liye DM karein</div>
+  <div class="contact" data-a="3.6"><span>+92 371 2359006</span><span>www.tranzlo.com</span></div>
+  <div class="pills" data-a="4.4"><span>Cloud-based</span><span>Multi-branch</span><span>Urdu &amp; English</span></div>
+ </section>
+
+ </div>
+ <div class="cap" id="cap"></div>
+ <div class="prog" id="prog"></div>
+</div></div>
+<div id="ctl"><button id="pp" type="button">Pause</button><input id="sk" type="range" min="0" max="240" step="0.05" value="0" aria-label="Time"><span id="tt">0.0 s</span></div>
+<script>
+// Section lengths in seconds. When the voice clips are recorded, put each clip's real length here.
+const SEC = [
+ ['v1', 12, 'The problem', '22 dawaiyan, bill kahan?', [[0, 'Today *340* medicines left your pharmacy.'], [3.4, 'Only *318* were billed.'], [6.4, 'And this year, *Rs 1,85,000* of expired stock went in the bin.']]],
+ ['v2', 10, 'The problem', 'Roz ke sawal.', [[0, 'Which medicine is about to run out? Nobody knows.'], [3.3, 'Which batch is about to expire? Nobody knows.'], [6.3, 'What profit does each medicine make? Nobody knows.']]],
+ ['v3', 8, 'How big pharmacies work', 'Har dabba, batch aur expiry ke saath.', [[0, 'Big pharmacies track every box by *batch* and *expiry*.'], [3.4, 'From order to sale. *Tranzlo* does exactly that.']]],
+ ['v4', 14, 'Re-order list', 'Dawai khatam hone se pehle.', [[0, 'Every medicine has a *minimum* and a *maximum*.'], [3.8, 'Running low? It comes onto the *re-order list* by itself,'], [8.2, 'with *how much* to order, up to the maximum.']]],
+ ['v5', 12, 'Purchase order', 'Order, bonus ke saath.', [[0, 'Make the *purchase order* for the supplier.'], [4.0, 'The supplier gives *bonus* units? Record them on the order.'], [8.0, 'Stock gets the bonus. The supplier\'s bill stays *correct*.']]],
+ ['v6', 14, 'Goods received', 'Maal aaya, batch ke saath.', [[0, 'Goods arrive against the *order*.'], [3.4, 'No *batch* and *expiry*? It will not save.'], [8.4, 'Stock goes in with its batch, its expiry and its *cost*.']]],
+ ['v7', 10, 'Medicines', 'Brand bhi, generic bhi.', [[0, 'Every brand carries its *generic* name.'], [3.8, 'Group by generic: all *Paracetamol* brands together, with stock.']]],
+ ['v8', 14, 'Prescription', 'Doctor ka nuskha, khud counter par.', [[0, 'The patient comes to the counter.'], [2.4, '*Load last prescription*: the doctor\'s medicines come by themselves,'], [8.4, 'with the *doctor\'s name* and the consultation time.']]],
+ ['v9', 14, 'Patient safety', 'Allergy? Sale ruk jaye gi.', [[0, 'The patient is allergic to *Amoxicillin*.'], [3.0, 'Someone adds *Cap Amoxil*? The line turns red.'], [6.4, 'The sale will not save. The brand is caught by its *generic*.']]],
+ ['v10', 10, 'Batch', 'Kaunsa batch? Saamne hai.', [[0, 'Every line takes a *batch*.'], [3.0, 'Each batch with its *expiry* and what is left, right in front of you.']]],
+ ['v11', 12, 'Billing', 'Bill bhi, FBR bhi.', [[0, 'The bill prints in a *second*.'], [3.6, 'Sales go to *FBR*: Digital Invoice or POS.'], [7.0, 'Which bill went, which is pending: a *list* in front of you.']]],
+ ['v12', 10, 'Returns', 'Wapsi, asli bill se.', [[0, 'A medicine comes back?'], [1.8, 'Return it against the *original bill*.'], [5.4, 'It goes back into *stock*, and the cash is settled.']]],
+ ['v13', 14, 'Wards', 'Ward ki dawai, bill par khud.', [[0, 'The ward needs medicines? The nurse sends a *requisition*.'], [4.8, 'The pharmacy delivers against it.'], [8.4, 'The medicines go onto the patient\'s *IPD bill* by themselves.']]],
+ ['v14', 14, 'Expiry', 'Expiry, waqt se pehle.', [[0, 'Every batch, and its *days to expiry*.'], [3.8, '*Near expiry* shows early, while you can still sell it or send it back.'], [8.8, 'Expired stock is flagged in red, with its *value*.']]],
+ ['v15', 10, 'Purchase return', 'Supplier ko wapas.', [[0, 'Near-expiry stock? Send it back to the *supplier*.'], [4.2, 'Stock goes out, and the supplier\'s account is *adjusted* by itself.']]],
+ ['v16', 12, 'Stock count', 'Har farq ki wajah.', [[0, 'Shelf and system not matching?'], [2.6, 'Every difference needs a *reason*: damage, expiry or count.'], [7.6, 'And an *approval*, before stock changes.']]],
+ ['v17', 14, 'Profit & accounts', 'Har dawai ka munafa.', [[0, 'The *profit* on every medicine: sale, cost and margin.'], [5.0, 'Every sale posts to the *accounts* by itself:'], [8.6, 'cash, sales, cost of goods and *stock*.']]],
+ ['v18', 8, 'Item ledger', 'Har dabbe ki kahani.', [[0, 'Every box has its full story: in, out, and *who* did it.']]],
+ ['v19', 10, 'Owner', 'Sab kuch aapke saamne.', [[0, 'And everything on *your phone*.']]],
+ ['v20', 8, 'Book a free demo', 'Aapki pharmacy ke hisaab se set.', [[0, 'Not ready-made: set up *for your pharmacy*.'], [3.4, 'For a demo, send us a *DM*.']]]
+];
+let acc = 0; SEC.forEach(s => { s.s = acc; acc += s[1]; });
+const DUR = acc;
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const out = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * (1 - cl((t - (b - f)) / f));
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+
+// app-window chrome and sidebar
+const SIDE = ['patient', 'opd', 'ipd', 'lab', 'pharmacy', 'ims', 'bms', 'fas-dashboard'];
+document.querySelectorAll('.win').forEach(w => {
+  const m = w.querySelector('.main');
+  const wc = document.createElement('div'); wc.className = 'wc'; wc.innerHTML = `<i></i><i></i><i></i><em>${w.dataset.url}</em>`;
+  const wb = document.createElement('div'); wb.className = 'wb';
+  wb.innerHTML = `<div class="side">${SIDE.map(n => `<span${n === w.dataset.act ? ' class="on"' : ''}><img src="img/${n}.svg" alt=""></span>`).join('')}</div>`;
+  w.insertBefore(wc, m); w.insertBefore(wb, m); wb.appendChild(m);
+});
+const els = {};
+SEC.forEach(([id]) => { els[id] = [...$(id).querySelectorAll('[data-a],[data-c],[data-on],[data-show],[data-off],[data-w],[data-h]')]; });
+
+function anim(e, lt) {
+  const d = e.dataset;
+  if (d.show !== undefined || d.off !== undefined) {
+    const hide = (d.show !== undefined && lt < +d.show) || (d.off !== undefined && lt >= +d.off);
+    e.style.display = hide ? 'none' : (d.disp || '');
+  }
+  if (d.on !== undefined) e.classList.toggle(d.cls, lt >= +d.on && lt < (d.to !== undefined ? +d.to : 1e9));
+  if (d.a !== undefined) {
+    const p = cl((lt - +d.a) / .45), m = d.m || 'up';
+    e.style.opacity = p;
+    e.style.transform = m === 'x' ? `translateX(${(1 - ez(p)) * 40}px)` : m === 'pop' ? `scale(${.85 + .15 * back(p)})` : `translateY(${(1 - ez(p)) * 28}px)`;
+  }
+  if (d.c !== undefined) e.textContent = fmt(+d.c * out((lt - +(d.ca || 0)) / 1.3));
+  if (d.w !== undefined) e.style.width = (+d.w * ez((lt - +(d.wa || 0)) / 1.2)) + '%';
+  if (d.h !== undefined) e.style.height = (+d.h * out((lt - +(d.ha || 0)) / .8)) + '%';
+}
+
+let capKey = '';
+function caption(t) {
+  const el = $('cap');
+  let cur = null;
+  for (const s of SEC) { const caps = s[4]; for (let i = 0; i < caps.length; i++) { const a = s.s + caps[i][0], b = i + 1 < caps.length ? s.s + caps[i + 1][0] : s.s + s[1]; if (t >= a && t < b) cur = [a, b, caps[i][1]]; } }
+  if (!cur) { el.style.opacity = 0; return; }
+  const [a, b, tx] = cur, key = a + tx;
+  if (key !== capKey) {
+    capKey = key;
+    let ink = false; el.innerHTML = '<div>' + tx.split(' ').map(w => { if (w.startsWith('*')) ink = true; const k = ink; if (/\*[.,?!:]*$/.test(w)) ink = false; return `<span${k ? ' data-k="1"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ') + '</div>';
+  }
+  const ws = el.querySelectorAll('span'), p = cl((t - a) / Math.min(1.8, (b - a) * .55));
+  ws.forEach((w, i) => { const on = i < p * ws.length + .5; w.className = on ? (w.dataset.k ? 'key' : 'on') : ''; });
+  el.style.opacity = win(t, a, b + .1, .2);
+}
+
+function render(t) {
+  for (const s of SEC) {
+    const [id, d, kick, head] = s, a = s.s, b = a + d, e = $(id);
+    const o = s === SEC[0] ? 1 - cl((t - (b - .35)) / .35) : win(t, a, b, .35);
+    e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden';
+    if (o > 0) {
+      const lt = t - a;
+      e.style.transform = `translateY(${(1 - ez(cl(lt / .45))) * 24}px)`;
+      els[id].forEach(x => anim(x, lt));
+    }
+    if (t >= a && t < b) {
+      if ($('hd').textContent !== head) { $('hd').textContent = head; $('kk').textContent = kick; }
+      const ho = s === SEC[0] ? 1 - cl((t - (b - .35)) / .35) : win(t, a, b, .35);
+      $('lp').style.opacity = ho; $('lp').style.transform = `translateY(${(1 - ez(cl((t - a) / .5))) * 20}px)`;
+    }
+  }
+  caption(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+}
+
+const LAND = new URLSearchParams(location.search).has('land'); if (LAND) document.body.classList.add('land');
+const VW = LAND ? 1920 : 1080, VH = LAND ? 1080 : 1920;
+function fit() { const s = Math.min(innerWidth / VW, (innerHeight - 70) / VH); const f = $('fit'); f.style.width = VW * s + 'px'; f.style.height = VH * s + 'px'; $('v').style.transform = `scale(${s})`; }
+window.renderAt = t => render(t);
+const rec = new URLSearchParams(location.search).has('rec');
+if (rec) document.body.classList.add('rec');
+$('sk').max = DUR;
+let T = 0, playing = !rec, last = performance.now();
+$('pp').onclick = () => { playing = !playing; $('pp').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); };
+$('sk').oninput = e => { T = +e.target.value; render(T); };
+function loop(now) { if (playing) { T += (now - last) / 1000; if (T > DUR) T = 0; $('sk').value = T; $('tt').textContent = T.toFixed(1) + ' s'; render(T); } last = now; requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { render(0); window.ready = true; if (!rec) { fit(); addEventListener('resize', fit); requestAnimationFrame(loop); } });
+</script>
+</body></html>
