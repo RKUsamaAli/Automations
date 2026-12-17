@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo OPD · full module video</title>
+<meta name="claude:search" content="Animated video, about three and a half minutes, walking through an OPD (out-patient) software module in a clean mint and pastel style: fees not billed and long waits, patient search and registration with MR numbers, patient card, online booking against doctor hours, consultation booking with token, live waiting and treated queue, vitals and allergies, visit and family history, ICD diagnosis, advised tests, prescription with stock, drug-allergy block, repeat prescription, follow-up reminder and print, one-click pharmacy and lab, doctor share and accounts, and the OPD dashboard. Mobile 9:16 and desktop 16:9.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#1c3a33;--body:#4f5a58;--mut:#6a7472;--brand:#2f6052;--gold:#b8802a;--mint:#edf7f3;--band:#f4f8f7;--line:#e3ebe8;--bad:#b4493b;--good:#1f8a57;
+ --t-blue:#eff7ff;--b-blue:#d9e8fb;--c-blue:#3078e0;
+ --t-red:#fff4f3;--b-red:#f6dad6;--c-red:#d9483f;
+ --t-pur:#f8f5fd;--b-pur:#e6ddf6;--c-pur:#8a63c9;
+ --t-pink:#faf5f9;--b-pink:#f0dce9;--c-pink:#a2437a;
+ --t-cyan:#f0f9fd;--b-cyan:#d4ecf5;--c-cyan:#1f9cbc;
+ --t-grn:#eff9f4;--b-grn:#d3ece0;--c-grn:#1f9a5c;
+ --t-gold:#fbf8f0;--b-gold:#efe4c8;--c-gold:#b08a1f;
+ --t-cream:#fef7ec;--b-cream:#f3dfba;--c-cream:#a06818;
+ --t-ph:#eff7ff;--b-ph:#d2e3f8;--c-ph:#2f6fcf}
+*{box-sizing:border-box;margin:0}
+html,body{background:#d9e4e0;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#fit{position:relative}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;overflow:hidden;transform-origin:0 0}
+#hero{position:absolute;left:0;right:0;top:0;height:500px;background:var(--mint)}
+#hero svg{position:absolute;left:0;bottom:-1px;width:100%;height:70px}
+.top{position:absolute;left:0;right:0;top:0;height:140px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.top img{height:56px}
+.top span{font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+#lp{position:absolute;left:60px;top:170px;width:960px;z-index:4}
+#kk{font-size:30px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+#hd{font-size:78px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin-top:14px}
+#stage{position:absolute;left:60px;top:500px;width:960px;height:1040px}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.cap{position:absolute;left:70px;right:70px;top:1580px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:52px;line-height:1.2;font-weight:700;letter-spacing:-.02em;z-index:6}
+.cap>div{max-width:100%}.cap span{color:#c2ccc9}.cap span.on{color:var(--ink)}.cap span.key{color:var(--brand);font-weight:800}
+.prog{position:absolute;left:0;bottom:0;height:10px;background:var(--brand);z-index:7}
+
+/* components */
+.card{background:#fff;border:2px solid var(--line);border-radius:28px;padding:30px 32px;box-shadow:0 14px 34px rgba(28,58,51,.06)}
+.win{background:#fff;border:2px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(28,58,51,.08)}
+.wc{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:2px solid var(--line)}
+.wc i{width:14px;height:14px;border-radius:50%;display:block}
+.wc i:nth-child(1){background:#ef7b70}.wc i:nth-child(2){background:#f2c45a}.wc i:nth-child(3){background:#69c48a}
+.wc em{font-style:normal;margin-left:14px;font-size:22px;font-weight:600;color:var(--mut);background:var(--band);border-radius:999px;padding:6px 20px}
+.wb{display:flex}
+.side{width:78px;flex:none;border-right:2px solid var(--line);padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.side span{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.side span.on{background:var(--t-ph);outline:2px solid var(--b-ph)}
+.side img{width:34px;height:34px}
+.main{flex:1;min-width:0;padding:24px 28px 28px}
+.wt{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:6px}
+.wt b{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.wt small{font-size:24px;font-weight:600;color:var(--mut)}
+.r{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;margin-top:12px;font-size:32px;font-weight:700;background:#fff}
+.r .n{flex:1;min-width:0}.r .n small{display:block;font-size:23px;color:var(--mut);font-weight:600;margin-top:2px}
+.r.hl{background:var(--t-ph);border-color:var(--b-ph)}
+.r.hl.on{border-color:var(--c-ph)}
+.r.red{background:var(--t-red);border-color:var(--b-red)}
+.r.redo{background:var(--t-red);border-color:var(--c-red)}
+.r.grn{background:var(--t-grn);border-color:var(--b-grn)}
+.r.cream{background:var(--t-cream);border-color:var(--b-cream)}
+.r b.bad{color:var(--bad)}
+.b{display:inline-block;font-size:21px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:7px 15px;border-radius:999px;border:2px solid var(--b-grn);color:var(--brand);background:#fff;white-space:nowrap}
+.b.red{color:var(--bad);border-color:var(--b-red);background:var(--t-red)}
+.b.gold{color:var(--c-cream);border-color:var(--b-cream);background:var(--t-cream)}
+.b.pink{color:var(--c-pink);border-color:var(--b-pink);background:var(--t-pink)}
+.b.solid{color:#fff;background:var(--brand);border-color:var(--brand)}
+.b.ok{color:var(--good);border-color:var(--b-grn);background:var(--t-grn)}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:800;color:var(--brand);background:#fff;border:2px solid var(--brand);border-radius:16px;padding:14px 24px;margin-top:14px}
+.btn.press{background:var(--brand);color:#fff}
+.tile{border-radius:24px;padding:24px 26px;border:2px solid var(--line);background:#fff}
+.tile img{width:54px;height:54px;display:block}
+.tile b{display:block;font-size:34px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
+.tile small{display:block;font-size:25px;color:var(--mut);font-weight:600;margin-top:4px}
+.tile.blue{background:var(--t-blue);border-color:var(--b-blue)}.tile.red{background:var(--t-red);border-color:var(--b-red)}.tile.pur{background:var(--t-pur);border-color:var(--b-pur)}.tile.pink{background:var(--t-pink);border-color:var(--b-pink)}.tile.cyan{background:var(--t-cyan);border-color:var(--b-cyan)}.tile.grn{background:var(--t-grn);border-color:var(--b-grn)}.tile.gold{background:var(--t-gold);border-color:var(--b-gold)}.tile.cream{background:var(--t-cream);border-color:var(--b-cream)}
+.kick{font-size:22px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.kpis div{background:var(--band);border-radius:18px;padding:16px 20px}
+.kpis small{display:block;font-size:22px;color:var(--mut);font-weight:700}.kpis b{font-size:40px;font-weight:800}
+.kpis .g b{color:var(--good)}.kpis .o b{color:var(--c-cream)}.kpis .rd b{color:var(--bad)}
+.seg{display:flex;background:var(--band);border-radius:16px;padding:6px;gap:6px;margin-top:14px}
+.seg span{flex:1;text-align:center;font-size:27px;font-weight:700;color:var(--mut);padding:12px 0;border-radius:12px}
+.seg span.on{background:#fff;color:var(--brand);font-weight:800;box-shadow:0 2px 8px rgba(28,58,51,.12)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--t-cream);color:var(--c-cream);display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.pt{display:flex;align-items:center;gap:18px;margin-top:6px}.pt b{display:block;font-size:34px}.pt span{font-size:24px;color:var(--mut);font-weight:600}
+.sw{width:72px;height:40px;border-radius:999px;background:#d6dfdc;position:relative;display:inline-block;vertical-align:middle;margin-right:12px}
+.sw::after{content:'';position:absolute;left:5px;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;transition:none}
+.sw.on{background:var(--brand)}.sw.on::after{left:37px}
+
+/* hook */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.stat{border-radius:28px;padding:30px 32px;border:2px solid var(--b-blue);background:var(--t-blue)}
+.stat img{width:56px;height:56px}
+.stat small{display:block;font-size:30px;font-weight:700;color:var(--mut);margin-top:12px}
+.stat b{display:block;font-size:150px;line-height:1;font-weight:800;letter-spacing:-.05em;margin-top:6px}
+.stat.bad{background:var(--t-red);border-color:var(--b-red)}.stat.bad b{color:var(--bad)}
+.alert{align-self:center;display:inline-flex;align-items:center;gap:16px;font-size:42px;font-weight:800;color:var(--bad);background:var(--t-red);border:2px solid var(--b-red);border-radius:999px;padding:16px 34px}
+.alert.ok{color:var(--good);background:var(--t-grn);border-color:var(--b-grn)}
+.big{font-size:96px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.x{color:var(--bad);font-weight:800;font-size:32px;margin-top:10px}
+.v{color:var(--brand);font-weight:800;font-size:32px;margin-top:10px}
+/* ask list */
+.ask{display:flex;align-items:center;gap:24px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:30px 30px}
+.ask i{font-style:normal;width:68px;height:68px;border-radius:50%;background:#fae9cf;color:#a06818;display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.ask p{flex:1;font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.ask p small{display:block;font-size:27px;font-weight:600;color:var(--mut);margin-top:6px;letter-spacing:0}
+/* steps */
+.idc{align-self:flex-start;font-size:46px;font-weight:800;color:var(--brand);background:var(--mint);border:2px solid var(--b-grn);border-radius:20px;padding:12px 28px}
+.stp{display:flex;align-items:center;gap:22px;border-radius:24px;padding:18px 24px;border:2px solid var(--line);background:#fff;font-size:38px;font-weight:800;color:#9aa6a3}
+.stp .ic{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;flex:none;background:var(--band)}
+.stp .ic img{width:42px;height:42px;opacity:.45}
+.stp em{margin-left:auto;font-style:normal;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#fff;background:#d6dfdc}
+.stp.on{color:var(--ink)}.stp.on .ic img{opacity:1}.stp.on em{background:var(--good)}
+.stp.on.c1{background:var(--t-blue);border-color:var(--b-blue)}.stp.on.c2{background:var(--t-pur);border-color:var(--b-pur)}.stp.on.c3{background:var(--t-red);border-color:var(--b-red)}.stp.on.c4{background:var(--t-grn);border-color:var(--b-grn)}.stp.on.c5{background:var(--t-cyan);border-color:var(--b-cyan)}
+.stp.on .ic{background:#fff}
+/* dropdown */
+.dd{border:2px solid var(--b-pink);border-radius:18px;overflow:hidden;margin-top:10px;background:#fff;box-shadow:0 12px 26px rgba(28,58,51,.1)}
+.dd div{font-size:30px;font-weight:700;padding:16px 24px;border-top:2px solid var(--line)}
+.dd div:first-child{border-top:0}.dd div.on{background:var(--t-pink);color:var(--c-pink);font-weight:800}
+/* receipt */
+.rc{align-self:center;width:640px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px 30px;box-shadow:0 14px 30px rgba(28,58,51,.08)}
+.rc .h{display:flex;justify-content:space-between;font-size:28px;font-weight:800;padding-bottom:10px;border-bottom:2px dashed var(--line)}
+.rc .l{display:flex;justify-content:space-between;font-size:27px;font-weight:600;color:var(--body);margin-top:10px}
+.rc .o{margin-top:10px;font-size:25px;font-weight:800;color:var(--c-pink);background:var(--t-pink);border-radius:12px;padding:8px 14px}
+.rc .t{display:flex;justify-content:space-between;font-size:30px;font-weight:800;margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
+/* tubes */
+.tubes{display:flex;gap:36px;justify-content:center;align-items:flex-end;padding:10px 0 4px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:26px;font-weight:800;color:var(--mut)}
+.tb i{display:block;width:70px;height:200px;border-radius:12px 12px 35px 35px;background:linear-gradient(#fff 0 25%,#f7d6d6 25% 100%);border:3px solid var(--line);position:relative}
+.tb i::before{content:'';position:absolute;left:-6px;right:-6px;top:-22px;height:34px;border-radius:10px;background:var(--c)}
+.lbl{border:2px dashed #c9d8d2;border-radius:18px;padding:18px 24px;font-size:26px;font-weight:700;background:#fff;position:relative;overflow:hidden;margin-top:14px;color:var(--body)}
+.bars{height:70px;margin:10px 0;background:repeating-linear-gradient(90deg,#1c3a33 0 4px,#fff 4px 8px,#1c3a33 8px 10px,#fff 10px 16px,#1c3a33 16px 22px,#fff 22px 26px)}
+.scan{position:absolute;left:0;right:0;height:6px;background:var(--c-red);box-shadow:0 0 18px var(--c-red);top:40%;opacity:0}
+/* result table */
+.th,.tr{display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:10px;align-items:center}
+.th{font-size:22px;font-weight:800;color:var(--mut);padding:6px 22px 0;letter-spacing:.06em;text-transform:uppercase}
+.tr{border:2px solid var(--line);border-radius:18px;padding:16px 22px;font-size:32px;font-weight:700;margin-top:10px}
+.tr small{font-size:24px;color:var(--mut);font-weight:600}
+.tr.hi{background:var(--t-red);border-color:var(--b-red)}.tr.hi b{color:var(--bad)}
+.tr.crit{background:var(--t-red);border-color:var(--c-red)}.tr.crit b{color:var(--bad)}
+.sens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sens div{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-size:28px;font-weight:700}
+.sens b{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px}
+.sens .s b{background:var(--t-grn);color:var(--good)}.sens .rr b{background:var(--t-red);color:var(--bad)}
+/* timers */
+.tm{border:2px solid var(--line);border-radius:18px;padding:16px 22px;margin-top:12px}
+.tm .l{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700}
+.tm .l small{font-size:24px;color:var(--mut);font-weight:700}
+.tmb{height:14px;border-radius:999px;background:var(--band);margin-top:12px;overflow:hidden}
+.tmb span{display:block;height:100%;width:0;background:var(--c-grn);border-radius:999px}
+.tm.late{background:var(--t-red);border-color:var(--b-red)}.tm.late .tmb span{background:var(--c-red)}.tm.late .l b{color:var(--bad)}
+.sig{display:flex;align-items:center;gap:18px;margin-top:14px;font-size:28px;font-weight:700}
+.sig em{font-family:'Brush Script MT','Segoe Script',cursive;font-size:48px;color:var(--brand);font-style:normal}
+.sig small{display:block;font-size:22px;color:var(--mut)}
+/* lab-to-lab */
+.lf{display:flex;align-items:center;gap:14px}
+.lf .tile{flex:none;width:300px;text-align:center}.lf .tile img{margin:0 auto}
+.lf .ar{flex:1;height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lf .ar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brand)}
+/* QR + phone */
+.qrw{display:flex;gap:28px;align-items:center}
+.qrw img.q{width:200px;height:200px;flex:none;padding:12px;border:2px solid var(--line);border-radius:18px}
+.phone{width:560px;align-self:center;border:16px solid var(--ink);border-radius:60px;background:#fff;padding:36px 28px 32px;box-shadow:0 26px 50px rgba(28,58,51,.16)}
+.phone .ph{font-size:22px;font-weight:800;color:var(--gold);letter-spacing:.12em}
+.phone h3{font-size:40px;font-weight:800;margin:6px 0 10px;letter-spacing:-.02em}
+.fld{border:2px solid var(--line);border-radius:16px;padding:12px 18px;font-size:30px;font-weight:700;margin-top:10px}
+.fld small{display:block;font-size:20px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;align-items:center;background:var(--band);border-radius:16px;padding:16px 22px;margin-top:10px;font-size:30px;font-weight:700}
+.kv b{font-size:36px}.kv.r b{color:var(--bad)}
+/* ledger */
+.led{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;align-items:center;font-size:29px;font-weight:700;border:2px solid var(--line);border-radius:16px;padding:14px 22px;margin-top:10px}
+.led span:nth-child(n+2){text-align:right}.led.h{border:0;font-size:22px;color:var(--mut);padding:4px 22px 0;letter-spacing:.06em;text-transform:uppercase}
+/* timeline */
+.tl{position:relative;padding-left:64px}
+.tl::before{content:'';position:absolute;left:22px;top:40px;bottom:40px;width:4px;background:var(--line);border-radius:2px}
+.tl .e{position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 26px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:34px;font-weight:800}
+.tl .e::before{content:'';position:absolute;left:-54px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--dc,var(--brand));border:6px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.tl .e small{display:block;font-size:24px;color:var(--mut);font-weight:600}
+.tl .e time{font-size:30px;color:var(--brand)}
+/* dashboard */
+.dash{position:relative}
+.barsv{display:flex;align-items:flex-end;gap:14px;height:170px;margin-top:14px;padding:0 4px}
+.barsv span{flex:1;border-radius:10px 10px 4px 4px;background:#d3ece0;height:0}
+.barsv span:last-child{background:var(--brand)}
+.dot{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin-top:12px}
+.dot i{width:16px;height:16px;border-radius:50%;background:var(--c-grn)}.dot i.o{background:#e9a940}
+.float{position:absolute;right:-6px;bottom:-40px;width:330px;background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px 26px;box-shadow:0 20px 44px rgba(28,58,51,.14)}
+.float small{font-size:24px;font-weight:700;color:var(--mut)}
+.float b{display:block;font-size:64px;font-weight:800;letter-spacing:-.03em}
+.float b em{font-style:normal;font-size:28px;color:var(--good);margin-left:8px}
+/* CTA */
+.offer{background:var(--t-cream);border:2px solid var(--b-cream);border-radius:28px;padding:34px 38px}
+.offer .kick{color:var(--c-cream)}
+.offer h3{font-size:50px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.offer p{font-size:30px;color:var(--body);margin-top:8px;line-height:1.4;font-weight:500}
+.dm{align-self:center;font-size:56px;font-weight:800;color:#fff;background:var(--brand);border-radius:28px;padding:30px 60px;box-shadow:0 18px 36px rgba(47,96,82,.25)}
+.contact{display:flex;justify-content:center;gap:34px;font-size:32px;font-weight:700;color:var(--brand)}
+
+.tile.down{background:var(--t-red);border-color:var(--b-red)}
+.tubes{margin-top:26px}
+.pills{display:flex;justify-content:center;gap:16px}.pills span{font-size:30px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:12px 28px;background:#fff}
+.dm{margin-top:10px}
+
+/* pharmacy */
+.b.ph{color:var(--c-ph);border-color:var(--b-ph);background:var(--t-ph)}
+.stp.on.c6{background:var(--t-ph);border-color:var(--b-ph)}
+.mm{display:flex;gap:14px}.mm span{font-size:26px;font-weight:700;color:var(--mut);background:var(--band);border-radius:14px;padding:8px 16px}.mm b{color:var(--ink);font-size:30px}
+.kpis.k3 b{font-size:32px}
+.tr .bon{color:var(--good)}
+.miss{color:var(--bad);font-size:26px;font-weight:700;font-style:italic}
+.gh{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-ph);margin:18px 4px 0}
+.rx{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:var(--t-ph);border:2px solid var(--b-ph);border-radius:18px;padding:14px 20px;font-size:28px;font-weight:600;color:var(--body)}.rx b{color:var(--ink)}
+.ban{margin-top:12px;background:var(--t-red);border:2px solid var(--c-red);border-radius:18px;padding:16px 22px;font-size:28px;font-weight:800;color:var(--bad);line-height:1.3}
+.dd.ph{border-color:var(--b-ph)}.dd.ph div{display:grid;grid-template-columns:1fr 1.2fr .9fr;align-items:center}.dd.ph div span:last-child{text-align:right;color:var(--mut)}
+.dd.ph div.on{background:var(--t-ph);color:var(--c-ph)}.dd.ph div.on span:last-child{color:var(--c-ph)}
+.cardr{box-shadow:0 14px 34px rgba(28,58,51,.06);padding:24px 28px}
+.lf.sm .tile{padding:16px 18px;display:flex;align-items:center;gap:14px;width:auto}.lf.sm .tile img{width:42px;height:42px;margin:0}.lf.sm .tile b{margin:0;font-size:30px}
+.float em.up{display:block;font-style:normal;font-size:24px;font-weight:800;color:var(--good);margin-top:4px}
+.sc.tight{gap:16px}
+.wb{position:relative}.wb .side{position:absolute;left:0;top:0;bottom:0;overflow:hidden}.wb .main{margin-left:78px}
+/* opd */
+.srch{margin-top:14px;border:2px solid var(--b-ph);border-radius:16px;padding:14px 20px;font-size:32px;font-weight:700;color:var(--mut)}.srch span{color:var(--ink)}
+.pcard{align-self:center;width:800px;border-radius:30px;background:#fff;border:2px solid var(--line);overflow:hidden;box-shadow:0 22px 46px rgba(28,58,51,.14)}
+.pcard .pb{display:flex;align-items:center;justify-content:space-between;background:var(--brand);padding:22px 34px}.pcard .pb img{height:40px;filter:brightness(0) invert(1)}.pcard .pb b{color:#fff;font-size:34px;font-weight:800}.pcard .pb span{color:#d3ece0;font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pcard .pi{display:flex;gap:26px;align-items:center;padding:28px 34px 10px}.pcard .pi b{display:block;font-size:44px;font-weight:800}.pcard .pi span{display:block;font-size:27px;color:var(--mut);font-weight:700;margin-top:4px}
+.phone.sm{width:520px;padding:30px 26px 28px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}.slots span{text-align:center;font-size:28px;font-weight:800;border:2px solid var(--b-grn);border-radius:14px;padding:12px 0;color:var(--brand)}
+.slots span.x2{border-color:var(--line);color:#b8c2bf;text-decoration:line-through}.slots span.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tokb{margin-top:14px;text-align:center;font-size:32px;font-weight:800;color:var(--c-ph);background:var(--t-ph);border-radius:16px;padding:10px}.tokb b{font-size:64px;margin-left:12px;color:var(--ink)}
+.tk{width:62px;height:62px;flex:none;border-radius:16px;background:var(--t-ph);color:var(--c-ph);display:grid;place-items:center;font-size:30px;font-weight:800}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.vg div{background:var(--band);border-radius:18px;padding:16px 20px}.vg small{display:block;font-size:22px;color:var(--mut);font-weight:700}.vg b{font-size:42px;font-weight:800}
+.chx{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.chx span{font-size:27px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:9px 20px;background:#fff}
+.stk{font-size:24px;font-weight:800;color:var(--good);background:var(--t-grn);border-radius:12px;padding:6px 14px}.stk::before{content:'Stock ';font-weight:600;color:var(--mut)}
+.fu{display:flex;gap:12px;margin-top:18px}.fu span{flex:1;text-align:center;font-size:30px;font-weight:800;color:var(--brand);border:2px solid var(--brand);border-radius:16px;padding:16px 0}.fu span.on{background:var(--brand);color:#fff}
+.rx2 .hn{font-size:30px;font-weight:800;color:var(--brand)}
+.rx2{align-self:center;width:900px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px 34px;box-shadow:0 18px 40px rgba(28,58,51,.12)}
+.rx2 .h{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:3px solid var(--brand)}.rx2 .h img{height:40px}.rx2 .h b{display:block;font-size:32px;text-align:right}.rx2 .h small{display:block;font-size:22px;color:var(--mut);font-weight:600;text-align:right}
+.rx2 .l{display:flex;justify-content:space-between;font-size:27px;font-weight:700;color:var(--body);margin-top:14px}
+.rx2 .m{margin-top:16px;padding-left:18px;border-left:5px solid var(--b-ph)}.rx2 .m b{display:block;font-size:34px}.rx2 .m span{font-size:28px;color:var(--body);font-weight:600}
+.rx2 .f{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:2px dashed var(--line);font-size:23px;font-weight:600;color:var(--mut)}.rx2 .f b{color:var(--brand);font-size:26px}
+.fl2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fl2 .tile{display:flex;flex-direction:column;gap:6px}.fl2 .tile b{margin-top:6px}.fl2 .b{align-self:flex-start;margin-top:8px}
+/* desktop 16:9 */
+body.land #v{width:1920px;height:1080px;background:var(--mint)}
+body.land #hero{display:none}
+body.land .top{padding:0 110px}
+body.land #lp{left:110px;top:250px;width:800px}
+body.land #hd{font-size:92px}
+body.land #stage{left:1010px;top:125px;transform:scale(.84);transform-origin:0 0}
+body.land .cap{left:110px;right:auto;width:800px;top:620px;height:300px;justify-content:flex-start;align-items:flex-start;text-align:left;font-size:48px}
+body.land .cap span{color:#b7c6c1}body.land .cap span.on{color:var(--ink)}body.land .cap span.key{color:var(--brand)}
+
+#ctl{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:600 14px system-ui;z-index:9}
+#ctl button{font:inherit;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+#ctl input{width:min(50vw,360px)}
+body.rec #ctl{display:none}
+body.rec{background:#fff;display:block}
+</style></head><body>
+<div id="fit"><div id="v">
+ <div id="hero"><svg viewBox="0 0 1080 70" preserveAspectRatio="none"><path d="M0 40 C 260 0, 520 70, 760 34 S 1000 10, 1080 26 L1080 70 L0 70 Z" fill="#fff"/></svg></div>
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"><span>OPD</span></div>
+ <div id="lp"><div id="kk">OPD</div><div id="hd"></div></div>
+ <div id="stage">
+
+ <!-- V1 hook -->
+ <section class="sc" id="v1">
+  <div class="stats">
+   <div class="stat" data-a=".2"><img src="img/opd.svg" alt=""><small>Patients seen</small><b data-c="85" data-ca=".5">0</b></div>
+   <div class="stat" data-a="3.2" data-on="4.4" data-cls="bad"><img src="img/bms.svg" alt=""><small>Fees billed</small><b data-c="71" data-ca="3.4">0</b></div>
+  </div>
+  <div class="alert" data-a="4.6" data-m="pop">✕ 14 fees never billed</div>
+  <div class="tile cream" data-a="6.6"><div class="kick" style="color:var(--c-cream)">Average wait · today</div><div class="big">2 h 10 min</div><div class="x" data-a="8.8">✕ Old file? Not found</div></div>
+ </section>
+
+ <!-- V2 questions -->
+ <section class="sc" id="v2">
+  <div class="ask" data-a=".3"><i>1</i><p>Kis doctor ke paas kitne mareez?<small>How many patients did each doctor see?</small></p><span class="b red" data-a="1.8" data-m="pop">Pata nahi</span></div>
+  <div class="ask" data-a="3.3"><i>2</i><p>Pichli dafa kya dawai di thi?<small>What was prescribed last time?</small></p><span class="b red" data-a="4.8" data-m="pop">Pata nahi</span></div>
+  <div class="ask" data-a="6.3"><i>3</i><p>Doctor ka hissa kitna bana?<small>What is each doctor's share?</small></p><span class="b red" data-a="7.8" data-m="pop">Pata nahi</span></div>
+ </section>
+
+ <!-- V3 one MR -->
+ <section class="sc" id="v3">
+  <div class="idc" data-a=".6" data-m="pop">MR-000124 · one patient, one file</div>
+  <div class="stp c1" data-a="1.4" data-on="3.4" data-cls="on"><span class="ic"><img src="img/patient.svg" alt=""></span>Registered<em>✓</em></div>
+  <div class="stp c6" data-a="1.6" data-on="4.0" data-cls="on"><span class="ic"><img src="img/appointment.svg" alt=""></span>Token<em>✓</em></div>
+  <div class="stp c3" data-a="1.8" data-on="4.6" data-cls="on"><span class="ic"><img src="img/opd.svg" alt=""></span>Vitals<em>✓</em></div>
+  <div class="stp c2" data-a="2.0" data-on="5.2" data-cls="on"><span class="ic"><img src="img/doctor-share.svg" alt=""></span>Doctor<em>✓</em></div>
+  <div class="stp c4" data-a="2.2" data-on="5.8" data-cls="on"><span class="ic"><img src="img/pharmacy.svg" alt=""></span>Prescription<em>✓</em></div>
+ </section>
+
+ <!-- V4 search + register -->
+ <section class="sc" id="v4">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/patients" data-act="patient"><div class="main">
+   <div class="wt"><b>Patients</b><small>Reception</small></div>
+   <div class="seg" style="margin-top:8px"><span class="on">Phone</span><span>MR No.</span><span>Name</span><span>CNIC</span></div>
+   <div class="srch" data-a=".8">⌕ <span data-a="1.0">0300 1234567</span></div>
+   <div class="r hl" data-a="2.4" data-m="x"><span class="n">Sana Tariq<small>MR-000124 · F · 34 y · 6 visits</small></span><span class="b ok">Found</span></div>
+  </div></div>
+  <div class="card" data-a="5.6" style="padding:24px 28px">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:34px">New patient</b><span class="b solid" data-a="7.2" data-m="pop">MR-000125</span></div>
+   <div class="r red" data-a="8.6" data-m="x"><span class="n">CNIC 35202-4817263-5<small>Already on file: Bilal Ahmed</small></span><span class="b red">Blocked</span></div>
+  </div>
+ </section>
+
+ <!-- V5 patient card -->
+ <section class="sc" id="v5">
+  <div class="pcard" data-a=".3" data-m="pop">
+   <div class="pb"><b>City Care Hospital</b><span>Patient card</span></div>
+   <div class="pi"><div class="av" style="width:110px;height:110px;font-size:40px">ST</div><div><b>Sana Tariq</b><span>MR-000124</span><span>Blood group · B+</span></div></div>
+   <div class="bars" style="height:64px;margin:6px 34px 28px"></div>
+  </div>
+  <div class="alert ok" data-a="4.0" data-m="pop">✓ Next visit: say the MR number</div>
+ </section>
+
+ <!-- V6 online booking -->
+ <section class="sc" id="v6">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/hr/availability" data-act="appointment"><div class="main">
+   <div class="wt"><b>Dr. Hamza Rafiq · hours</b><small>15-min slots</small></div>
+   <div class="r"><span class="n">Mon – Sat<small>Evening clinic</small></span><b>5 pm – 9 pm</b></div>
+   <div class="r red" data-a="8.0" data-m="x"><span class="n">Thu 24 Dec<small>Approved leave</small></span><span class="b red">Slots closed</span></div>
+  </div></div>
+  <div class="phone sm" data-a="2.6" data-m="pop">
+   <div class="ph">CITY CARE · BOOK ONLINE</div>
+   <h3>Dr. Hamza Rafiq</h3>
+   <div class="slots"><span>5:00</span><span class="x2">5:15</span><span>5:30</span><span data-on="5.4" data-cls="on">5:45</span><span class="x2">6:00</span><span>6:15</span></div>
+   <div class="btn" data-a="6.0" data-on="6.6" data-cls="press" style="width:100%;justify-content:center">Confirm 5:45 pm</div>
+  </div>
+ </section>
+
+ <!-- V7 booking + token -->
+ <section class="sc" id="v7">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/patients/book-consultation" data-act="patient"><div class="main">
+   <div class="wt"><b>Book consultation</b><small>Sana Tariq</small></div>
+   <div class="fld"><small>Doctor</small>Dr. Hamza Rafiq · Medicine</div>
+   <div class="seg" data-a=".8"><span class="on">Cash</span><span>Panel</span><span>Corporate</span></div>
+   <div class="kv" data-a="1.6"><span>Consultation fee</span><b>Rs 2,000</b></div>
+  </div></div>
+  <div class="rc" data-a="5.0" data-m="pop">
+   <div class="h"><span>City Care Hospital · Receipt</span><span>OPD-3318</span></div>
+   <div class="l"><span>Consultation · Dr. Hamza Rafiq</span><span>2,000</span></div>
+   <div class="tokb">Token <b>14</b></div>
+  </div>
+ </section>
+
+ <!-- V8 queue -->
+ <section class="sc" id="v8">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Today · Dr. Hamza Rafiq</b><span class="b gold">Evening</span></div>
+   <div class="seg"><span data-to="5.6" data-cls="on">Waiting <span data-off="5.6">3</span><span data-show="5.6">2</span></span><span data-on="5.6" data-cls="on">Treated <span data-off="5.6">11</span><span data-show="5.6">12</span></span></div>
+   <div class="r hl" data-a=".6" data-m="x" data-off="5.6"><span class="tk">12</span><span class="n">Bilal Ahmed<small>Waiting 18 min</small></span><span class="b ph">Next</span></div>
+   <div class="r" data-a=".9" data-m="x"><span class="tk">13</span><span class="n">Ayesha Khan<small>Waiting 9 min</small></span></div>
+   <div class="r" data-a="1.2" data-m="x"><span class="tk">14</span><span class="n">Sana Tariq<small>Just arrived</small></span></div>
+   <div class="r grn" data-show="5.6" data-a="5.6" data-m="x"><span class="tk">12</span><span class="n">Bilal Ahmed<small>Treated 7:42 pm</small></span><span class="b ok">Treated</span></div>
+  </div></div>
+ </section>
+
+ <!-- V9 vitals + allergy -->
+ <section class="sc" id="v9">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Vitals · Sana Tariq</b><small>Token 14</small></div>
+   <div class="vg">
+    <div data-a=".5"><small>BP</small><b>146/94</b></div><div data-a=".7"><small>Pulse</small><b>88</b></div><div data-a=".9"><small>Temp</small><b>98.6°</b></div>
+    <div data-a="1.1"><small>SpO2</small><b>98%</b></div><div data-a="1.3"><small>Weight</small><b>72 kg</b></div><div data-a="1.5"><small>Sugar</small><b>182</b></div>
+   </div>
+   <div class="r red" data-a="5.0" data-m="x"><span class="n">Allergy · Drug<small>Amoxicillin + Clavulanic acid · rash</small></span><span class="b red">Severe</span></div>
+  </div></div>
+  <div class="card" data-a="8.2" style="padding:22px 26px">
+   <div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700"><span class="sw on"></span>No known allergies<span class="b" style="margin-left:auto">Who · when</span></div>
+   <div style="font-size:24px;color:var(--mut);font-weight:600;margin-top:10px">For the next patient: checked by Nurse Sadia, 7:20 pm</div>
+  </div>
+ </section>
+
+ <!-- V10 history -->
+ <section class="sc" id="v10">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Visit history</b><span class="b">Patient history</span></div>
+   <div class="chx" data-a=".4"><span>All 6</span><span>OPD (4)</span><span>Lab (2)</span><span>Radiology (0)</span></div>
+   <div class="r" data-a="1.0" data-m="x"><span class="n">12 Nov · OPD<small>Dr. Hamza Rafiq · Hypertension</small></span><span class="b">View</span></div>
+   <div class="r" data-a="1.4" data-m="x"><span class="n">12 Nov · Lab<small>HbA1c 7.9 · Lipid profile</small></span><span class="b">View</span></div>
+   <div class="r" data-a="1.8" data-m="x"><span class="n">3 Sep · OPD<small>Dr. Hamza Rafiq · Diabetes</small></span><span class="b">View</span></div>
+  </div></div>
+  <div class="card" data-a="6.0" style="padding:22px 26px">
+   <b style="font-size:32px">Family history</b>
+   <div class="chx"><span>Father · Diabetes</span><span>Mother · Hypertension</span></div>
+  </div>
+ </section>
+
+ <!-- V11 diagnosis -->
+ <section class="sc" id="v11">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Diagnosis</b><small>ICD</small></div>
+   <div class="seg"><span>Provisional</span><span>Differential</span><span class="on">Final</span></div>
+   <div class="srch" data-a=".6">⌕ <span data-a=".8">hyperten</span></div>
+   <div class="r hl" data-a="2.0" data-m="x"><span class="n">Essential hypertension</span><span class="b ph">I10</span></div>
+   <div class="r hl" data-a="3.0" data-m="x"><span class="n">Type 2 diabetes mellitus</span><span class="b ph">E11</span></div>
+   <div class="r" data-a="5.6" data-m="x"><span class="n">★ Favourites<small>Your most-used diagnoses come first</small></span></div>
+  </div></div>
+ </section>
+
+ <!-- V12 tests advised -->
+ <section class="sc" id="v12">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Advised tests</b><small>Sana Tariq</small></div>
+   <div class="gh" style="color:var(--c-pink)">Lab</div>
+   <div class="chx" data-a=".6"><span>HbA1c</span><span>Lipid profile</span><span>Urine R/E</span></div>
+   <div class="gh" style="color:var(--c-cyan)" data-a="1.4">Radiology</div>
+   <div class="chx" data-a="1.6"><span>Chest X-ray PA</span></div>
+   <div class="gh" style="color:var(--c-red)" data-a="2.2">ECG · ECHO</div>
+   <div class="chx" data-a="2.4"><span>ECG</span></div>
+  </div></div>
+  <div class="lf sm" data-a="5.4">
+   <div class="tile pink"><img src="img/lab.svg" alt=""><b>Lab counter</b></div>
+   <div class="ar"><span data-w="100" data-wa="5.8"></span></div>
+   <div class="tile cyan"><img src="img/radiology.svg" alt=""><b>Radiology</b></div>
+  </div>
+ </section>
+
+ <!-- V13 prescription -->
+ <section class="sc" id="v13">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Prescription</b><small>Stock · Main pharmacy</small></div>
+   <div class="r" data-a=".6" data-m="x"><span class="n">Tab Glucophage 500MG<small>1 tab · BD · 30 days · Oral</small></span><span class="stk">240</span></div>
+   <div class="r" data-a="1.2" data-m="x"><span class="n">Tab Norvasc 5MG<small>1 tab · OD · 30 days · Oral</small></span><span class="stk">96</span></div>
+   <div class="r" data-a="1.8" data-m="x"><span class="n">Tab Panadol 500MG<small>2 tab · As needed · 5 days</small></span><span class="stk">400</span></div>
+   <div class="dd ph" data-a="4.4" style="margin-top:16px"><div><span>Frequency</span><span>OD · BD · TDS</span><span>As needed</span></div><div><span>Route</span><span>Oral · IV · IM</span><span>Topical</span></div></div>
+  </div></div>
+  <div class="alert ok" data-a="9.6" data-m="pop">✓ Qty worked out: 60 + 30 + 10</div>
+ </section>
+
+ <!-- V14 allergy block -->
+ <section class="sc" id="v14">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Prescription · Sana Tariq</b><span class="b red">Allergy on file</span></div>
+   <div class="r"><span class="n">Tab Glucophage 500MG<small>BD · 30 days</small></span><span class="stk">240</span></div>
+   <div class="r" data-a="1.6" data-m="x" data-on="2.6" data-cls="redo"><span class="n">Tab Augmentin 625MG<small>Amoxicillin + Clavulanic acid</small></span><b class="bad" data-a="2.6">✕</b></div>
+   <div class="ban" data-a="3.4">✕ Augmentin clashes with the allergy: Amoxicillin + Clavulanic acid. Not saved.</div>
+  </div></div>
+  <div class="alert" data-a="6.0" data-m="pop">✕ Prescription blocked</div>
+ </section>
+
+ <!-- V15 repeat -->
+ <section class="sc" id="v15">
+  <div class="win" data-a="0" data-url="app.tranzlo.com/opd/patient-opd" data-act="opd"><div class="main">
+   <div class="wt"><b>Visit · 12 Nov</b><small>Dr. Hamza Rafiq</small></div>
+   <div class="r"><span class="n">Tab Glucophage 500MG<small>BD · 30 days</small></span></div>
+   <div class="r"><span class="n">Tab Norvasc 5MG<small>OD · 30 days</small></span></div>
+   <div class="btn" data-a="1.2" data-on="2.2" data-cls="press">⟲ Repeat prescription</div>
+  </div></div>
+  <div class="alert ok" data-a="3.4" data-m="pop">✓ Copied to today's visit</div>
+ </section>
+
+ <!-- V16 follow-up + print -->
+ <section class="sc" id="v16">
+  <div class="card" data-a="0" data-off="6.0" style="padding:28px 30px">
+   <div class="kick">No follow-up set</div>
+   <b style="font-size:40px;display:block;margin-top:6px">When should Sana come back?</b>
+   <div class="fu"><span>1 week</span><span data-on="3.2" data-cls="on">2 weeks</span><span>1 month</span></div>
+   <div style="font-size:26px;color:var(--mut);font-weight:600;margin-top:14px">Print without follow-up</div>
+  </div>
+  <div class="rx2" data-show="6.0" data-a="6.0" data-m="pop">
+   <div class="h"><span class="hn">City Care Hospital</span><div><b>Dr. Hamza Rafiq</b><small>MBBS, FCPS · Medicine</small></div></div>
+   <div class="l"><span>Sana Tariq · MR-000124 · F · 34 y</span><span>BP 146/94</span></div>
+   <div class="m"><b>Tab Glucophage 500MG</b><span>1 tab · twice a day · 30 days</span></div>
+   <div class="m"><b>Tab Norvasc 5MG</b><span>1 tab · once a day · 30 days</span></div>
+   <div class="f"><span>Dx: I10, E11 · Tests: HbA1c, ECG</span><b>Follow-up: 31 Dec</b></div>
+  </div>
+ </section>
+
+ <!-- V17 to pharmacy + lab -->
+ <section class="sc" id="v17">
+  <div class="tile blue" data-a=".2" style="display:flex;align-items:center;gap:20px"><img src="img/opd.svg" alt=""><div style="flex:1"><b style="margin:0">Dr. Hamza Rafiq</b><small>Prescription saved · 7:48 pm</small></div><span class="b ok">Treated</span></div>
+  <div class="fl2" data-a="1.6">
+   <div class="tile cream"><img src="img/pharmacy.svg" alt=""><div><b>Pharmacy</b><small>Load last prescription</small></div><span class="b ok" data-a="3.4" data-m="pop">1 click</span></div>
+   <div class="tile pink"><img src="img/lab.svg" alt=""><div><b>Lab</b><small>Load advised tests</small></div><span class="b ok" data-a="4.0" data-m="pop">1 click</span></div>
+  </div>
+  <div class="alert ok" data-a="6.4" data-m="pop">✓ Nothing typed twice</div>
+ </section>
+
+ <!-- V18 doctor share + accounts -->
+ <section class="sc" id="v18">
+  <div class="tile gold" data-a="0" style="display:flex;align-items:center;gap:22px"><img src="img/doctor-share.svg" alt=""><div style="flex:1"><b style="margin:0">Doctor share</b><small>Dr. Hamza Rafiq · 60% of consultation</small></div><div style="text-align:right"><b style="margin:0;font-size:44px">Rs 1,200</b><span class="b">Automatic</span></div></div>
+  <div class="win" data-a="3.6" data-url="app.tranzlo.com/accounts/journal" data-act="fas-dashboard"><div class="main">
+   <div class="wt"><b>Accounts · OPD-3318</b><span class="b" data-a="6.6" data-m="pop">Posted by itself</span></div>
+   <div class="led" data-a="4.2" data-m="x"><span>Cash</span><span>2,000</span><span></span></div>
+   <div class="led" data-a="4.6" data-m="x"><span>OPD revenue</span><span></span><span>2,000</span></div>
+   <div class="led" data-a="5.0" data-m="x"><span>Doctor share expense</span><span>1,200</span><span></span></div>
+   <div class="led" data-a="5.4" data-m="x"><span>Dr. Hamza Rafiq</span><span></span><span>1,200</span></div>
+  </div></div>
+ </section>
+
+ <!-- V19 dashboard -->
+ <section class="sc" id="v19">
+  <div class="dash" data-a=".2">
+   <div class="win" data-url="app.tranzlo.com/opd/dashboard" data-act="opd"><div class="main">
+    <div class="wt"><b>OPD dashboard</b><span class="b ok">All branches</span></div>
+    <div class="kpis"><div><small>Patients</small><b>85</b></div><div class="g"><small>Treated</small><b>81</b></div><div class="o"><small>Waiting</small><b>4</b></div></div>
+    <div class="dot" data-a="1.0"><i></i>Consultations · Rs 1,42,000</div>
+    <div class="dot" data-a="1.3"><i style="background:var(--c-pink)"></i>Lab tests · Rs 96,500</div>
+    <div class="dot" data-a="1.6"><i style="background:var(--c-cyan)"></i>Radiology · Rs 38,000</div>
+    <div class="dot" data-a="1.9"><i class="o"></i>Procedures · Rs 22,000</div>
+    <div class="barsv"><span data-h="55" data-ha="1.0"></span><span data-h="68" data-ha="1.15"></span><span data-h="50" data-ha="1.3"></span><span data-h="74" data-ha="1.45"></span><span data-h="62" data-ha="1.6"></span><span data-h="80" data-ha="1.75"></span><span data-h="95" data-ha="1.9"></span></div>
+    <div style="height:56px"></div>
+   </div></div>
+   <div class="float" data-a="4.0" data-m="pop" style="width:330px"><small>OPD income today</small><b>2.98 L</b><em class="up">▲ 11% vs last week</em></div>
+  </div>
+ </section>
+
+ <!-- V20 CTA -->
+ <section class="sc" id="v20">
+  <div class="offer" data-a=".3"><div class="kick">Free offer</div><h3>Revenue leak review</h3><p>We check one month of your OPD billing and show you what was missed.</p></div>
+  <div class="dm" data-a="2.4" data-m="pop">Demo ke liye DM karein</div>
+  <div class="contact" data-a="3.6"><span>+92 371 2359006</span><span>www.tranzlo.com</span></div>
+  <div class="pills" data-a="4.4"><span>Cloud-based</span><span>Multi-branch</span><span>Urdu &amp; English</span></div>
+ </section>
+
+ </div>
+ <div class="cap" id="cap"></div>
+ <div class="prog" id="prog"></div>
+</div></div>
+<div id="ctl"><button id="pp" type="button">Pause</button><input id="sk" type="range" min="0" max="240" step="0.05" value="0" aria-label="Time"><span id="tt">0.0 s</span></div>
+<script>
+// Section lengths in seconds. When the voice clips are recorded, put each clip's real length here.
+const SEC = [
+ ['v1', 12, 'The problem', '14 mareezon ki fee kahan?', [[0, 'Today *85* patients saw your doctors.'], [3.4, 'Only *71* fees were billed.'], [6.4, 'Patients waited two hours, and their *old file* was nowhere.']]],
+ ['v2', 10, 'The problem', 'Roz ke sawal.', [[0, 'How many patients did each doctor see? Nobody knows.'], [3.3, 'What was prescribed last time? Nobody knows.'], [6.3, 'What is each doctor\'s share? Nobody knows.']]],
+ ['v3', 8, 'How big hospitals work', 'Har mareez, ek MR number.', [[0, 'Big hospitals give every patient *one number* and one file.'], [3.4, 'From the counter to the prescription. *Tranzlo* does exactly that.']]],
+ ['v4', 12, 'Registration', 'Mareez dhoondo, seconds mein.', [[0, 'Search by *phone*, MR number, name or CNIC.'], [4.6, 'A new patient gets an *MR number* by itself.'], [8.2, 'The same CNIC twice? *Blocked*. No duplicate files.']]],
+ ['v5', 8, 'Patient card', 'Mareez ka apna card.', [[0, 'A wallet-size *patient card*, printed at the counter.'], [3.6, 'Next time, just the *MR number*.']]],
+ ['v6', 14, 'Online booking', 'Appointment, phone se.', [[0, 'Set each doctor\'s *hours* once.'], [2.6, 'Patients book a free slot *online*.'], [7.4, 'Doctor on leave? Those slots *close* by themselves.']]],
+ ['v7', 12, 'Booking', 'Fee pehle, token saath.', [[0, 'Book the consultation: doctor, and *cash or panel* rate.'], [4.6, 'The fee is billed and a *token* prints on the receipt.']]],
+ ['v8', 10, 'Queue', 'Kaun intezaar mein, kaun ho gaya.', [[0, 'Every doctor sees a live *waiting* list.'], [5.2, 'Patient seen? Straight to *treated*.']]],
+ ['v9', 12, 'Vitals', 'Vitals aur allergy, pehle.', [[0, 'The nurse records *vitals*.'], [4.6, 'Allergies go on the patient\'s file, with how *severe*.'], [7.8, 'No allergies? Ticked on purpose, with *who* checked.']]],
+ ['v10', 12, 'History', 'Pichla sab kuch, ek jagah.', [[0, 'Every past visit, test and report *in one place*.'], [5.6, 'Medical and *family history* stay with the patient.']]],
+ ['v11', 10, 'Diagnosis', 'Diagnosis, ICD code ke saath.', [[0, 'Diagnosis from the *ICD* list.'], [2.2, 'Provisional, differential and *final*.'], [5.4, 'Your most-used diagnoses come *first*.']]],
+ ['v12', 10, 'Advised tests', 'Test likho, lab tak pohnche.', [[0, 'Lab, radiology and *ECG*, advised in one place.'], [5.2, 'They reach the *lab* and *radiology* counters by themselves.']]],
+ ['v13', 14, 'Prescription', 'Saaf, parhne wala nuskha.', [[0, 'Medicines with *dose*, frequency, duration and route.'], [4.2, 'Frequency and route from a *list*, never handwriting.'], [8.4, 'Pharmacy *stock* right there, and the quantity is worked out.']]],
+ ['v14', 10, 'Patient safety', 'Allergy wali dawai? Ruk jaye gi.', [[0, 'The patient is allergic to *Amoxicillin*.'], [2.4, 'The doctor writes *Augmentin*? The line turns red,'], [5.6, 'and the prescription will not *save*.']]],
+ ['v15', 8, 'Repeat prescription', 'Wohi dawai, ek click.', [[0, 'Same medicines as last time?'], [1.4, '*Repeat prescription*: copied in one click.']]],
+ ['v16', 12, 'Follow-up & print', 'Follow-up yaad, nuskha print.', [[0, 'No *follow-up* date? A reminder before printing.'], [3.0, 'One click: *2 weeks*.'], [6.0, 'A clean, printed *prescription*, with tests and follow-up.']]],
+ ['v17', 10, 'Pharmacy & lab', 'Ek dafa likho, har jagah pohnche.', [[0, 'The pharmacy and the lab load it in *one click*.'], [6.0, '*Nothing* is typed twice.']]],
+ ['v18', 10, 'Accounts', 'Doctor share aur accounts, khud.', [[0, '*Doctor share* is worked out by itself.'], [3.6, 'Every fee posts to the *accounts* by itself.']]],
+ ['v19', 10, 'Owner', 'Sab kuch aapke saamne.', [[0, 'Patients, income and every department, on *your phone*.']]],
+ ['v20', 8, 'Book a free demo', 'Aapke OPD ke hisaab se set.', [[0, 'Not ready-made: set up *for your hospital*.'], [3.4, 'For a demo, send us a *DM*.']]]
+];
+let acc = 0; SEC.forEach(s => { s.s = acc; acc += s[1]; });
+const DUR = acc;
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const out = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * (1 - cl((t - (b - f)) / f));
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+
+// app-window chrome and sidebar
+const SIDE = ['patient', 'appointment', 'opd', 'ipd', 'lab', 'radiology', 'pharmacy', 'fas-dashboard'];
+document.querySelectorAll('.win').forEach(w => {
+  const m = w.querySelector('.main');
+  const wc = document.createElement('div'); wc.className = 'wc'; wc.innerHTML = `<i></i><i></i><i></i><em>${w.dataset.url}</em>`;
+  const wb = document.createElement('div'); wb.className = 'wb';
+  wb.innerHTML = `<div class="side">${SIDE.map(n => `<span${n === w.dataset.act ? ' class="on"' : ''}><img src="img/${n}.svg" alt=""></span>`).join('')}</div>`;
+  w.insertBefore(wc, m); w.insertBefore(wb, m); wb.appendChild(m);
+});
+const els = {};
+SEC.forEach(([id]) => { els[id] = [...$(id).querySelectorAll('[data-a],[data-c],[data-on],[data-show],[data-off],[data-w],[data-h]')]; });
+
+function anim(e, lt) {
+  const d = e.dataset;
+  if (d.show !== undefined || d.off !== undefined) {
+    const hide = (d.show !== undefined && lt < +d.show) || (d.off !== undefined && lt >= +d.off);
+    e.style.display = hide ? 'none' : (d.disp || '');
+  }
+  if (d.on !== undefined) e.classList.toggle(d.cls, lt >= +d.on && lt < (d.to !== undefined ? +d.to : 1e9));
+  if (d.a !== undefined) {
+    const p = cl((lt - +d.a) / .45), m = d.m || 'up';
+    e.style.opacity = p;
+    e.style.transform = m === 'x' ? `translateX(${(1 - ez(p)) * 40}px)` : m === 'pop' ? `scale(${.85 + .15 * back(p)})` : `translateY(${(1 - ez(p)) * 28}px)`;
+  }
+  if (d.c !== undefined) e.textContent = fmt(+d.c * out((lt - +(d.ca || 0)) / 1.3));
+  if (d.w !== undefined) e.style.width = (+d.w * ez((lt - +(d.wa || 0)) / 1.2)) + '%';
+  if (d.h !== undefined) e.style.height = (+d.h * out((lt - +(d.ha || 0)) / .8)) + '%';
+}
+
+let capKey = '';
+function caption(t) {
+  const el = $('cap');
+  let cur = null;
+  for (const s of SEC) { const caps = s[4]; for (let i = 0; i < caps.length; i++) { const a = s.s + caps[i][0], b = i + 1 < caps.length ? s.s + caps[i + 1][0] : s.s + s[1]; if (t >= a && t < b) cur = [a, b, caps[i][1]]; } }
+  if (!cur) { el.style.opacity = 0; return; }
+  const [a, b, tx] = cur, key = a + tx;
+  if (key !== capKey) {
+    capKey = key;
+    let ink = false; el.innerHTML = '<div>' + tx.split(' ').map(w => { if (w.startsWith('*')) ink = true; const k = ink; if (/\*[.,?!:]*$/.test(w)) ink = false; return `<span${k ? ' data-k="1"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ') + '</div>';
+  }
+  const ws = el.querySelectorAll('span'), p = cl((t - a) / Math.min(1.8, (b - a) * .55));
+  ws.forEach((w, i) => { const on = i < p * ws.length + .5; w.className = on ? (w.dataset.k ? 'key' : 'on') : ''; });
+  el.style.opacity = win(t, a, b + .1, .2);
+}
+
+function render(t) {
+  for (const s of SEC) {
+    const [id, d, kick, head] = s, a = s.s, b = a + d, e = $(id);
+    const o = s === SEC[0] ? 1 - cl((t - (b - .35)) / .35) : win(t, a, b, .35);
+    e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden';
+    if (o > 0) {
+      const lt = t - a;
+      e.style.transform = `translateY(${(1 - ez(cl(lt / .45))) * 24}px)`;
+      els[id].forEach(x => anim(x, lt));
+    }
+    if (t >= a && t < b) {
+      if ($('hd').textContent !== head) { $('hd').textContent = head; $('kk').textContent = kick; }
+      const ho = s === SEC[0] ? 1 - cl((t - (b - .35)) / .35) : win(t, a, b, .35);
+      $('lp').style.opacity = ho; $('lp').style.transform = `translateY(${(1 - ez(cl((t - a) / .5))) * 20}px)`;
+    }
+  }
+  caption(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+}
+
+const LAND = new URLSearchParams(location.search).has('land'); if (LAND) document.body.classList.add('land');
+const VW = LAND ? 1920 : 1080, VH = LAND ? 1080 : 1920;
+function fit() { const s = Math.min(innerWidth / VW, (innerHeight - 70) / VH); const f = $('fit'); f.style.width = VW * s + 'px'; f.style.height = VH * s + 'px'; $('v').style.transform = `scale(${s})`; }
+window.renderAt = t => render(t);
+const rec = new URLSearchParams(location.search).has('rec');
+if (rec) document.body.classList.add('rec');
+$('sk').max = DUR;
+let T = 0, playing = !rec, last = performance.now();
+$('pp').onclick = () => { playing = !playing; $('pp').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); };
+$('sk').oninput = e => { T = +e.target.value; render(T); };
+function loop(now) { if (playing) { T += (now - last) / 1000; if (T > DUR) T = 0; $('sk').value = T; $('tt').textContent = T.toFixed(1) + ' s'; render(T); } last = now; requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { render(0); window.ready = true; if (!rec) { fit(); addEventListener('resize', fit); requestAnimationFrame(loop); } });
+</script>
+</body></html>
