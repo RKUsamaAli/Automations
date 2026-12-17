@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Two-page A4 brochure for the Tranzlo pharmacy module: re-order list, bonus units, batch and expiry on receiving, prescription to counter, drug-allergy block, ward requisitions onto the IPD bill, FBR invoicing, expiry status, purchase returns, stock adjustment with approval, profit and automatic accounts.">
+<title>Tranzlo Pharmacy · brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#1c3a33;--body:#4f5a58;--mut:#6a7472;--brand:#2f6052;--gold:#b8802a;--mint:#edf7f3;--band:#f4f8f7;--line:#e3ebe8;--bad:#b4493b;
+ --t-blue:#eff7ff;--b-blue:#d9e8fb;--t-red:#fff4f3;--b-red:#f6dad6;--t-pur:#f8f5fd;--b-pur:#e6ddf6;--t-pink:#faf5f9;--b-pink:#f0dce9;--t-cyan:#f0f9fd;--b-cyan:#d4ecf5;--t-grn:#eff9f4;--b-grn:#d3ece0;--t-gold:#fbf8f0;--b-gold:#efe4c8;--t-cream:#fef7ec;--b-cream:#f3dfba}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d9e4e0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:794px;height:1123px;margin:24px auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}}
+.px{padding:0 48px}
+.kick{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:36px;line-height:1.04;font-weight:800;letter-spacing:-.035em}
+h2{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:12.5px;line-height:1.55;color:var(--body);font-weight:500}
+/* hero */
+.hero{background:var(--mint);position:relative;padding:34px 48px 56px;display:flex;gap:22px;align-items:center}
+.hero .w{position:absolute;left:0;right:0;bottom:-1px;height:30px}
+.hero .t{flex:1;min-width:0;position:relative;z-index:1}
+.hero h1{margin-top:12px}
+.hero .lead{margin-top:12px;max-width:330px}
+.hero .img{width:330px;flex:none;position:relative;z-index:1}
+.hero .img img{width:100%;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.pills span{font-size:11px;font-weight:700;background:#fff;border:1.2px solid var(--line);border-radius:999px;padding:6px 12px}
+/* module cards */
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.mod{border-radius:11px;padding:12px 13px;border:1.2px solid var(--line)}
+.mod img{width:24px;height:24px;display:block}
+.mod b{display:block;font-size:12.5px;font-weight:800;margin-top:8px;letter-spacing:-.01em}
+.mod span{display:block;font-size:10.5px;color:var(--mut);font-weight:500;margin-top:2px;line-height:1.35}
+.blue{background:var(--t-blue);border-color:var(--b-blue)}.red{background:var(--t-red);border-color:var(--b-red)}.pur{background:var(--t-pur);border-color:var(--b-pur)}.pink{background:var(--t-pink);border-color:var(--b-pink)}.cyan{background:var(--t-cyan);border-color:var(--b-cyan)}.grn{background:var(--t-grn);border-color:var(--b-grn)}.gold{background:var(--t-gold);border-color:var(--b-gold)}.cream{background:var(--t-cream);border-color:var(--b-cream)}
+.sub{font-size:12.5px;font-weight:800;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:11px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--band);border:1.2px solid var(--line)}
+.chips span.g{background:var(--t-cream);border-color:var(--b-cream)}
+/* band */
+.band{background:var(--band);border-top:1.2px solid var(--line);border-bottom:1.2px solid var(--line);padding:18px 48px 20px;margin-top:18px}
+.loss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.loss>div{background:#fff;border:1.2px solid var(--line);border-radius:11px;padding:12px 13px}
+.loss .k{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
+.loss .x{font-size:11.5px;font-weight:700;color:var(--bad);margin-top:7px}
+.loss .x::before{content:'✕ ';font-weight:800}
+.loss .v{font-size:12px;font-weight:800;color:var(--brand);margin-top:6px;line-height:1.3;padding-left:14px;text-indent:-14px}
+.loss .v::before{content:'✓ '}
+/* ask + offer */
+.ask{display:grid;grid-template-columns:1fr 250px;gap:26px;align-items:center;margin-top:18px}
+.q{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;margin-top:9px}
+.q i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#fae9cf;color:#a06818;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.call{font-size:12.5px;font-weight:800;color:var(--brand);margin-top:12px}
+.offer{background:var(--t-cream);border:1.2px solid var(--b-cream);border-radius:12px;padding:16px 18px}
+.offer .kick{color:#a06818}
+.offer b{display:block;font-size:17px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.offer p{font-size:11.5px;color:var(--body);margin-top:6px;line-height:1.5;font-weight:500}
+/* footer */
+.grow{flex:1}
+.foot{border-top:1.2px solid var(--line);padding:16px 48px 18px;display:flex;align-items:center;gap:20px;font-size:12px;font-weight:700}
+.foot b{flex:1;font-weight:800}
+.foot span{color:var(--brand)}
+/* page 2 */
+.head{display:flex;justify-content:space-between;align-items:center;padding:30px 48px 0}
+.head img{height:30px}
+.head .kick{color:var(--brand)}
+.hero2{margin:18px 24px 0;background:var(--mint);border-radius:22px;padding:26px 24px 26px 28px;display:flex;gap:20px;align-items:center}
+.hero2 .t{flex:1}
+.hero2 h1{font-size:30px;margin-top:10px}
+.hero2 .lead{margin-top:10px}
+.hero2 .img{width:370px;flex:none}
+.hero2 .img img{width:100%;display:block}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.sech small{font-size:12px;font-weight:700;color:var(--brand)}
+.auto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.au{display:flex;gap:11px;border-radius:12px;padding:12px 13px;border:1.2px solid var(--line)}
+.au .ic{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.75);display:grid;place-items:center;flex:none}
+.au .ic img{width:21px;height:21px}
+.au b{font-size:12.5px;font-weight:800}
+.au .bd{display:inline-block;margin-left:6px;font-size:8.5px;font-weight:800;letter-spacing:.1em;color:var(--brand);background:#fff;border:1.2px solid var(--b-grn);border-radius:999px;padding:2px 7px;vertical-align:2px}
+.au .bd.o{color:#a06818;border-color:var(--b-cream)}
+.au p{font-size:10.5px;color:var(--body);margin-top:3px;line-height:1.45;font-weight:500}
+.safe{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:center;margin-top:10px}
+.safe img{width:100%;display:block}
+.cl{list-style:none}
+.cl li{display:flex;gap:9px;font-size:11px;color:var(--body);line-height:1.45;padding:7px 0;border-bottom:1.2px solid var(--line);font-weight:500}
+.cl li:last-child{border-bottom:0}
+.cl li::before{content:'✓';flex:none;width:18px;height:18px;border-radius:5px;background:var(--t-grn);color:#1f8a57;display:grid;place-items:center;font-size:10px;font-weight:800}
+.cl b{display:block;font-size:12px;color:var(--ink);font-weight:800}
+</style></head><body>
+
+<!-- FRONT -->
+<section class="page">
+ <div class="hero">
+  <div class="t">
+   <div class="kick">Tranzlo Pharmacy</div>
+   <h1 style="font-size:33px">Every medicine billed.<br>No expiry losses.</h1>
+   <p class="lead">From the supplier's order to the patient's bill, every box carries its batch and expiry. You see what is running out, what is expiring and what each medicine earns.</p>
+   <div class="pills"><span>Batch &amp; expiry</span><span>Allergy check</span><span>FBR invoicing</span></div>
+  </div>
+  <div class="img"><img src="shots/dash.png" alt="Pharmacy dashboard with stock value, re-order, stock-outs, near expiry, expired and dead stock"></div>
+  <svg class="w" viewBox="0 0 794 30" preserveAspectRatio="none"><path d="M0 18 C 190 0, 380 30, 560 14 S 740 4, 794 12 L794 30 L0 30 Z" fill="#fff"/></svg>
+ </div>
+
+ <div class="px" style="margin-top:14px">
+  <div class="mods">
+   <div class="mod blue"><img src="../img/cart.svg" alt=""><b>Purchase</b><span>Orders with bonus units</span></div>
+   <div class="mod cream"><img src="../img/ims.svg" alt=""><b>Receiving</b><span>Batch &amp; expiry required</span></div>
+   <div class="mod pink"><img src="../img/pharmacy.svg" alt=""><b>Medicines</b><span>Brand with its generic</span></div>
+   <div class="mod grn"><img src="../img/patient.svg" alt=""><b>Counter sale</b><span>Last prescription loads</span></div>
+   <div class="mod red"><img src="../img/opd.svg" alt=""><b>Patient safety</b><span>Drug-allergy block</span></div>
+   <div class="mod pur"><img src="../img/ipd.svg" alt=""><b>Wards</b><span>Requisition to IPD bill</span></div>
+   <div class="mod gold"><img src="../img/ims.svg" alt=""><b>Expiry</b><span>Near expiry shown early</span></div>
+   <div class="mod cyan"><img src="../img/fas-dashboard.svg" alt=""><b>Accounts</b><span>Profit, automatic posting</span></div>
+  </div>
+  <div class="sub">Plus, built in</div>
+  <div class="chips"><span>Re-order list</span><span>Min &amp; max levels</span><span>Batch choice at sale</span><span>FBR Digital Invoice &amp; POS</span><span>Sale returns</span><span>Purchase returns</span><span class="g">Load last prescription</span><span class="g">Allergy block</span><span class="g">Bonus quantity</span><span>Stock adjustment approval</span><span>Item ledger</span><span>Multiple stores</span></div>
+ </div>
+
+ <div class="band">
+  <h2>Where pharmacies lose money, and how Tranzlo stops it</h2>
+  <div class="loss">
+   <div><div class="k">EXPIRY</div><div class="x">Expired stock thrown away</div><div class="v">Near expiry shown in time to sell or return</div></div>
+   <div><div class="k">WARDS</div><div class="x">Ward medicines never charged</div><div class="v">Deliveries land on the IPD bill</div></div>
+   <div><div class="k">STOCK</div><div class="x">Shelf and register differ</div><div class="v">Every difference needs a reason</div></div>
+   <div><div class="k">BUYING</div><div class="x">Ordering by guesswork</div><div class="v">Re-order list says how much</div></div>
+  </div>
+ </div>
+
+ <div class="px ask">
+  <div>
+   <h2>Ask your pharmacy today</h2>
+   <div class="q"><i>1</i>Which medicines will run out this week?</div>
+   <div class="q"><i>2</i>How much stock expires in the next 90 days?</div>
+   <div class="q"><i>3</i>What profit did each medicine make last month?</div>
+   <div class="call">No answer in a minute? Call us.</div>
+  </div>
+  <div class="offer"><div class="kick">Free offer</div><b>Stock &amp; expiry review</b><p>We check one month of your pharmacy stock and show you what was lost.</p></div>
+ </div>
+
+ <div class="grow"></div>
+ <div class="foot"><b>Book a free demo</b><span>+92 371 2359006</span><span>sales@tranzlo.com</span><span>www.tranzlo.com</span></div>
+</section>
+
+<!-- BACK -->
+<section class="page">
+ <div class="head"><img src="../img/tranzlo.png" alt="Tranzlo"><span class="kick">Tranzlo Pharmacy</span></div>
+ <div class="hero2">
+  <div class="t">
+   <div class="kick">Expiry &amp; stock</div>
+   <h1>Expiry seen early.<br>Stock always matched.</h1>
+   <p class="lead">Every batch carries its expiry from the day it arrives. Near-expiry stock shows in time to sell it or send it back to the supplier.</p>
+  </div>
+  <div class="img"><img src="shots/expiry.png" alt="Expiry status with valid, near-expiry and expired batches and their value"></div>
+ </div>
+
+ <div class="px">
+  <div class="sech"><h2>The hectic work, now automatic</h2><small>What used to take hours</small></div>
+  <div class="auto">
+   <div class="au gold"><span class="ic"><img src="../img/ims.svg" alt=""></span><div><b>Re-order suggestions</b><span class="bd">Automatic</span><p>Low stock comes onto the re-order list, with how much to order up to the maximum.</p></div></div>
+   <div class="au blue"><span class="ic"><img src="../img/cart.svg" alt=""></span><div><b>Bonus units</b><span class="bd">Automatic</span><p>Free units go into stock; the supplier's bill stays on the paid quantity.</p></div></div>
+   <div class="au grn"><span class="ic"><img src="../img/patient.svg" alt=""></span><div><b>Prescription to counter</b><span class="bd o">1 click</span><p>The doctor's medicines load at the counter, with the doctor's name and time.</p></div></div>
+   <div class="au pur"><span class="ic"><img src="../img/ipd.svg" alt=""></span><div><b>Ward medicines to the bill</b><span class="bd">Automatic</span><p>Deliveries against a nurse's requisition go onto the patient's IPD bill.</p></div></div>
+   <div class="au cyan"><span class="ic"><img src="../img/bms.svg" alt=""></span><div><b>FBR invoicing</b><span class="bd o">1 click</span><p>Post sales to FBR Digital Invoice or FBR POS, and see which are pending.</p></div></div>
+   <div class="au cream"><span class="ic"><img src="../img/fas-dashboard.svg" alt=""></span><div><b>Accounts and profit</b><span class="bd">Automatic</span><p>Every sale posts cash, sales, cost of goods and stock; profit per medicine.</p></div></div>
+  </div>
+
+  <div class="sech"><h2>Safe for patients, tight on stock</h2><small>Control built in</small></div>
+  <div class="safe">
+   <img src="shots/allergy.png" alt="Sale screen blocking Cap Amoxil for a patient allergic to Amoxicillin">
+   <ul class="cl">
+    <li><div><b>Allergy block</b>A brand is caught by its generic; the sale will not save.</div></li>
+    <li><div><b>Batch and expiry required</b>Goods cannot be received without them.</div></li>
+    <li><div><b>Reasons and approval</b>Damage, expiry or count: every adjustment is approved first.</div></li>
+    <li><div><b>Full item ledger</b>Every box in and out, by whom and when.</div></li>
+   </ul>
+  </div>
+ <div class="sech"><h2>One system with the rest of your hospital</h2><small>One login</small></div>
+  <div class="chips"><span>Patients &amp; Booking</span><span>OPD</span><span>IPD &amp; Wards</span><span>Laboratory</span><span>Radiology</span><span>Billing &amp; Share</span><span>Accounts</span></div>
+ </div>
+
+ <div class="grow"></div>
+ <div class="foot"><b>Book a free demo</b><span>+92 371 2359006</span><span>sales@tranzlo.com</span><span>www.tranzlo.com</span></div>
+</section>
+</body></html>
