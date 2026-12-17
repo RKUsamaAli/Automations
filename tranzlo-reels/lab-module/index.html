@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo Lab · full module video</title>
+<meta name="claude:search" content="Vertical 9:16 animated video, about three and a half minutes, walking through a laboratory software module: tests done but not billed, booking from the doctor's advised tests, choosing in-house or an outside lab per test, barcodes, sample rejection, result entry with ranges and critical values, culture, histopathology and PCR, sending a test outside when a machine is down, tracking outside lab reports, pathologist verification with amended versions, second opinion from another lab, QR online reports, outside lab accounts, doctor share, the audit trail and the owner's phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9f7;--mint:#e2efe9;--line:#d3e3dc;--ink:#1f3a36;--mut:#586870;--brand:#2d6254;--amber:#a86a12;--ambg:#fbf3e4;--gold:#e0a83a;--red:#c5221f;--redbg:#fdecea;--ok:#1e8e5a;--okbg:#e3f5ec;--soft:#f6faf8}
+*{box-sizing:border-box;margin:0}
+html,body{background:#cfdcd6;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#fit{position:relative}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0}
+#v::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 30%,#fff 0,rgba(255,255,255,0) 70%),repeating-linear-gradient(0deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px)}
+.top{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.top img{height:58px}
+#topic{font-size:28px;font-weight:800;letter-spacing:.08em;color:var(--brand);background:#fff;border:3px solid var(--brand);border-radius:999px;padding:10px 26px;text-transform:uppercase}
+.sc{position:absolute;left:60px;right:60px;top:180px;height:1360px;opacity:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.k{font-size:36px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+h1{font-size:100px;line-height:1;font-weight:800;letter-spacing:-.03em}
+h2{font-size:72px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.card{background:#fff;border:3px solid var(--line);border-radius:36px;box-shadow:0 24px 50px rgba(31,58,54,.1);padding:40px 42px}
+.scr{padding:0;overflow:hidden}
+.sh{display:flex;align-items:center;gap:20px;background:var(--brand);color:#fff;padding:24px 36px;font-size:36px;font-weight:800}
+.sh img{width:52px;height:52px;background:#fff;border-radius:14px;padding:6px}
+.sh span{margin-left:auto;font-size:28px;opacity:.85}
+.sb{padding:26px 36px 36px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--soft);border-radius:22px;padding:24px 30px;font-size:42px;font-weight:700;margin-top:14px}
+.row.hl{background:var(--mint);outline:4px solid var(--brand)}
+.row.bad,.row.crit{background:var(--redbg)}
+.row.crit{outline:4px solid var(--red)}
+.row .nm{flex:1}.row .nm small{display:block;font-size:28px;color:var(--mut);font-weight:600;margin-top:2px}
+.row b.r{color:var(--red)}
+.tag{font-size:30px;font-weight:800;padding:8px 18px;border-radius:12px;background:var(--mint);color:var(--brand);white-space:nowrap}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.a{background:var(--ambg);color:var(--amber)}.tag.g{background:var(--okbg);color:var(--ok)}.tag.d{background:var(--brand);color:#fff}
+.chip{display:inline-block;font-size:36px;font-weight:800;padding:12px 26px;border-radius:16px;background:var(--soft);color:var(--mut);margin:10px 10px 0 0;border:3px solid var(--line)}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stamp{position:relative;align-self:center;font-size:88px;font-weight:800;color:var(--red);border:10px solid var(--red);border-radius:24px;padding:12px 34px;white-space:nowrap;background:rgba(255,255,255,.9)}
+.stamp.g{color:var(--ok);border-color:var(--ok)}
+.btnx{display:inline-flex;align-items:center;gap:14px;font-size:38px;font-weight:800;color:#fff;background:var(--brand);border-radius:20px;padding:18px 30px;margin-top:18px}
+.btnx.press{background:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tiles div{background:var(--soft);border-radius:20px;padding:20px 22px}
+.tiles small{display:block;font-size:28px;color:var(--mut);font-weight:700}.tiles b{font-size:48px}
+.tiles .g{background:var(--okbg)}.tiles .g b{color:var(--ok)}.tiles .a{background:var(--ambg)}.tiles .a b{color:var(--amber)}
+.sub{font-size:32px;font-weight:700;color:var(--mut)}
+.pt{display:flex;align-items:center;gap:24px}
+.pt .ph{width:110px;height:110px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-size:40px;font-weight:800;color:#8a4e33;flex:none}
+.pt b{font-size:48px;display:block}.pt span{font-size:32px;color:var(--mut);font-weight:600}
+/* hook */
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cnt small{display:block;font-size:38px;font-weight:700;color:var(--mut);line-height:1.2}
+.cnt b{display:block;font-size:200px;line-height:1;font-weight:800;letter-spacing:-.04em;margin-top:18px}
+.cnt img{width:80px;height:80px;margin-bottom:12px}
+.cnt.bad{border-color:var(--red)}.cnt.bad b{color:var(--red)}
+.loss{display:flex;flex-direction:column;gap:12px;padding:50px}
+.loss .eq{font-size:46px;font-weight:700;color:var(--mut)}
+.loss .big{font-size:140px;font-weight:800;color:var(--red);letter-spacing:-.04em;line-height:1}
+.loss .big span{font-size:56px;color:var(--mut);letter-spacing:0}
+.loss .mo{font-size:50px;font-weight:800;background:var(--redbg);border-radius:18px;padding:12px 22px;align-self:flex-start}
+/* questions */
+.q{position:relative;padding:52px 46px;display:flex;align-items:center;gap:30px}
+.q .ic{width:116px;height:116px;border-radius:30px;background:var(--mint);display:grid;place-items:center;flex:none}
+.q .ic img{width:70px;height:70px}
+.q p{font-size:58px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.q p small{display:block;font-size:34px;font-weight:600;color:var(--mut);margin-top:8px;letter-spacing:0}
+.pn{position:absolute;right:30px;bottom:-26px;font-size:40px;font-weight:800;color:var(--red);border:6px solid var(--red);border-radius:14px;padding:4px 18px;background:#fff;transform:rotate(-6deg)}
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:18px}
+.pipe div{display:flex;align-items:center;gap:28px;font-size:54px;font-weight:800;color:#a9b8b3;background:#fff;border:3px solid var(--line);border-radius:28px;padding:22px 30px}
+.pipe i{font-style:normal;width:76px;height:76px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center;font-size:38px;flex:none}
+.pipe div.on{color:var(--ink);border-color:var(--brand)}.pipe div.on i{background:var(--brand)}
+.idn{font-size:60px;font-weight:800;color:#fff;background:var(--brand);border-radius:22px;padding:14px 30px;align-self:flex-start}
+/* dropdown, receipt */
+.dd{border:3px solid var(--brand);border-radius:20px;overflow:hidden;margin-top:12px;background:#fff}
+.dd div{font-size:38px;font-weight:700;padding:18px 28px;border-top:2px solid var(--line)}
+.dd div:first-child{border-top:0}.dd div.on{background:var(--mint);color:var(--brand);font-weight:800}
+.rcpt{align-self:center;width:620px;background:#fff;padding:34px 38px;font-family:ui-monospace,Menlo,monospace;font-size:30px;line-height:1.5;box-shadow:0 20px 40px rgba(31,58,54,.15);border-radius:6px}
+.rcpt .h{font-family:'Plus Jakarta Sans';font-weight:800;font-size:36px;text-align:center}
+.rcpt hr{border:0;border-top:3px dashed #b8cfc6;margin:12px 0}
+.rcpt .hi{background:var(--ambg);font-weight:700;padding:4px 8px;border-radius:6px}
+/* tubes & barcode */
+.tubes{display:flex;gap:26px;justify-content:center;align-items:flex-end;margin-top:10px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:30px;font-weight:800;color:var(--mut)}
+.tb i{display:block;width:86px;height:250px;border-radius:14px 14px 43px 43px;background:linear-gradient(#fff 0 22%,#f3d3d3 22% 100%);border:4px solid #b8cfc6;position:relative}
+.tb i::before{content:'';position:absolute;left:-6px;right:-6px;top:-26px;height:40px;border-radius:10px;background:var(--c)}
+.lbl{border:3px dashed #b8cfc6;border-radius:18px;padding:22px 28px;font-size:32px;font-weight:700;background:#fff;position:relative;overflow:hidden}
+.bars{height:84px;margin:12px 0;background:repeating-linear-gradient(90deg,#1f3a36 0 4px,#fff 4px 8px,#1f3a36 8px 10px,#fff 10px 16px,#1f3a36 16px 22px,#fff 22px 26px)}
+.scan{position:absolute;left:0;right:0;height:8px;background:var(--red);box-shadow:0 0 22px var(--red);top:40%;opacity:0}
+/* tables */
+.th{display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:10px;font-size:28px;font-weight:800;color:var(--mut);padding:0 30px;margin-top:8px}
+.tr{display:grid;grid-template-columns:1.3fr 1fr 1.25fr;gap:10px;align-items:center;background:var(--soft);border-radius:20px;padding:22px 30px;font-size:40px;font-weight:700;margin-top:12px}
+.tr small{font-size:28px;color:var(--mut);font-weight:600}
+.tr.hi{background:var(--redbg)}.tr.hi b{color:var(--red)}
+.tr.crit{background:var(--redbg);outline:5px solid var(--red)}.tr.crit b{color:var(--red)}
+.prev{font-size:30px;font-weight:700;color:var(--brand);background:var(--mint);border-radius:12px;padding:4px 12px;margin-left:10px}
+.tabs{display:flex;gap:12px}
+.tabs span{flex:1;text-align:center;font-size:36px;font-weight:800;padding:18px 0;border-radius:18px;background:#fff;border:3px solid var(--line);color:var(--mut)}
+.tabs span.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.sens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sens div{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:18px;padding:18px 24px;font-size:36px;font-weight:700}
+.sens b{width:62px;height:62px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:34px}
+.sens .s b{background:var(--ok)}.sens .r b{background:var(--red)}
+/* timers */
+.tm{margin-top:14px;background:var(--soft);border-radius:20px;padding:20px 28px}
+.tm .l{display:flex;justify-content:space-between;font-size:38px;font-weight:700}
+.tm .l small{font-size:30px;color:var(--mut);font-weight:700}
+.tmb{height:22px;border-radius:999px;background:#e1ebe7;margin-top:12px;overflow:hidden}
+.tmb span{display:block;height:100%;width:0;background:var(--ok);border-radius:999px}
+.tm.late{background:var(--redbg)}.tm.late .tmb span{background:var(--red)}.tm.late .l b{color:var(--red)}
+/* versions, alert */
+.alert{display:flex;gap:22px;align-items:center;background:var(--redbg);border:4px solid var(--red);border-radius:22px;padding:22px 28px;font-size:36px;font-weight:700;margin-top:14px}
+.box{width:62px;height:62px;border-radius:14px;border:5px solid var(--red);flex:none;display:grid;place-items:center;font-size:40px;font-weight:800;color:#fff}
+.alert.ok{background:var(--okbg);border-color:var(--ok)}.alert.ok .box{background:var(--ok);border-color:var(--ok)}
+.sig{display:flex;align-items:center;gap:20px;margin-top:16px;font-size:34px;font-weight:700}
+.sig em{font-family:'Brush Script MT',cursive;font-size:60px;color:var(--brand);font-style:normal}
+.sig small{display:block;font-size:28px;color:var(--mut)}
+/* labs flow */
+.lf{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lf .n{flex:none;width:300px;text-align:center;font-size:38px;font-weight:800;background:#fff;border:3px solid var(--line);border-radius:28px;padding:30px 16px}
+.lf .n img{width:80px;height:80px;display:block;margin:0 auto 12px}
+.lf .ar{flex:1;height:10px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.lf .ar span{position:absolute;inset:0;background:var(--brand);transform-origin:0 50%;transform:scaleX(0)}
+.lf .ar.back span{transform-origin:100% 50%;background:var(--gold)}
+/* QR + phone */
+.qrw{display:flex;gap:30px;align-items:center}
+.qr{width:240px;height:240px;flex:none;background:
+ linear-gradient(90deg,#1f3a36 0 0) 0 0/0 0,
+ conic-gradient(from 90deg at 30% 30%,#1f3a36 25%,#fff 0) 0 0/40px 40px;border:16px solid #fff;outline:6px solid #1f3a36;position:relative}
+.qr::before,.qr::after{content:'';position:absolute;width:70px;height:70px;border:14px solid #1f3a36;background:#fff;box-shadow:inset 0 0 0 10px #fff,inset 0 0 0 40px #1f3a36}
+.qr::before{left:0;top:0}.qr::after{right:0;top:0}
+.phone{width:640px;align-self:center;border:20px solid var(--ink);border-radius:70px;background:#fff;padding:44px 34px 40px;box-shadow:0 30px 60px rgba(31,58,54,.18)}
+.phone .ph-h{font-size:30px;font-weight:800;color:var(--mut);letter-spacing:.06em}
+.phone h3{font-size:50px;font-weight:800;margin:6px 0 14px}
+.fld{border:3px solid var(--line);border-radius:18px;padding:16px 22px;font-size:36px;font-weight:700;margin-top:12px}
+.fld small{display:block;font-size:24px;color:var(--mut)}
+.kpi{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:24px;padding:26px 30px;margin-top:14px;font-size:38px;font-weight:700}
+.kpi b{font-size:50px}.kpi.g b{color:var(--ok)}.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amber)}
+.bigphone{width:800px}
+/* ledger, timeline */
+.led{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;align-items:center;font-size:34px;font-weight:700;background:var(--soft);border-radius:18px;padding:18px 26px;margin-top:10px}
+.led span:nth-child(n+2){text-align:right}.led.h{background:none;font-size:26px;color:var(--mut);padding:0 26px}
+.share{display:flex;align-items:center;justify-content:space-between;background:var(--brand);color:#fff;border-radius:22px;padding:24px 30px;margin-top:16px}
+.share small{font-size:30px;opacity:.85;display:block;font-weight:600}.share b{font-size:64px}
+.tl{position:relative;padding-left:70px}
+.tl::before{content:'';position:absolute;left:26px;top:30px;bottom:30px;width:6px;background:var(--line);border-radius:3px}
+.tl .e{position:relative;background:#fff;border:3px solid var(--line);border-radius:24px;padding:20px 28px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:800}
+.tl .e::before{content:'';position:absolute;left:-58px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--brand);border:6px solid var(--bg)}
+.tl .e small{display:block;font-size:28px;color:var(--mut);font-weight:600}
+.tl .e time{font-size:36px;color:var(--brand)}
+/* CTA */
+.cta{align-items:center;text-align:center;gap:44px}
+.cta .no{font-size:60px;font-weight:800;color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:8px}
+.cta .yes{font-size:60px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;padding:18px 44px}
+.cta h2{font-size:92px}
+.cta .btn{font-size:72px;font-weight:800;color:#fff;background:var(--brand);border-radius:40px;padding:40px 70px;box-shadow:0 20px 40px rgba(45,98,84,.3)}
+.cta .ct{font-size:42px;font-weight:700;color:var(--brand);line-height:1.6}
+.cta img{height:86px}
+/* captions */
+.cap{position:absolute;left:70px;right:70px;top:1570px;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:56px;line-height:1.18;font-weight:800;letter-spacing:-.02em;z-index:6}
+.cap>div{max-width:100%}.cap span{color:#a9b8b3}.cap span.on{color:var(--ink)}.cap span.key{color:var(--brand)}
+.prog{position:absolute;left:0;bottom:0;height:12px;background:var(--brand);z-index:7}
+#ctl{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:600 14px system-ui;z-index:9}
+#ctl button{font:inherit;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+#ctl input{width:min(50vw,360px)}
+body.rec #ctl{display:none}
+body.rec{background:var(--bg);display:block}
+.card.bad{border-color:var(--red);background:#fff8f7}.ic10{width:110px;height:110px;border-radius:28px;background:var(--mint);display:grid;place-items:center;flex:none}.ic10 img{width:66px;height:66px}
+</style></head><body>
+<div id="fit"><div id="v">
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"><span id="topic">Lab</span></div>
+
+ <!-- V1 hook -->
+ <section class="sc" id="v1">
+  <div class="k" data-a="0">City Care Lab · Today</div>
+  <div class="cnts">
+   <div class="card cnt" data-a=".2"><img src="img/lab.svg" alt=""><small>Tests<br>done</small><b data-c="120" data-ca=".5">0</b></div>
+   <div class="card cnt" data-a="3.2" data-on="4.4" data-cls="bad"><img src="img/bms.svg" alt=""><small>Tests<br>billed</small><b data-c="104" data-ca="3.4">0</b></div>
+  </div>
+  <div class="stamp" data-a="4.6" data-m="stamp">16 TEST KAHAN?</div>
+  <div class="card loss" data-a="6.6">
+   <div class="eq">Outside lab bill · this month</div>
+   <div class="big"><span>Rs </span><em style="font-style:normal" data-c="240000" data-ca="6.9">0</em></div>
+   <div class="mo" data-a="8.6">Kis test ka kitna? Pata nahi.</div>
+  </div>
+ </section>
+
+ <!-- V2 questions -->
+ <section class="sc" id="v2">
+  <h1 data-a="0">Roz ke sawal.</h1>
+  <div class="card q" data-a=".3"><div class="ic"><img src="img/lab.svg" alt=""></div><p>Kaunsa test kis stage par?<small>Which test is at which stage?</small></p><span class="pn" data-a="1.8" data-m="stamp6">PATA NAHI</span></div>
+  <div class="card q" data-a="3.3"><div class="ic"><img src="img/appointment.svg" alt=""></div><p>Report late kyun hai?<small>Why is the report late?</small></p><span class="pn" data-a="4.8" data-m="stamp6">PATA NAHI</span></div>
+  <div class="card q" data-a="6.3"><div class="ic"><img src="img/fas-dashboard.svg" alt=""></div><p>Outside lab ko kitna dena hai?<small>What do we owe, and what did we earn?</small></p><span class="pn" data-a="7.8" data-m="stamp6">PATA NAHI</span></div>
+ </section>
+
+ <!-- V3 big labs -->
+ <section class="sc" id="v3">
+  <h1 data-a="0">Bade labs<br>kaise karte hain?</h1>
+  <div class="idn" data-a=".8" data-m="pop">LAB-2041 · ek test, ek number</div>
+  <div class="pipe">
+   <div data-a="1.6" data-on="3.4" data-cls="on"><i>1</i>Booking</div>
+   <div data-a="1.8" data-on="4.0" data-cls="on"><i>2</i>Sample</div>
+   <div data-a="2.0" data-on="4.6" data-cls="on"><i>3</i>Result</div>
+   <div data-a="2.2" data-on="5.2" data-cls="on"><i>4</i>Verified</div>
+   <div data-a="2.4" data-on="5.8" data-cls="on"><i>5</i>Report</div>
+  </div>
+ </section>
+
+ <!-- V4 booking -->
+ <section class="sc" id="v4">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Lab counter<span>Booking</span></div>
+   <div class="sb">
+    <div class="pt"><div class="ph">ST</div><div><b>Sana Tariq</b><span>MR-000124 · Advised by Dr. Hamza Rafiq</span></div></div>
+    <div class="btnx" data-a=".8" data-on="1.8" data-cls="press">↓ Load advised tests</div>
+    <div class="row" data-a="2.2" data-m="x"><span class="nm">CBC</span><b>900</b></div>
+    <div class="row" data-a="2.6" data-m="x"><span class="nm">LFT</span><b>1,600</b></div>
+    <div class="row" data-a="3.0" data-m="x"><span class="nm">Histopathology</span><b>6,500</b></div>
+    <div style="margin-top:20px" data-a="4.6"><span class="sub">Rate list</span><br><span class="chip on">Cash</span><span class="chip">Panel</span><span class="chip">Employee</span></div>
+    <div class="row hl" data-a="8.6"><span class="nm">Urgent <span class="tag d" data-a="9.4" data-m="pop">✓ ON</span><small>Report time</small></span><b data-off="9.8">Tomorrow 6 pm</b><b data-show="9.8" style="color:var(--ok)">Today 4 pm</b></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- V5 perform at -->
+ <section class="sc" id="v5">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Perform At<span>per test</span></div>
+   <div class="sb">
+    <div class="row"><span class="nm">CBC</span><span class="tag">IN-HOUSE</span></div>
+    <div class="row"><span class="nm">LFT</span><span class="tag">IN-HOUSE</span></div>
+    <div class="row hl" data-a="1.4"><span class="nm">Histopathology</span><span class="tag a" data-off="4.2">Choose ▾</span><span class="tag d" data-show="4.2">METRO REFERENCE LAB</span></div>
+    <div class="dd" data-a="2.4" data-off="4.4"><div>In-house</div><div data-on="3.5" data-cls="on">Metro Reference Lab</div><div>Prime Diagnostics</div></div>
+    <div class="tiles" data-show="4.4" data-a="5.4"><div><small>Sale</small><b>6,500</b></div><div><small>Cost</small><b>4,200</b></div><div class="a"><small>Report in</small><b>72 h</b></div></div>
+   </div>
+  </div>
+  <div class="rcpt" data-a="9.4" data-m="pop">
+   <div class="h">City Care Lab · Receipt</div><hr>
+   CBC ................ 900<br>LFT .............. 1,600<br>Histopathology ... 6,500<br>
+   <span class="hi">Outsourced: Metro Reference Lab</span><hr>
+   <b>Total Rs 9,000 · PAID</b>
+  </div>
+ </section>
+
+ <!-- V6 barcode -->
+ <section class="sc" id="v6">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Phlebotomy<span>Sana Tariq</span></div>
+   <div class="sb">
+    <div class="tubes">
+     <div class="tb" data-a=".4"><i style="--c:#7b4fb8"></i>CBC</div>
+     <div class="tb" data-a=".7"><i style="--c:#e0a83a"></i>LFT</div>
+     <div class="tb" data-a="1.0"><i style="--c:#2d6254"></i>Histo</div>
+    </div>
+    <div class="lbl" data-a="2.0" style="margin-top:30px">Sana Tariq · F · 34 y<br>LAB-2041 · CBC · EDTA<div class="bars"></div>*LAB2041-01*<div class="scan" id="scan6"></div></div>
+    <div class="row hl" data-a="5.8" data-m="pop"><span class="nm">Scanned: right tube, right patient</span><b style="color:var(--ok)">✓</b></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- V7 receiving -->
+ <section class="sc" id="v7">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Section receiving<span>Haematology</span></div>
+   <div class="sb">
+    <div class="row" data-a=".6"><span class="nm">LFT · LAB-2041<small>Sample OK</small></span><span class="tag g" data-a="1.6" data-m="pop">ACCEPTED</span></div>
+    <div class="row" data-a="1.2" data-on="3.6" data-cls="bad"><span class="nm">CBC · LAB-2041<small>Haemolysed</small></span><span class="tag r" data-a="3.6" data-m="pop">REJECTED</span></div>
+    <div class="row" data-a="4.4" style="background:var(--ambg)"><span class="nm">Reason<small>Haemolysed sample, please re-collect</small></span><b>✎</b></div>
+   </div>
+  </div>
+  <div class="card" data-a="6.4" style="display:flex;align-items:center;gap:26px;border-color:var(--gold)"><span style="font-size:70px">↩</span><div><b style="font-size:46px">Back to Phlebotomy</b><div class="sub">New sample for CBC</div></div></div>
+ </section>
+
+ <!-- V8 result entry -->
+ <section class="sc" id="v8">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Result entry · CBC<span>F · 34 y</span></div>
+   <div class="sb">
+    <div class="th"><span>Test</span><span>Result</span><span>Range (F, 34 y)</span></div>
+    <div class="tr" data-a=".6"><span>Hb</span><b>12.4</b><small>12.0 – 15.5</small></div>
+    <div class="tr" data-a="1.2" data-on="4.0" data-cls="hi"><span>WBC</span><b>15.8 <span data-a="4.0" data-m="pop">H</span></b><small>4.0 – 11.0</small></div>
+    <div class="tr" data-a="1.8" data-on="6.8" data-cls="crit"><span>Platelets</span><b>42 <span class="tag r" data-a="6.8" data-m="pop">CRITICAL</span></b><small>150 – 400</small></div>
+    <div class="row" data-a="9.8"><span class="nm">Previous result · March<small>WBC 7.2 · Platelets 260</small></span><span class="prev">History</span></div>
+    <div class="row hl" data-a="11.6"><span class="nm">Analyser<small>Recorded with the result</small></span><b>HA-01 Haematology</b></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- V9 culture, histo, pcr -->
+ <section class="sc" id="v9">
+  <div class="tabs" data-a="0"><span data-on="0" data-to="5.4" data-cls="on">Culture</span><span data-on="5.4" data-to="7.4" data-cls="on">Histopathology</span><span data-on="7.4" data-cls="on">PCR</span></div>
+  <div class="card scr" data-a=".3">
+   <div class="sh"><img src="img/lab.svg" alt="">Urine culture &amp; sensitivity</div>
+   <div class="sb">
+    <div class="row hl"><span class="nm">E. coli<small>&gt; 10⁵ CFU/mL</small></span><span class="tag r">GROWTH</span></div>
+    <div class="sens">
+     <div class="s" data-a="1.2">Nitrofurantoin<b>S</b></div><div class="r" data-a="1.5">Ciprofloxacin<b>R</b></div>
+     <div class="s" data-a="1.8">Ceftriaxone<b>S</b></div><div class="r" data-a="2.1">Amoxicillin<b>R</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="row" data-a="5.6" data-m="x" style="background:#fff;border:3px solid var(--line)"><span class="nm">Histopathology<small>Biopsy · gross + microscopy + diagnosis</small></span><span class="tag">REPORT</span></div>
+  <div class="row" data-a="7.6" data-m="x" style="background:#fff;border:3px solid var(--line)"><span class="nm">PCR · HCV RNA<small>Not detected</small></span><span class="tag">REPORT</span></div>
+ </section>
+
+ <!-- V10 machine down -->
+ <section class="sc" id="v10">
+  <div class="card" data-a="0" data-on="1.4" data-cls="bad" style="display:flex;align-items:center;gap:26px" id="mach">
+   <div class="ic10"><img src="img/lab.svg" alt=""></div><div style="flex:1"><b style="font-size:46px">Biochemistry analyser BC-02</b><div class="sub">Section · Chemistry</div></div>
+   <span class="tag g" data-off="1.4">RUNNING</span><span class="tag r" data-show="1.4" style="font-size:40px">DOWN</span>
+  </div>
+  <div class="card scr" data-a="2.4">
+   <div class="sh"><img src="img/lab.svg" alt="">LFT · LAB-2041<span>in section</span></div>
+   <div class="sb">
+    <div class="btnx" data-a="3.6" data-on="4.6" data-cls="press">↗ Send to outside lab</div>
+    <div class="row hl" data-a="5.2"><span class="nm">Metro Reference Lab<small>Rate set · report in 24 h</small></span><span class="tag d" data-a="6.6" data-m="pop">SENT OUT</span></div>
+   </div>
+  </div>
+  <div class="card" data-a="9.0">
+   <div class="sub">Accounts, by themselves</div>
+   <div class="row" style="margin-top:12px"><span class="nm">Cost moved to<small>Metro Reference Lab payable</small></span><b>Rs 1,100</b></div>
+   <div class="row" data-a="10.6"><span class="nm">Patient's bill</span><span class="tag g">NO CHANGE</span></div>
+  </div>
+ </section>
+
+ <!-- V11 outside tracking -->
+ <section class="sc" id="v11">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Dispatch slip<span>Metro Reference Lab</span></div>
+   <div class="sb" style="display:flex;gap:26px;align-items:center">
+    <div style="flex:1"><div class="sub">Rider: Imran · 3 tests</div><div class="bars" style="height:70px"></div><div class="sub">Signature ______</div></div>
+    <span class="tag d" data-a="1.6" data-m="pop">SENT</span>
+   </div>
+  </div>
+  <div class="card" data-a="4.6">
+   <div class="sub" style="font-weight:800;color:var(--ink);font-size:40px">Awaiting report</div>
+   <div class="tm" data-a="5.0" data-show="0"><div class="l"><span>Histopathology</span><small>30 h / 72 h</small></div><div class="tmb"><span data-w="42" data-wa="5.2"></span></div><b data-show="11.6" class="tag g" style="display:inline-block;margin-top:10px" data-a="11.6" data-m="pop">REPORT ATTACHED</b></div>
+   <div class="tm" data-a="5.4"><div class="l"><span>LFT</span><small>6 h / 24 h</small></div><div class="tmb"><span data-w="25" data-wa="5.6"></span></div><b data-show="12.0" class="tag g" style="display:inline-block;margin-top:10px" data-a="12.0" data-m="pop">REPORT ATTACHED</b></div>
+   <div class="tm" data-a="5.8" data-on="7.6" data-cls="late"><div class="l"><b>Vitamin D</b><small>52 h / 48 h · LATE</small></div><div class="tmb"><span data-w="100" data-wa="6.0"></span></div><b data-show="12.4" class="tag g" style="display:inline-block;margin-top:10px" data-a="12.4" data-m="pop">REPORT ATTACHED</b></div>
+  </div>
+  <div class="btnx" data-a="10.8" data-on="11.4" data-cls="press" style="align-self:center">⇪ Attach reports (3)</div>
+ </section>
+
+ <!-- V12 verification -->
+ <section class="sc" id="v12">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Verification · CBC<span>Sana Tariq</span></div>
+   <div class="sb">
+    <div><span class="chip" data-on="1.2" data-to="6.4" data-cls="on">Preliminary</span><span class="chip" data-on="6.4" data-cls="on">Final</span><span class="chip">Amended</span></div>
+    <div class="alert" data-a="2.6" data-on="5.6" data-cls="ok"><div class="box"><span data-show="5.6">✓</span></div><span>Platelets 42 is <b>critical</b>. Confirm the doctor was told.</span></div>
+    <div class="sig" data-a="7.0"><em>N. Ahmed</em><div>Dr. Nadia Ahmed<small>Pathologist · PMDC 12345-P</small></div><span class="tag g" style="margin-left:auto" data-a="7.4" data-m="pop">FINAL</span></div>
+   </div>
+  </div>
+  <div class="card" data-a="10.2">
+   <div class="sub" style="font-weight:800;color:var(--ink);font-size:40px">Report versions</div>
+   <div class="row"><span class="nm">v1 · Final<small>10:52 · Dr. Nadia Ahmed</small></span><span class="tag">KEPT</span></div>
+   <div class="row hl" data-a="11.4" data-m="x"><span class="nm">v2 · Amended<small>11:15 · correction</small></span><span class="tag a">AMENDED</span></div>
+  </div>
+ </section>
+
+ <!-- V13 second opinion -->
+ <section class="sc" id="v13">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/lab.svg" alt="">Histopathology · Biopsy<span>LAB-2041</span></div>
+   <div class="sb"><div class="row"><span class="nm">Our opinion<small>Dr. Nadia Ahmed</small></span><span class="tag">REPORTED</span></div>
+    <div class="btnx" data-a="1.4" data-on="2.4" data-cls="press">⇄ Send for second opinion</div></div>
+  </div>
+  <div class="lf" data-a="2.8">
+   <div class="n"><img src="img/lab.svg" alt="">City Care Lab</div>
+   <div class="ar"><span data-w="100" data-wa="3.2" style="width:100%;transform:none" id="ar13"></span></div>
+   <div class="n"><img src="img/lab.svg" alt="">Another lab</div>
+  </div>
+  <div class="card" data-a="7.0" style="border-color:var(--brand)">
+   <div class="sub" style="font-weight:800;color:var(--ink);font-size:40px">Same test record</div>
+   <div class="row"><span class="nm">Our opinion</span><span class="tag">ON RECORD</span></div>
+   <div class="row hl" data-a="7.8" data-m="x"><span class="nm">Second opinion<small>Another lab · returned</small></span><span class="tag d">ON RECORD</span></div>
+  </div>
+ </section>
+
+ <!-- V14 report to patient -->
+ <section class="sc" id="v14">
+  <div class="card qrw" data-a="0">
+   <div class="qr"></div>
+   <div><b style="font-size:46px">Lab report · CBC</b><div class="sub">Sana Tariq · MR-000124</div><div class="tag g" style="display:inline-block;margin-top:14px">SCAN FOR ONLINE REPORT</div></div>
+  </div>
+  <div class="phone" data-a="3.6" data-m="pop">
+   <div class="ph-h">CITY CARE LAB · ONLINE REPORT</div>
+   <div data-off="7.2"><h3>Open your report</h3>
+    <div class="fld"><small>MR number</small>MR-000124</div>
+    <div class="fld"><small>Password</small><span data-a="5.0">••••••</span></div>
+    <div class="btnx" data-a="5.8" data-on="6.6" data-cls="press" style="width:100%;justify-content:center">Open report</div></div>
+   <div data-show="7.2"><h3>CBC · Final</h3>
+    <div class="kpi"><span>Hb</span><b>12.4</b></div>
+    <div class="kpi r"><span>WBC</span><b>15.8 H</b></div>
+    <div class="sig"><em>N. Ahmed</em><div>Pathologist<small>Verified 10:52</small></div></div></div>
+  </div>
+ </section>
+
+ <!-- V15 outside lab accounts -->
+ <section class="sc" id="v15">
+  <div class="card scr" data-a="0">
+   <div class="sh"><img src="img/fas-dashboard.svg" alt="">Outsource register<span>December</span></div>
+   <div class="sb">
+    <div class="pt"><div class="ph" style="background:var(--mint);color:var(--brand)">M</div><div><b>Metro Reference Lab</b><span>Tests sent: <b style="display:inline;font-size:32px" data-c="86" data-ca="1.0">0</b></span></div></div>
+    <div class="tiles" data-a="2.6"><div><small>We charged</small><b>4,12,000</b></div><div><small>Their cost</small><b>2,40,000</b></div><div class="a"><small>Still owed</small><b>60,000</b></div></div>
+    <div class="share" data-a="6.6" data-m="pop"><div><small>Our margin</small><b>Rs 1,72,000</b></div><span style="font-size:70px">↑</span></div>
+    <div class="row" data-a="8.4"><span class="nm">Prime Diagnostics<small>22 tests · margin 38,000</small></span><span class="tag g">PAID</span></div>
+   </div>
+  </div>
+  <div class="stamp g" data-a="10.4" data-m="stamp">BILL MATCHED ✓</div>
+ </section>
+
+ <!-- V16 doctor share + accounts -->
+ <section class="sc" id="v16">
+  <div class="card" data-a="0">
+   <div class="sub" style="font-weight:800;color:var(--ink);font-size:40px">Doctor share</div>
+   <div class="share"><div><small>Dr. Hamza Rafiq · 40% of CBC</small><b>Rs 360</b></div><span class="tag" style="background:#fff">AUTO</span></div>
+  </div>
+  <div class="card" data-a="3.6">
+   <div class="sub" style="font-weight:800;color:var(--ink);font-size:40px">Accounts</div>
+   <div class="led h"><span>Account</span><span>Dr</span><span>Cr</span></div>
+   <div class="led" data-a="4.2" data-m="x"><span>Cash</span><span>9,000</span><span></span></div>
+   <div class="led" data-a="4.6" data-m="x"><span>Lab revenue</span><span></span><span>9,000</span></div>
+   <div class="led" data-a="5.0" data-m="x"><span>Outsourced lab cost</span><span>4,200</span><span></span></div>
+   <div class="led" data-a="5.4" data-m="x"><span>Metro Reference Lab</span><span></span><span>4,200</span></div>
+   <div class="tag g" data-a="6.6" data-m="pop" style="display:inline-block;margin-top:18px">POSTED BY ITSELF</div>
+  </div>
+ </section>
+
+ <!-- V17 trail -->
+ <section class="sc" id="v17">
+  <div class="k" data-a="0">LAB-2041 · CBC · Timeline</div>
+  <div class="tl">
+   <div class="e" data-a=".3" data-m="x"><div>Booked<small>Reception · Asma</small></div><time>10:02</time></div>
+   <div class="e" data-a=".9" data-m="x"><div>Collected<small>Phlebotomy · Bilal</small></div><time>10:09</time></div>
+   <div class="e" data-a="1.5" data-m="x"><div>Received<small>Haematology · Rehan</small></div><time>10:20</time></div>
+   <div class="e" data-a="2.1" data-m="x"><div>Result entered<small>Haematology · Rehan</small></div><time>10:41</time></div>
+   <div class="e" data-a="2.7" data-m="x"><div>Verified<small>Dr. Nadia Ahmed</small></div><time>10:52</time></div>
+   <div class="e" data-a="3.3" data-m="x"><div>Delivered<small>Online report opened</small></div><time>11:05</time></div>
+  </div>
+ </section>
+
+ <!-- V18 phone -->
+ <section class="sc" id="v18">
+  <h1 style="text-align:center;font-size:76px" data-a="0">Aur sab kuch<br>aapke phone par.</h1>
+  <div class="phone bigphone" data-a=".4">
+   <div class="ph-h">OWNER · LAB TODAY</div><h3>City Care Lab</h3>
+   <div class="kpi" data-a="1.2"><span>Tests today</span><b>120</b></div>
+   <div class="kpi a" data-a="1.7"><span>Pending</span><b>18</b></div>
+   <div class="kpi r" data-a="2.2"><span>Late reports</span><b>2</b></div>
+   <div class="kpi" data-a="2.7"><span>Outside labs owed</span><b>60,000</b></div>
+   <div class="kpi g" data-a="3.2"><span>Lab income today</span><b>1,86,000</b></div>
+  </div>
+ </section>
+
+ <!-- V19 CTA -->
+ <section class="sc cta" id="v19">
+  <div class="no" data-a=".2">Ready-made, sab ke liye ek jaisa</div>
+  <div class="yes" data-a="1.2">Aapki lab ke hisaab se set ✓</div>
+  <div class="btn" data-a="3.4" data-m="pop">Demo ke liye DM karein</div>
+  <div class="ct" data-a="4.4">WhatsApp +92 371 2359006<br>www.tranzlo.com</div>
+  <img data-a="4.8" src="img/tranzlo.png" alt="Tranzlo">
+ </section>
+
+ <div class="cap" id="cap"></div>
+ <div class="prog" id="prog"></div>
+</div></div>
+<div id="ctl"><button id="pp" type="button">Pause</button><input id="sk" type="range" min="0" max="240" step="0.05" value="0" aria-label="Time"><span id="tt">0.0 s</span></div>
+<script>
+// Section lengths in seconds. When the voice clips are recorded, put each clip's real length here.
+const SEC = [
+ ['v1', 12, 'Lab', [[0, 'Today *120* tests were done in your lab.'], [3.4, 'Only *104* were billed.'], [6.4, 'The outside lab sent its monthly bill. Which test cost how much? Nobody knows.']]],
+ ['v2', 10, 'Lab', [[0, 'Which test is at which stage? Nobody knows.'], [3.3, 'Why is the report late? Nobody knows.'], [6.3, 'What do we owe the outside lab, and what did we earn? Nobody knows.']]],
+ ['v3', 8, 'Lab', [[0, 'Big labs give every test *one number*.'], [3.4, 'It is tracked at every stage. *Tranzlo* does exactly that.']]],
+ ['v4', 14, 'Booking', [[0, 'The tests the doctor wrote come to the counter *by themselves*.'], [4.4, 'The price comes from the rate list, cash or panel.'], [8.4, 'Tick *Urgent* and the report time changes by itself.']]],
+ ['v5', 14, 'In-house or outside', [[0, 'For every test, choose: your own lab, or an *outside lab*.'], [4.6, 'The outside lab\'s rate, cost and report time are already set.'], [9.2, 'The patient sees it clearly on the *receipt*.']]],
+ ['v6', 10, 'Sample', [[0, 'A *barcode* on every tube, the moment the sample is taken.'], [5.4, 'Wrong tube, wrong patient: *gone*.']]],
+ ['v7', 10, 'Receiving', [[0, 'The lab section checks every sample.'], [3.4, 'Not right? *Rejected* with a reason, and a new sample is taken.']]],
+ ['v8', 16, 'Result entry', [[0, 'Normal range by *age* and *gender*.'], [3.8, 'A high value turns *red*.'], [6.6, 'A *critical* value is highlighted on its own.'], [9.6, 'The previous result alongside, and the *machine* it ran on, recorded.']]],
+ ['v9', 10, 'Special tests', [[0, 'Culture and antibiotic sensitivity,'], [5.2, 'histopathology, *PCR*.'], [7.4, 'Every kind of test, in *one system*.']]],
+ ['v10', 14, 'Machine down', [[0, 'Machine broke down? *No problem.*'], [3.4, 'Send the test to an *outside lab*, right from there.'], [8.6, 'The patient notices nothing. The accounts move to that lab *by themselves*.']]],
+ ['v11', 16, 'Outside lab', [[0, 'The rider gets a dispatch slip with a *barcode*.'], [4.4, 'Which test is out, and for how long: all in front of you.'], [7.4, 'A late report turns *red*.'], [10.6, 'Reports come back and are attached, *many at once*.']]],
+ ['v12', 16, 'Verification', [[0, 'The pathologist verifies: *preliminary*, then *final*.'], [4.4, 'No final until the *critical* value is confirmed.'], [9.8, 'A correction becomes an *amended* report. The old version stays safe.']]],
+ ['v13', 12, 'Second opinion', [[0, 'A difficult case?'], [1.6, 'Send the report to another laboratory for a *second opinion*.'], [6.8, 'Their opinion stays on the *same test record*.']]],
+ ['v14', 12, 'Online report', [[0, 'A *QR code* on the report.'], [3.4, 'The patient scans it, enters the password, and the report is on the phone.'], [9.0, 'No more trips to the lab.']]],
+ ['v15', 14, 'Outside lab accounts', [[0, 'Every outside lab\'s account:'], [2.4, 'tests sent, what we charged, what we owe,'], [6.4, 'and our *margin*.'], [9.8, 'The monthly bill matches in *one click*.']]],
+ ['v16', 10, 'Accounts', [[0, '*Doctor share* is made by itself.'], [3.6, 'Every test\'s money posts to the *accounts* by itself.']]],
+ ['v17', 8, 'Audit trail', [[0, 'The full story of every test: who did what, and *when*.']]],
+ ['v18', 10, 'Owner', [[0, 'And everything on *your phone*.']]],
+ ['v19', 8, 'Tranzlo', [[0, 'Not ready-made: set up *for your lab*.'], [3.4, 'For a demo, send us a *DM*.']]]
+];
+let acc = 0; SEC.forEach(s => { s.s = acc; acc += s[1]; });
+const DUR = acc;
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const out = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * (1 - cl((t - (b - f)) / f));
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+const els = {};
+SEC.forEach(([id]) => { els[id] = [...$(id).querySelectorAll('[data-a],[data-c],[data-on],[data-show],[data-off],[data-w]')]; });
+
+function anim(e, lt) {
+  const d = e.dataset;
+  let disp = '';
+  if (d.show !== undefined && lt < +d.show) disp = 'none';
+  if (d.off !== undefined && lt >= +d.off) disp = 'none';
+  e.style.display = disp;
+  if (d.on !== undefined) e.classList.toggle(d.cls, lt >= +d.on && lt < (d.to !== undefined ? +d.to : 1e9));
+  if (d.a !== undefined) {
+    const p = cl((lt - +d.a) / .4), m = d.m || 'up';
+    e.style.opacity = p;
+    e.style.transform = m === 'x' ? `translateX(${(1 - ez(p)) * 60}px)` : m === 'pop' ? `scale(${.7 + .3 * back(p)})` : m === 'stamp' ? `rotate(-6deg) scale(${1.8 - .8 * back(p)})` : m === 'stamp6' ? `rotate(-6deg) scale(${1.8 - .8 * back(p)})` : `translateY(${(1 - ez(p)) * 40}px)`;
+  }
+  if (d.c !== undefined) e.textContent = fmt(+d.c * out((lt - +(d.ca || 0)) / 1.3));
+  if (d.w !== undefined) e.style.width = (+d.w * ez((lt - +(d.wa || 0)) / 1.2)) + '%';
+}
+
+let capKey = '';
+function caption(t) {
+  const el = $('cap');
+  let cur = null;
+  for (const s of SEC) { const caps = s[3]; for (let i = 0; i < caps.length; i++) { const a = s.s + caps[i][0], b = i + 1 < caps.length ? s.s + caps[i + 1][0] : s.s + s[1]; if (t >= a && t < b) cur = [a, b, caps[i][1]]; } }
+  if (!cur) { el.style.opacity = 0; return; }
+  const [a, b, tx] = cur, key = a + tx;
+  if (key !== capKey) {
+    capKey = key;
+    let ink = false; el.innerHTML = '<div>' + tx.split(' ').map(w => { if (w.startsWith('*')) ink = true; const k = ink; if (/\*[.,?!:]*$/.test(w)) ink = false; return `<span${k ? ' data-k="1"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ') + '</div>';
+  }
+  const ws = el.querySelectorAll('span'), p = cl((t - a) / Math.min(1.8, (b - a) * .55));
+  ws.forEach((w, i) => { const on = i < p * ws.length + .5; w.className = on ? (w.dataset.k ? 'key' : 'on') : ''; });
+  el.style.opacity = win(t, a, b + .1, .2);
+}
+
+function render(t) {
+  for (const s of SEC) {
+    const [id, d, topic] = s, a = s.s, b = a + d, e = $(id);
+    const o = s === SEC[0] ? 1 - cl((t - (b - .35)) / .35) : win(t, a, b, .35);
+    e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden';
+    if (o > 0) {
+      const lt = t - a;
+      e.style.transform = `translateY(${(1 - ez(cl(lt / .45))) * 30}px)`;
+      els[id].forEach(x => anim(x, lt));
+      if (t >= a && t < b) $('topic').textContent = topic;
+      if (id === 'v6') { const sc = $('scan6'), p = cl((lt - 4.2) / 1.4); sc.style.opacity = p > 0 && p < 1 ? 1 : 0; sc.style.top = (10 + 75 * p) + '%'; }
+    }
+  }
+  caption(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+}
+
+function fit() { const s = Math.min(innerWidth / 1080, (innerHeight - 70) / 1920); const f = $('fit'); f.style.width = 1080 * s + 'px'; f.style.height = 1920 * s + 'px'; $('v').style.transform = `scale(${s})`; }
+window.renderAt = t => render(t);
+const rec = new URLSearchParams(location.search).has('rec');
+if (rec) document.body.classList.add('rec');
+$('sk').max = DUR;
+let T = 0, playing = !rec, last = performance.now();
+$('pp').onclick = () => { playing = !playing; $('pp').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); };
+$('sk').oninput = e => { T = +e.target.value; render(T); };
+function loop(now) { if (playing) { T += (now - last) / 1000; if (T > DUR) T = 0; $('sk').value = T; $('tt').textContent = T.toFixed(1) + ' s'; render(T); } last = now; requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { render(0); window.ready = true; if (!rec) { fit(); addEventListener('resize', fit); requestAnimationFrame(loop); } });
+</script>
+</body></html>
