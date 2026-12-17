@@ -56,9 +56,9 @@ Screen: the dispatch list with the courier name and a barcode dispatch slip for 
 Screen: the pathologist signs the report (Preliminary, then Final). A critical value has to be acknowledged before the Final sign-off. The pathologist's comment prints on the report. A correction becomes Amended v2, and v1 is kept.
 > "Pathologist verify karta hai: preliminary, phir final. Critical value confirm kiye baghair final nahi hota. Ghalti theek karni ho, to amended report. Purana version bhi mehfooz."
 
-**V13 · Second opinion (≈12 s)**
-Screen: **to confirm with Usama: how second opinion works on the screen.**
-> "Mushkil case? Second opinion ke liye bhejein, aur dono raaye report ke record mein."
+**V13 · Second opinion from another lab (≈12 s)**
+Screen: a hard histopathology report. "Send for second opinion" goes to another laboratory, which sends back its opinion. Both opinions sit on the same test record.
+> "Mushkil case? Report doosri laboratory ko second opinion ke liye bhejein. Unki raaye bhi usi test ke record mein."
 
 **V14 · Report to the patient (≈12 s)**
 Screen: a QR code on the printed report. The patient scans it, enters the MR number and password, and sees the report online with the doctor's signature.
@@ -99,7 +99,7 @@ Total: about 3 minutes 40 seconds. To bring it near 3:00, I'd merge V6 with V7 a
 | Test sent outside after it reached the section (machine down); payable moves to the new lab by itself | Outsourcing lane, dispatch override journal |
 | Dispatch with courier and barcode slip; awaiting report aged against turnaround; bulk receive and attach | /lab/outsource |
 | Preliminary / Final / Amended, critical value acknowledged before Final, pathologist comment, signature with PMDC | LMS Verification |
-| Second opinion | **Usama to confirm how it works** |
+| Second opinion: send the report to another laboratory for its opinion | Confirmed by Usama (not in the product notes) |
 | QR code report online with MR number and password | Online Report |
 | Outsource register: sale, cost, margin, owed | Outsource Register |
 | Doctor share and ledger posting by themselves | BMS, FAS |
