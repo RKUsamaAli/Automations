@@ -6,9 +6,9 @@ const path = require('path');
 const out = process.argv[2] || 'lab-module.mp4', fps = +(process.argv[3] || 30), from = +(process.argv[4] || 0), to = +(process.argv[5] || 9999);
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const p = await b.newPage({ viewport: (process.env.LAND ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }), deviceScaleFactor: 1 });
   p.on('pageerror', e => console.log('ERR', e.message));
-  await p.goto('file://' + path.resolve(__dirname, 'index.html') + '?rec');
+  await p.goto('file://' + path.resolve(__dirname, 'index.html') + '?rec' + (process.env.LAND ? '&land' : ''));
   await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const dur = await p.evaluate(() => DUR); const n = Math.round((Math.min(to, dur) - from) * fps);
