@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo reel 3: OPD queue</title>
+<meta name="claude:search" content="Vertical 9:16 animated reel for a hospital software product about the OPD queue: 80 patients at one reception at 9 am and a 45 minute wait, with patients leaving unseen. It shows three unanswered questions, how big hospitals work by appointment and token, then builds one screen in seven steps: online booking with OTP, a reminder a day before, reception finding the patient by mobile with fee and token, tokens per doctor in order, vitals before the doctor, the doctor's queue with full history, and the prescription with a follow-up date. It ends with the owner's phone and a call to book a demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9f7;--mint:#e2efe9;--line:#d3e3dc;--ink:#1f3a36;--mut:#586870;--brand:#2d6254;--brand2:#3c7a69;--amber:#a86a12;--gold:#e0a83a;--red:#c5221f;--redbg:#fdecea;--ok:#1e8e5a}
+*{box-sizing:border-box;margin:0}
+html,body{background:#cfdcd6;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#fit{position:relative}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0}
+#v::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 30%,#fff 0,rgba(255,255,255,0) 70%),repeating-linear-gradient(0deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px)}
+.top{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.top img{height:58px}
+.badge{font-size:26px;font-weight:800;letter-spacing:.06em;color:var(--brand);background:#fff;border:3px solid var(--brand);border-radius:999px;padding:10px 26px}
+.ex{position:absolute;right:60px;top:156px;font-size:20px;font-weight:800;letter-spacing:.12em;color:var(--mut);opacity:.75;z-index:5}
+.sc{position:absolute;left:60px;right:60px;top:200px;height:1340px;opacity:0;display:flex;flex-direction:column;justify-content:center}
+#sD{justify-content:flex-start;top:215px}
+.k{font-size:36px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+h1{font-size:104px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.card{background:#fff;border:3px solid var(--line);border-radius:36px;box-shadow:0 24px 50px rgba(31,58,54,.1)}
+/* A: counters */
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.cnt{padding:50px 44px}
+.cnt small{display:block;font-size:38px;font-weight:700;color:var(--mut);line-height:1.2}
+.cnt b{display:block;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.04em;margin-top:18px}
+.cnt img{width:80px;height:80px;margin-bottom:12px}
+.cnt.bad{border-color:var(--red)}.cnt.bad b{color:var(--red)}
+.cnt.good{border-color:var(--ok)}.cnt.good b{color:var(--ok)}
+.stamp{position:relative;align-self:center;margin-top:56px;font-size:96px;font-weight:800;color:var(--red);border:10px solid var(--red);border-radius:24px;padding:14px 36px;white-space:nowrap;background:rgba(255,255,255,.85);letter-spacing:-.01em}
+.loss{margin-top:44px;padding:54px 50px;display:flex;flex-direction:column;gap:12px}
+.loss .eq{font-size:50px;font-weight:700;color:var(--mut)}
+.loss .big{font-size:180px;font-weight:800;color:var(--red);letter-spacing:-.04em;line-height:1}
+.loss .big span{font-size:56px;color:var(--mut);letter-spacing:0}
+.loss .mo{font-size:56px;font-weight:800;color:var(--ink);background:var(--redbg);border-radius:18px;padding:12px 22px;align-self:flex-start}
+/* B: questions */
+.qs{display:flex;flex-direction:column;gap:50px;margin-top:60px}
+.q{position:relative;padding:56px 50px;display:flex;align-items:center;gap:32px}
+.q .ic{width:120px;height:120px;border-radius:30px;background:var(--mint);display:grid;place-items:center;flex:none}
+.q .ic img{width:72px;height:72px}
+.q p{font-size:62px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.q p small{display:block;font-size:36px;font-weight:600;color:var(--mut);margin-top:8px;letter-spacing:0}
+.pn{position:absolute;right:30px;bottom:-26px;font-size:40px;font-weight:800;color:var(--red);border:6px solid var(--red);border-radius:14px;padding:4px 18px;background:#fff}
+/* C: big hospitals */
+.big2{display:flex;flex-direction:column;gap:44px;margin-top:70px}
+.mrc{padding:60px 50px;display:flex;align-items:center;gap:30px}
+.mrc .ph{width:140px;height:140px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-size:56px;font-weight:800;color:#8a4e33;flex:none}
+.mrc b{font-size:60px;display:block}
+.mrc .no{display:inline-block;margin-top:10px;font-size:46px;font-weight:800;color:#fff;background:var(--brand);border-radius:16px;padding:8px 22px}
+.flow{padding:70px 44px;display:flex;align-items:center;justify-content:space-between}
+.node{display:flex;flex-direction:column;align-items:center;gap:18px;font-size:44px;font-weight:800}
+.node i{width:180px;height:180px;border-radius:40px;background:var(--mint);display:grid;place-items:center}
+.node i img{width:100px;height:100px}
+.arr{flex:1;height:10px;margin:0 18px 60px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.arr span{position:absolute;inset:0;background:var(--brand);transform-origin:0 50%}
+/* D: one system */
+.sys{position:absolute;left:0;right:0;top:0;bottom:0}
+.sysh{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sysh .pill{font-size:30px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:12px 28px}
+.st{margin-bottom:24px;overflow:hidden;opacity:0}
+.sth{display:flex;align-items:center;gap:26px;padding:28px 38px}
+.num{width:78px;height:78px;border-radius:50%;background:var(--brand);color:#fff;font-size:42px;font-weight:800;display:grid;place-items:center;flex:none}
+.sth b{font-size:48px;font-weight:800;flex:1;letter-spacing:-.01em}
+.sth .tk{font-size:50px;color:var(--ok);font-weight:800}
+.stb{overflow:hidden}
+.stb>div{padding:4px 38px 40px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f6faf8;border-radius:22px;padding:26px 32px;font-size:44px;font-weight:700;margin-top:16px}
+.row.hl{background:var(--mint);outline:4px solid var(--brand)}
+.row .r{color:var(--mut);font-weight:700}
+.chip{display:inline-block;font-size:42px;font-weight:800;padding:12px 24px;border-radius:16px;background:var(--mint);color:var(--brand);margin:10px 10px 0 0}
+.chip.a{background:#fbf3e4;color:var(--amber)}
+.paid{display:inline-block;font-size:44px;font-weight:800;color:var(--ok);border:6px solid var(--ok);border-radius:16px;padding:6px 22px;margin-top:20px}
+.pt{display:flex;align-items:center;gap:26px}
+.pt .ph{width:130px;height:130px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-size:44px;font-weight:800;color:#8a4e33;flex:none}
+.pt b{font-size:54px;display:block}.pt span{font-size:36px;color:var(--mut);font-weight:600}
+.mrbig{display:flex;gap:18px;margin-top:22px}
+.mrbig div{flex:1;background:var(--brand);color:#fff;border-radius:22px;padding:18px 26px}
+.mrbig small{display:block;font-size:30px;opacity:.85;font-weight:600}
+.mrbig b{font-size:68px;letter-spacing:.01em}
+.rx{font-family:ui-monospace,Menlo,monospace;font-size:38px;line-height:1.5;border:3px dashed #b8cfc6;border-radius:18px;padding:22px 28px}
+.rx .h{font-family:'Plus Jakarta Sans';font-weight:800;font-size:42px}
+.tube{display:flex;align-items:center;gap:36px;padding-top:10px}
+.lbl{flex:1;border:3px dashed #b8cfc6;border-radius:18px;padding:24px 28px;font-size:34px;font-weight:700}
+.bars{height:78px;margin:12px 0;background:repeating-linear-gradient(90deg,#1f3a36 0 4px,#fff 4px 8px,#1f3a36 8px 10px,#fff 10px 16px,#1f3a36 16px 22px,#fff 22px 26px)}
+.res .row b.hi{color:var(--red)}
+.res .row.hi{background:var(--redbg)}
+.wa{background:#e7f3ec;border-radius:26px;padding:24px}
+.wah{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800}.wah img{width:56px;height:56px;background:#fff;border-radius:50%;padding:8px}.wah span{margin-left:auto;color:var(--ok);font-size:26px}
+.wab{background:#fff;border-radius:8px 26px 26px 26px;padding:26px 30px;font-size:42px;line-height:1.4;font-weight:600;margin-top:16px}
+.share{display:flex;align-items:center;justify-content:space-between;background:var(--brand);color:#fff;border-radius:22px;padding:24px 30px;margin-top:16px}
+.share small{font-size:32px;opacity:.85;display:block;font-weight:600}.share b{font-size:72px}
+/* F: phone */
+.phone{width:800px;margin:40px auto 0;border:22px solid var(--ink);border-radius:80px;background:#fff;padding:50px 36px 46px;box-shadow:0 30px 60px rgba(31,58,54,.18)}
+.phone .ph-h{font-size:34px;font-weight:800;color:var(--mut);letter-spacing:.06em}
+.phone h3{font-size:60px;font-weight:800;margin:6px 0 20px;letter-spacing:-.02em}
+.kpi{display:flex;justify-content:space-between;align-items:center;background:#f6faf8;border-radius:24px;padding:28px 32px;margin-top:16px;font-size:40px;font-weight:700}
+.kpi b{font-size:54px}.kpi.g b{color:var(--ok)}.kpi.r b{color:var(--amber)}
+/* G: CTA */
+.cta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:46px}
+.cta .no{font-size:64px;font-weight:800;color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:8px}
+.cta .yes{font-size:66px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;padding:18px 44px}
+.cta h2{font-size:96px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.cta .btn{font-size:72px;font-weight:800;color:#fff;background:var(--brand);border-radius:40px;padding:40px 70px;box-shadow:0 20px 40px rgba(45,98,84,.3)}
+.cta .ct{font-size:42px;font-weight:700;color:var(--brand);line-height:1.6}
+.cta img{height:86px}
+/* captions */
+.cap{position:absolute;left:70px;right:70px;top:1560px;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:58px;line-height:1.18;font-weight:800;letter-spacing:-.02em;z-index:6}
+.cap>div{max-width:100%}.cap span{color:#a9b8b3;transition:none}.cap span.on{color:var(--ink)}.cap span.key{color:var(--brand)}
+.prog{position:absolute;left:0;bottom:0;height:12px;background:var(--brand);z-index:7}
+/* preview controls, hidden when recording */
+#ctl{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:600 14px system-ui;z-index:9}
+#ctl button{font:inherit;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+#ctl input{width:min(50vw,360px)}
+body.rec #ctl{display:none}
+body.rec{background:var(--bg);display:block}
+body.rec #fit{transform:none!important}
+
+.vs{display:flex;flex-direction:column;gap:36px;margin-top:50px}
+.vs .card{padding:50px 50px;display:flex;align-items:center;gap:34px}
+.vs .card i{font-style:normal;width:130px;height:130px;border-radius:34px;display:grid;place-items:center;font-size:70px;font-weight:800;flex:none}
+.vs .card p{font-size:40px;font-weight:700;color:var(--mut);line-height:1.2}
+.vs .card p b{display:block;font-size:72px;color:var(--ink);letter-spacing:-.03em;margin-top:6px}
+.vs .bad{border-color:var(--red)}.vs .bad i{background:var(--redbg);color:var(--red)}.vs .bad b{color:var(--red)!important}
+.vs .good{border-color:var(--ok)}.vs .good i{background:#e3f5ec;color:var(--ok)}.vs .good b{color:var(--ok)!important}
+.bar3{display:flex;height:70px;border-radius:18px;overflow:hidden;margin-top:18px}
+.bar3 span{display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff}
+.lg{display:flex;justify-content:space-between;font-size:32px;font-weight:700;margin-top:14px;color:var(--mut)}
+.lg b{color:var(--ink)}
+.tag{font-size:30px;font-weight:800;padding:6px 16px;border-radius:12px;background:var(--mint);color:var(--brand);white-space:nowrap}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.a{background:#fbf3e4;color:var(--amber)}
+.row .nm{flex:1}.row .nm small{display:block;font-size:28px;color:var(--mut);font-weight:600}
+.eqb{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.eqb div{flex:1;background:#f6faf8;border-radius:22px;padding:22px 26px}
+.eqb small{display:block;font-size:28px;color:var(--mut);font-weight:700}.eqb b{font-size:52px}
+.eqb .eq{flex:none;background:none;font-size:70px;font-weight:800;color:var(--ok);padding:0}
+#sA .cnt b{font-size:200px}#sA .loss .big{font-size:140px}.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.slot span{text-align:center;font-size:36px;font-weight:800;padding:18px 0;border-radius:18px;background:#f6faf8;color:var(--mut)}.slot span.on{background:var(--brand);color:#fff}.otp{display:flex;gap:12px;margin-top:16px;align-items:center}.otp span{width:76px;height:90px;border-radius:16px;border:4px solid var(--line);display:grid;place-items:center;font-size:48px;font-weight:800}.otp em{font-style:normal;margin-left:auto;font-size:34px;font-weight:800;color:var(--ok)}.vt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.vt div{background:#f6faf8;border-radius:20px;padding:18px 24px}.vt small{display:block;font-size:28px;color:var(--mut);font-weight:700}.vt b{font-size:52px}.vt .hi b{color:var(--red)}#sA .loss{padding:44px 46px}#sA .stamp{margin-top:44px}#stampE{margin-top:90px}
+</style></head><body>
+<div id="fit"><div id="v">
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"></div>
+
+ <section class="sc" id="sA">
+  <div class="k">City Care Hospital · 9:00 am</div>
+  <div class="cnts">
+   <div class="card cnt"><img src="img/patient.svg" alt=""><small>Patients at<br>one reception</small><b id="cA1">0</b></div>
+   <div class="card cnt" id="cardB"><img src="img/appointment.svg" alt=""><small>Minutes<br>waiting</small><b id="cA2">0</b></div>
+  </div>
+  <div class="stamp" id="stampA">BAARI KAB AAYEGI?</div>
+  <div class="card loss" id="lossA">
+   <div class="eq">16 patients left without seeing a doctor</div>
+   <div class="big"><span>Rs </span><em id="lossN" style="font-style:normal">0</em></div>
+   <div class="mo" id="moA">lost today, and they did not come back</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sB">
+  <h1>Roz ke sawal.</h1>
+  <div class="qs">
+   <div class="card q" id="q1"><div class="ic"><img src="img/opd.svg" alt=""></div><p>Kis doctor ke paas kitne patient?<small>How many are waiting for each doctor?</small></p><span class="pn">PATA NAHI</span></div>
+   <div class="card q" id="q2"><div class="ic"><img src="img/appointment.svg" alt=""></div><p>Kaun pehle aaya, kis ki baari hai?<small>Who came first, whose turn is it?</small></p><span class="pn">PATA NAHI</span></div>
+   <div class="card q" id="q3"><div class="ic"><img src="img/patient.svg" alt=""></div><p>Patient ki purani file kahan hai?<small>Where is the patient's old file?</small></p><span class="pn">PATA NAHI</span></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sC">
+  <h1>Bade hospitals<br>kaise karte hain?</h1>
+  <div class="big2">
+   <div class="card mrc" id="c1"><div class="ph" style="background:#e2efe9;color:var(--brand)">11</div><div><b>Pehle appointment, phir token</b><span class="no">Dr. Hamza · 11:00 · Token 14</span></div></div>
+   <div class="card flow" id="c2">
+    <div class="node"><i><img src="img/appointment.svg" alt=""></i>Booking</div><div class="arr"><span id="ar1"></span></div>
+    <div class="node"><i><img src="img/bms.svg" alt=""></i>Token</div><div class="arr"><span id="ar2"></span></div>
+    <div class="node"><i><img src="img/opd.svg" alt=""></i>Doctor</div>
+   </div>
+   <div class="k" id="c3" style="text-align:center;font-size:40px;letter-spacing:.02em;text-transform:none">Har patient apni baari par. Koi shor nahi.</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sD"><div class="sys">
+  <div class="sysh"><h1 style="font-size:70px">Tranzlo mein</h1><span class="pill">ONE SYSTEM</span></div>
+  <div id="clip" style="position:relative;height:1190px;overflow:hidden"><div id="steps">
+   <div class="card st"><div class="sth"><span class="num">1</span><b>Online booking, OTP check</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div style="font-size:32px;font-weight:700;color:var(--mut)">Dr. Hamza Rafiq · Tomorrow</div>
+    <div class="slot"><span>10:30</span><span class="on d1s">11:00</span><span>11:30</span></div>
+    <div class="otp"><span class="d1">4</span><span class="d1">8</span><span class="d1">2</span><span class="d1">7</span><em id="otpok">VERIFIED ✓</em></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">2</span><b>Reminder a day before</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="wa"><div class="wah"><img src="img/patient.svg" alt="">City Care Hospital<span>WhatsApp</span></div><div class="wab" id="wab2">Reminder: your appointment with Dr. Hamza Rafiq is tomorrow at 11:00.</div></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">3</span><b>Reception: found in seconds</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row hl d3"><span class="nm">0300 123 4567<small>Sana Tariq · MR-000124 · booked online</small></span><b>✓</b></div>
+    <div class="mrbig d3"><div><small>Fee from price list</small><b>Rs 1,500</b></div><div style="flex:.55;background:var(--gold);color:var(--ink)"><small>Token</small><b>14</b></div></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">4</span><b>Token per doctor, in order</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div style="font-size:32px;font-weight:700;color:var(--mut)">Dr. Hamza Rafiq · OPD queue</div>
+    <div class="row d4"><span class="nm">12 · Bilal Ahmed</span><span class="tag">IN ROOM</span></div>
+    <div class="row d4"><span class="nm">13 · Rehana Bibi</span><span class="tag a">NEXT</span></div>
+    <div class="row hl d4"><span class="nm">14 · Sana Tariq</span><span class="tag">WAITING</span></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">5</span><b>Vitals before the doctor</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="vt"><div class="d5"><small>BP</small><b>118/76</b></div><div class="d5 hi"><small>Temp</small><b>101.4°F</b></div><div class="d5"><small>Pulse</small><b>98</b></div><div class="d5"><small>SpO2</small><b>98%</b></div></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">6</span><b>Doctor: full history, one click</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row d6" style="background:var(--redbg)"><span class="nm" style="color:var(--red)">Allergy: Penicillin</span></div>
+    <div class="row d6"><span class="nm">Mar · Viral fever<small>CBC · Paracetamol</small></span><span class="tag">REPORT</span></div>
+    <div class="row d6"><span class="nm">Jan · BP check<small>118/80</small></span><span class="tag">VISIT</span></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">7</span><b>Prescription + follow-up date</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="rx"><div class="h">Dr. Hamza Rafiq · Prescription</div>℞ Paracetamol 500 mg · 1+1+1 · 3 days</div>
+    <div class="row hl d7"><span class="nm">Follow-up<small>Reminder goes out by itself</small></span><b>24 Dec</b></div>
+   </div></div></div>
+  </div></div>
+ </div></section>
+
+ <section class="sc" id="sE">
+  <div class="k">City Care Hospital · With Tranzlo</div>
+  <div class="vs">
+   <div class="card bad" id="e1"><i>✗</i><p>Before: a crowd at reception<b>45 min wait</b></p></div>
+   <div class="card good" id="e2"><i>✓</i><p>With Tranzlo: booked slot, token in order<b>Apni baari par</b></p></div>
+  </div>
+  <div class="stamp" id="stampE" style="color:var(--ok);border-color:var(--ok)">KOI SHOR NAHI</div>
+ </section>
+
+ <section class="sc" id="sF">
+  <h1 style="text-align:center;font-size:76px">Aur sab kuch<br>aapke phone par.</h1>
+  <div class="phone">
+   <div class="ph-h">OWNER · OPD TODAY</div><h3>City Care Hospital</h3>
+   <div class="kpi f"><span>Patients</span><b>186</b></div>
+   <div class="kpi f g"><span>Booked online</span><b>64</b></div>
+   <div class="kpi f"><span>Seen</span><b>142</b></div>
+   <div class="kpi f r"><span>Waiting now</span><b>44</b></div>
+   <div class="kpi f"><span>Follow-ups tomorrow</span><b>31</b></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sG"><div class="cta">
+  <div class="no g1">Parchi + shor</div>
+  <div class="yes g2">Ready software ✓</div>
+  <h2 class="g3">Aapke hospital ke<br>hisaab se set.</h2>
+  <div class="btn g4">Demo ke liye DM karein</div>
+  <div class="ct g5">WhatsApp +92 371 2359006<br>www.tranzlo.com</div>
+  <img class="g5" src="img/tranzlo.png" alt="Tranzlo">
+ </div></section>
+
+ <div class="cap" id="cap"></div>
+ <div class="prog" id="prog"></div>
+</div></div>
+<div id="ctl"><button id="pp" type="button">Pause</button><input id="sk" type="range" min="0" max="76" step="0.05" value="0" aria-label="Time"><span id="tt">0.0 s</span></div>
+<script>
+const DUR = 76;
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const out = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * (1 - cl((t - (b - f)) / f)); // fade in at a, out by b
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+const show = (el, o, y = 0, s = 1) => { el.style.opacity = o; el.style.transform = `translateY(${y}px) scale(${s})`; };
+
+const SC = [['sA', 0, 10], ['sB', 10, 20.2], ['sC', 20.2, 25.4], ['sD', 25.4, 57.4], ['sE', 57.4, 62.4], ['sF', 62.4, 68.6], ['sG', 68.6, 76.5]];
+const CAP = [
+ [0.2, 3.3, '9 am. *80* patients at one reception.'], [3.3, 6.0, 'Waiting *45* minutes. Whose turn is next?'],
+ [6.0, 10.0, '*16* patients left without seeing a doctor. *Rs 24,000* gone today.'],
+ [10.2, 13.3, 'How many are waiting for each doctor? Nobody knows.'], [13.3, 16.3, 'Who came first? Nobody knows.'], [16.3, 20.0, 'Where is the old file? Nobody knows.'],
+ [20.3, 25.2, 'Big hospitals work by *appointment* and *token*. Everyone waits their turn.'],
+ [25.5, 30.0, '*One:* patients book online. An OTP confirms the number.'], [30.0, 34.6, '*Two:* a reminder goes out a day before.'],
+ [34.6, 39.4, '*Three:* reception finds the patient by mobile. Fee and token in one click.'], [39.4, 43.6, '*Four:* tokens per doctor, in order.'],
+ [43.6, 48.0, '*Five:* vitals are taken before the doctor.'], [48.0, 52.6, '*Six:* the doctor sees the full history in one click.'],
+ [52.6, 57.2, '*Seven:* prescription and follow-up date. The reminder goes out by itself.'],
+ [57.5, 62.3, 'Booked slot, token in order. *No crowd* at reception.'], [62.5, 68.4, 'Patients, bookings and follow-ups, on your phone.'],
+ [68.7, 72.4, 'No paper slips. *Ready software*, set up for your hospital.'], [72.4, 76.0, 'For a demo, send us a *DM*.']
+];
+const ST = [25.6, 30.0, 34.6, 39.4, 43.6, 48.0, 52.6, 57.4];
+const steps = [...document.querySelectorAll('.st')], bodies = steps.map(s => s.querySelector('.stb')), tks = steps.map(s => s.querySelector('.tk'));
+let bodyH = [];
+function measure() { steps.forEach(s => s.style.display = ''); bodyH = bodies.map(b => { b.style.height = 'auto'; return b.scrollHeight; }); }
+
+let capKey = '';
+function caption(t) {
+  const c = CAP.find(([a, b]) => t >= a && t < b);
+  const el = $('cap');
+  if (!c) { el.style.opacity = 0; return; }
+  const [a, b, tx] = c, key = a + '';
+  if (key !== capKey) {
+    capKey = key;
+    let ink = false; el.innerHTML = '<div>' + tx.split(' ').map(w => { const st = w.startsWith('*'); if (st) ink = true; const k = ink; if (/\*[.,?!:]*$/.test(w)) ink = false; return `<span${k ? ' data-k="1"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ') + '</div>';
+  }
+  const ws = el.querySelectorAll('span'), p = cl((t - a) / Math.min(1.6, (b - a) * .55));
+  ws.forEach((w, i) => { const on = i < p * ws.length + .5; w.className = on ? (w.dataset.k ? 'key' : 'on') : ''; });
+  el.style.opacity = win(t, a, b + .15, .2);
+}
+const stampIn = (el, s, t) => { const p = cl((t - s) / .35); el.style.opacity = p; el.style.transform = `rotate(-7deg) scale(${1.8 - .8 * back(p)})`; };
+const rows = (sel, s, gap, t, dx = 40) => document.querySelectorAll(sel).forEach((c, i) => { const p = cl((t - s - i * gap) / .3); c.style.opacity = p; c.style.transform = `translateX(${(1 - ez(p)) * dx}px)`; });
+
+function render(t) {
+  for (const [id, a, b] of SC) { const o = win(t, a, b, .35); const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${(1 - ez(cl((t - a) / .45))) * 40}px)`; e.style.visibility = o > 0 ? 'visible' : 'hidden'; }
+  // A
+  $('cA1').textContent = fmt(80 * out((t - .5) / 1.4));
+  $('cA2').textContent = fmt(45 * out((t - 1.6) / 1.4));
+  $('cardB').classList.toggle('bad', t > 3.2);
+  stampIn($('stampA'), 3.4, t);
+  { const p = cl((t - 6) / .45); show($('lossA'), p, (1 - ez(p)) * 60); $('lossN').textContent = fmt(24000 * out((t - 6.3) / 1.4)); $('moA').style.opacity = cl((t - 8) / .4); }
+  // B
+  ['q1', 'q2', 'q3'].forEach((id, i) => { const s = 10.4 + i * 3; const p = cl((t - s) / .45); show($(id), p, (1 - ez(p)) * 80); const pn = $(id).querySelector('.pn'); const q = cl((t - s - 1.5) / .3); pn.style.opacity = q; pn.style.transform = `rotate(-6deg) scale(${1.8 - .8 * back(q)})`; });
+  // C
+  { const p1 = cl((t - 20.8) / .45), p2 = cl((t - 21.8) / .45); show($('c1'), p1, (1 - ez(p1)) * 60); show($('c2'), p2, (1 - ez(p2)) * 60);
+    $('ar1').style.transform = `scaleX(${ez((t - 22.4) / .8)})`; $('ar2').style.transform = `scaleX(${ez((t - 23.2) / .8)})`; $('c3').style.opacity = cl((t - 23.8) / .4); }
+  // D
+  steps.forEach((s, i) => {
+    const a = ST[i], b = ST[i + 1];
+    const appear = cl((t - a + .1) / .4);
+    s.style.opacity = appear; s.style.transform = `translateY(${(1 - ez(appear)) * 50}px)`;
+    s.style.display = t < a - .15 ? 'none' : '';
+    const open = ez((t - a) / .45) * (1 - ez((t - b + .1) / .45));
+    bodies[i].style.height = (bodyH[i] * open) + 'px';
+    s.style.borderColor = open > .5 ? 'var(--brand)' : '';
+    tks[i].style.opacity = cl((t - b + .3) / .3);
+  });
+  { const h = $('steps').offsetHeight; $('steps').style.transform = `translateY(${-Math.max(0, h - 1180)}px)`; }
+  document.querySelectorAll('.d1s').forEach(e => { e.className = t > 26.6 ? 'on d1s' : 'd1s'; });
+  rows('.d1', 27.4, .3, t, 0); stampIn($('otpok'), 28.9, t);
+  { const p = cl((t - 30.8) / .5); show($('wab2'), p, (1 - ez(p)) * 30, .9 + .1 * ez(p)); }
+  rows('.d3', 35.3, .8, t); rows('.d4', 40.1, .5, t); rows('.d5', 44.3, .4, t, 0); rows('.d6', 48.8, .6, t); rows('.d7', 54.0, .5, t);
+  // E
+  { const p1 = cl((t - 57.8) / .45), p2 = cl((t - 58.9) / .45); show($('e1'), p1, (1 - ez(p1)) * 60); show($('e2'), p2, (1 - ez(p2)) * 60); stampIn($('stampE'), 60.2, t); }
+  // F
+  document.querySelectorAll('.kpi.f').forEach((k, i) => { const p = cl((t - 63.6 - i * .5) / .35); show(k, p, (1 - ez(p)) * 40); });
+  // G
+  [['g1', 69.0], ['g2', 69.8], ['g3', 70.8], ['g4', 72.4], ['g5', 73.4]].forEach(([c, s]) => document.querySelectorAll('.' + c).forEach(e => { const p = cl((t - s) / .4); show(e, p, (1 - ez(p)) * 40, c === 'g4' ? .8 + .2 * back(p) : 1); }));
+  caption(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+}
+
+// preview player (the recorder calls window.renderAt instead)
+function fit() { const s = Math.min(innerWidth / 1080, (innerHeight - 70) / 1920); const f = $('fit'); f.style.width = 1080 * s + 'px'; f.style.height = 1920 * s + 'px'; $('v').style.transform = `scale(${s})`; }
+window.renderAt = t => { render(t); };
+const rec = new URLSearchParams(location.search).has('rec');
+if (rec) document.body.classList.add('rec');
+let T = 0, playing = !rec, last = performance.now();
+$('pp').onclick = () => { playing = !playing; $('pp').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); };
+$('sk').oninput = e => { T = +e.target.value; render(T); };
+function loop(now) { if (playing) { T += (now - last) / 1000; if (T > DUR) T = 0; $('sk').value = T; $('tt').textContent = T.toFixed(1) + ' s'; render(T); } last = now; requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { measure(); render(0); window.ready = true; if (!rec) { fit(); addEventListener('resize', fit); requestAnimationFrame(loop); } });
+</script>
+</body></html>
