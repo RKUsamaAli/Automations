@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tranzlo reel 4 · Discharge bill</title>
+<meta name="claude:search" content="Vertical 9:16 animated reel for a hospital software product about the OPD queue: 80 patients at one reception at 9 am and a 45 minute wait, with patients leaving unseen. It shows three unanswered questions, how big hospitals work by appointment and token, then builds one screen in seven steps: online booking with OTP, a reminder a day before, reception finding the patient by mobile with fee and token, tokens per doctor in order, vitals before the doctor, the doctor's queue with full history, and the prescription with a follow-up date. It ends with the owner's phone and a call to book a demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9f7;--mint:#e2efe9;--line:#d3e3dc;--ink:#1f3a36;--mut:#586870;--brand:#2d6254;--brand2:#3c7a69;--amber:#a86a12;--gold:#e0a83a;--red:#c5221f;--redbg:#fdecea;--ok:#1e8e5a}
+*{box-sizing:border-box;margin:0}
+html,body{background:#cfdcd6;height:100%}
+body{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#fit{position:relative}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden;transform-origin:0 0}
+#v::before{content:'';position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 30%,#fff 0,rgba(255,255,255,0) 70%),repeating-linear-gradient(0deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(45,98,84,.045) 0 2px,transparent 2px 60px)}
+.top{position:absolute;left:0;right:0;top:0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;z-index:5}
+.top img{height:58px}
+.badge{font-size:26px;font-weight:800;letter-spacing:.06em;color:var(--brand);background:#fff;border:3px solid var(--brand);border-radius:999px;padding:10px 26px}
+.ex{position:absolute;right:60px;top:156px;font-size:20px;font-weight:800;letter-spacing:.12em;color:var(--mut);opacity:.75;z-index:5}
+.sc{position:absolute;left:60px;right:60px;top:200px;height:1340px;opacity:0;display:flex;flex-direction:column;justify-content:center}
+#sD{justify-content:flex-start;top:215px}
+.k{font-size:36px;font-weight:800;letter-spacing:.1em;color:var(--brand);text-transform:uppercase}
+h1{font-size:104px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.card{background:#fff;border:3px solid var(--line);border-radius:36px;box-shadow:0 24px 50px rgba(31,58,54,.1)}
+/* A: counters */
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.cnt{padding:50px 44px}
+.cnt small{display:block;font-size:38px;font-weight:700;color:var(--mut);line-height:1.2}
+.cnt b{display:block;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.04em;margin-top:18px}
+.cnt img{width:80px;height:80px;margin-bottom:12px}
+.cnt.bad{border-color:var(--red)}.cnt.bad b{color:var(--red)}
+.cnt.good{border-color:var(--ok)}.cnt.good b{color:var(--ok)}
+.stamp{position:relative;align-self:center;margin-top:56px;font-size:96px;font-weight:800;color:var(--red);border:10px solid var(--red);border-radius:24px;padding:14px 36px;white-space:nowrap;background:rgba(255,255,255,.85);letter-spacing:-.01em}
+.loss{margin-top:44px;padding:54px 50px;display:flex;flex-direction:column;gap:12px}
+.loss .eq{font-size:50px;font-weight:700;color:var(--mut)}
+.loss .big{font-size:180px;font-weight:800;color:var(--red);letter-spacing:-.04em;line-height:1}
+.loss .big span{font-size:56px;color:var(--mut);letter-spacing:0}
+.loss .mo{font-size:56px;font-weight:800;color:var(--ink);background:var(--redbg);border-radius:18px;padding:12px 22px;align-self:flex-start}
+/* B: questions */
+.qs{display:flex;flex-direction:column;gap:50px;margin-top:60px}
+.q{position:relative;padding:56px 50px;display:flex;align-items:center;gap:32px}
+.q .ic{width:120px;height:120px;border-radius:30px;background:var(--mint);display:grid;place-items:center;flex:none}
+.q .ic img{width:72px;height:72px}
+.q p{font-size:62px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.q p small{display:block;font-size:36px;font-weight:600;color:var(--mut);margin-top:8px;letter-spacing:0}
+.pn{position:absolute;right:30px;bottom:-26px;font-size:40px;font-weight:800;color:var(--red);border:6px solid var(--red);border-radius:14px;padding:4px 18px;background:#fff}
+/* C: big hospitals */
+.big2{display:flex;flex-direction:column;gap:44px;margin-top:70px}
+.mrc{padding:60px 50px;display:flex;align-items:center;gap:30px}
+.mrc .ph{width:140px;height:140px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-size:56px;font-weight:800;color:#8a4e33;flex:none}
+.mrc b{font-size:60px;display:block}
+.mrc .no{display:inline-block;margin-top:10px;font-size:46px;font-weight:800;color:#fff;background:var(--brand);border-radius:16px;padding:8px 22px}
+.flow{padding:70px 44px;display:flex;align-items:center;justify-content:space-between}
+.node{display:flex;flex-direction:column;align-items:center;gap:18px;font-size:44px;font-weight:800}
+.node i{width:180px;height:180px;border-radius:40px;background:var(--mint);display:grid;place-items:center}
+.node i img{width:100px;height:100px}
+.arr{flex:1;height:10px;margin:0 18px 60px;background:var(--line);border-radius:5px;position:relative;overflow:hidden}
+.arr span{position:absolute;inset:0;background:var(--brand);transform-origin:0 50%}
+/* D: one system */
+.sys{position:absolute;left:0;right:0;top:0;bottom:0}
+.sysh{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sysh .pill{font-size:30px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:12px 28px}
+.st{margin-bottom:24px;overflow:hidden;opacity:0}
+.sth{display:flex;align-items:center;gap:26px;padding:28px 38px}
+.num{width:78px;height:78px;border-radius:50%;background:var(--brand);color:#fff;font-size:42px;font-weight:800;display:grid;place-items:center;flex:none}
+.sth b{font-size:48px;font-weight:800;flex:1;letter-spacing:-.01em}
+.sth .tk{font-size:50px;color:var(--ok);font-weight:800}
+.stb{overflow:hidden}
+.stb>div{padding:4px 38px 40px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f6faf8;border-radius:22px;padding:26px 32px;font-size:44px;font-weight:700;margin-top:16px}
+.row.hl{background:var(--mint);outline:4px solid var(--brand)}
+.row .r{color:var(--mut);font-weight:700}
+.chip{display:inline-block;font-size:42px;font-weight:800;padding:12px 24px;border-radius:16px;background:var(--mint);color:var(--brand);margin:10px 10px 0 0}
+.chip.a{background:#fbf3e4;color:var(--amber)}
+.paid{display:inline-block;font-size:44px;font-weight:800;color:var(--ok);border:6px solid var(--ok);border-radius:16px;padding:6px 22px;margin-top:20px}
+.pt{display:flex;align-items:center;gap:26px}
+.pt .ph{width:130px;height:130px;border-radius:50%;background:#f6d9c9;display:grid;place-items:center;font-size:44px;font-weight:800;color:#8a4e33;flex:none}
+.pt b{font-size:54px;display:block}.pt span{font-size:36px;color:var(--mut);font-weight:600}
+.mrbig{display:flex;gap:18px;margin-top:22px}
+.mrbig div{flex:1;background:var(--brand);color:#fff;border-radius:22px;padding:18px 26px}
+.mrbig small{display:block;font-size:30px;opacity:.85;font-weight:600}
+.mrbig b{font-size:68px;letter-spacing:.01em}
+.rx{font-family:ui-monospace,Menlo,monospace;font-size:38px;line-height:1.5;border:3px dashed #b8cfc6;border-radius:18px;padding:22px 28px}
+.rx .h{font-family:'Plus Jakarta Sans';font-weight:800;font-size:42px}
+.tube{display:flex;align-items:center;gap:36px;padding-top:10px}
+.lbl{flex:1;border:3px dashed #b8cfc6;border-radius:18px;padding:24px 28px;font-size:34px;font-weight:700}
+.bars{height:78px;margin:12px 0;background:repeating-linear-gradient(90deg,#1f3a36 0 4px,#fff 4px 8px,#1f3a36 8px 10px,#fff 10px 16px,#1f3a36 16px 22px,#fff 22px 26px)}
+.res .row b.hi{color:var(--red)}
+.res .row.hi{background:var(--redbg)}
+.wa{background:#e7f3ec;border-radius:26px;padding:24px}
+.wah{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800}.wah img{width:56px;height:56px;background:#fff;border-radius:50%;padding:8px}.wah span{margin-left:auto;color:var(--ok);font-size:26px}
+.wab{background:#fff;border-radius:8px 26px 26px 26px;padding:26px 30px;font-size:42px;line-height:1.4;font-weight:600;margin-top:16px}
+.share{display:flex;align-items:center;justify-content:space-between;background:var(--brand);color:#fff;border-radius:22px;padding:24px 30px;margin-top:16px}
+.share small{font-size:32px;opacity:.85;display:block;font-weight:600}.share b{font-size:72px}
+/* F: phone */
+.phone{width:800px;margin:40px auto 0;border:22px solid var(--ink);border-radius:80px;background:#fff;padding:50px 36px 46px;box-shadow:0 30px 60px rgba(31,58,54,.18)}
+.phone .ph-h{font-size:34px;font-weight:800;color:var(--mut);letter-spacing:.06em}
+.phone h3{font-size:60px;font-weight:800;margin:6px 0 20px;letter-spacing:-.02em}
+.kpi{display:flex;justify-content:space-between;align-items:center;background:#f6faf8;border-radius:24px;padding:28px 32px;margin-top:16px;font-size:40px;font-weight:700}
+.kpi b{font-size:54px}.kpi.g b{color:var(--ok)}.kpi.r b{color:var(--amber)}
+/* G: CTA */
+.cta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:46px}
+.cta .no{font-size:64px;font-weight:800;color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:8px}
+.cta .yes{font-size:66px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;padding:18px 44px}
+.cta h2{font-size:96px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.cta .btn{font-size:72px;font-weight:800;color:#fff;background:var(--brand);border-radius:40px;padding:40px 70px;box-shadow:0 20px 40px rgba(45,98,84,.3)}
+.cta .ct{font-size:42px;font-weight:700;color:var(--brand);line-height:1.6}
+.cta img{height:86px}
+/* captions */
+.cap{position:absolute;left:70px;right:70px;top:1560px;height:240px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:58px;line-height:1.18;font-weight:800;letter-spacing:-.02em;z-index:6}
+.cap>div{max-width:100%}.cap span{color:#a9b8b3;transition:none}.cap span.on{color:var(--ink)}.cap span.key{color:var(--brand)}
+.prog{position:absolute;left:0;bottom:0;height:12px;background:var(--brand);z-index:7}
+/* preview controls, hidden when recording */
+#ctl{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:600 14px system-ui;z-index:9}
+#ctl button{font:inherit;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+#ctl input{width:min(50vw,360px)}
+body.rec #ctl{display:none}
+body.rec{background:var(--bg);display:block}
+body.rec #fit{transform:none!important}
+
+.vs{display:flex;flex-direction:column;gap:36px;margin-top:50px}
+.vs .card{padding:50px 50px;display:flex;align-items:center;gap:34px}
+.vs .card i{font-style:normal;width:130px;height:130px;border-radius:34px;display:grid;place-items:center;font-size:70px;font-weight:800;flex:none}
+.vs .card p{font-size:40px;font-weight:700;color:var(--mut);line-height:1.2}
+.vs .card p b{display:block;font-size:72px;color:var(--ink);letter-spacing:-.03em;margin-top:6px}
+.vs .bad{border-color:var(--red)}.vs .bad i{background:var(--redbg);color:var(--red)}.vs .bad b{color:var(--red)!important}
+.vs .good{border-color:var(--ok)}.vs .good i{background:#e3f5ec;color:var(--ok)}.vs .good b{color:var(--ok)!important}
+.bar3{display:flex;height:70px;border-radius:18px;overflow:hidden;margin-top:18px}
+.bar3 span{display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff}
+.lg{display:flex;justify-content:space-between;font-size:32px;font-weight:700;margin-top:14px;color:var(--mut)}
+.lg b{color:var(--ink)}
+.tag{font-size:30px;font-weight:800;padding:6px 16px;border-radius:12px;background:var(--mint);color:var(--brand);white-space:nowrap}
+.tag.r{background:var(--redbg);color:var(--red)}.tag.a{background:#fbf3e4;color:var(--amber)}
+.row .nm{flex:1}.row .nm small{display:block;font-size:28px;color:var(--mut);font-weight:600}
+.eqb{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
+.eqb div{flex:1;background:#f6faf8;border-radius:22px;padding:22px 26px}
+.eqb small{display:block;font-size:28px;color:var(--mut);font-weight:700}.eqb b{font-size:52px}
+.eqb .eq{flex:none;background:none;font-size:70px;font-weight:800;color:var(--ok);padding:0}
+#sA .cnt b{font-size:200px}#sA .loss .big{font-size:140px}.slot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.slot span{text-align:center;font-size:36px;font-weight:800;padding:18px 0;border-radius:18px;background:#f6faf8;color:var(--mut)}.slot span.on{background:var(--brand);color:#fff}.otp{display:flex;gap:12px;margin-top:16px;align-items:center}.otp span{width:76px;height:90px;border-radius:16px;border:4px solid var(--line);display:grid;place-items:center;font-size:48px;font-weight:800}.otp em{font-style:normal;margin-left:auto;font-size:34px;font-weight:800;color:var(--ok)}.vt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.vt div{background:#f6faf8;border-radius:20px;padding:18px 24px}.vt small{display:block;font-size:28px;color:var(--mut);font-weight:700}.vt b{font-size:52px}.vt .hi b{color:var(--red)}#sA .loss{padding:44px 46px}#sA .stamp{margin-top:44px}#stampE{margin-top:90px}
+.bed{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}.bed div{background:#f6faf8;border-radius:18px;padding:16px 0;text-align:center}.bed small{display:block;font-size:26px;color:var(--mut);font-weight:700}.bed b{font-size:34px}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}.tiles div{background:#f6faf8;border-radius:20px;padding:20px 22px}.tiles small{display:block;font-size:28px;color:var(--mut);font-weight:700}.tiles b{font-size:50px}.tiles .du{background:#fbf3e4}.tiles .du b{color:var(--amber)}
+.meter{height:34px;border-radius:999px;background:#eef3f1;overflow:hidden;margin-top:18px}.meter span{display:block;height:100%;background:var(--ok);width:0}
+.ck{display:flex;align-items:center;gap:22px;font-size:42px;font-weight:700;background:#f6faf8;border-radius:20px;padding:22px 28px;margin-top:14px}.ck i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;flex:none;background:var(--redbg);color:var(--red)}.ck i.y{background:#e3f5ec;color:var(--ok)}.ck span{flex:1}
+</style></head><body>
+<div id="fit"><div id="v">
+ <div class="top"><img src="img/tranzlo.png" alt="Tranzlo"></div>
+
+ <section class="sc" id="sA">
+  <div class="k">City Care Hospital · Discharge day</div>
+  <div class="cnts">
+   <div class="card cnt"><img src="img/ipd.svg" alt=""><small>Charges on<br>the ward file</small><b id="cA1">0</b></div>
+   <div class="card cnt" id="cardB"><img src="img/bms.svg" alt=""><small>Lines on<br>the final bill</small><b id="cA2">0</b></div>
+  </div>
+  <div class="stamp" id="stampA" style="font-size:80px">15 CHARGE KAHAN?</div>
+  <div class="card loss" id="lossA">
+   <div class="eq">5-day stay · 15 charges never billed</div>
+   <div class="big"><span>Rs </span><em id="lossN" style="font-style:normal">0</em></div>
+   <div class="mo" id="moA">lost on just one patient</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sB">
+  <h1>Roz ke sawal.</h1>
+  <div class="qs">
+   <div class="card q" id="q1"><div class="ic"><img src="img/ipd.svg" alt=""></div><p>Kitne din ka bed charge laga?<small>How many bed days were charged?</small></p><span class="pn">PATA NAHI</span></div>
+   <div class="card q" id="q2"><div class="ic"><img src="img/opd.svg" alt=""></div><p>Kis doctor ne kitne round kiye?<small>How many rounds did each doctor do?</small></p><span class="pn">PATA NAHI</span></div>
+   <div class="card q" id="q3"><div class="ic"><img src="img/ims.svg" alt=""></div><p>Ward ki dawai bill mein aayi?<small>Did ward medicines reach the bill?</small></p><span class="pn">PATA NAHI</span></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sC">
+  <h1>Bade hospitals<br>kaise karte hain?</h1>
+  <div class="big2">
+   <div class="card mrc" id="c1"><div class="ph" style="background:#e2efe9;color:var(--brand)">42</div><div><b>Har charge admission number par</b><span class="no">IPD-0042 · Bed P-07</span></div></div>
+   <div class="card flow" id="c2">
+    <div class="node"><i><img src="img/ipd.svg" alt=""></i>Admission</div><div class="arr"><span id="ar1"></span></div>
+    <div class="node"><i><img src="img/bms.svg" alt=""></i>Charges</div><div class="arr"><span id="ar2"></span></div>
+    <div class="node"><i><img src="img/fas-dashboard.svg" alt=""></i>Clearance</div>
+   </div>
+   <div class="k" id="c3" style="text-align:center;font-size:40px;letter-spacing:.02em;text-transform:none">Discharge se pehle bill tayyar.</div>
+  </div>
+ </section>
+
+ <section class="sc" id="sD"><div class="sys">
+  <div class="sysh"><h1 style="font-size:70px">Tranzlo mein</h1><span class="pill">ONE SYSTEM</span></div>
+  <div id="clip" style="position:relative;height:1190px;overflow:hidden"><div id="steps">
+   <div class="card st"><div class="sth"><span class="num">1</span><b>Admission + advance</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row hl d1"><span class="nm">IPD-0042 · Asif Mehmood<small>Private ward · Bed P-07 · Dr. Ayesha Khan</small></span><b>✓</b></div>
+    <div class="mrbig d1"><div><small>Advance received</small><b>Rs 50,000</b></div><div style="flex:.6;background:var(--gold);color:var(--ink)"><small>Bed</small><b>P-07</b></div></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">2</span><b>Bed charge every 24 hours</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="bed"><div class="d2"><small>Day 1</small><b>8,000</b></div><div class="d2"><small>Day 2</small><b>8,000</b></div><div class="d2"><small>Day 3</small><b>8,000</b></div><div class="d2"><small>Day 4</small><b>8,000</b></div><div class="d2"><small>Day 5</small><b>8,000</b></div></div>
+    <div class="row hl"><span class="nm">Bed charge · Private<small>Posts by itself, nobody types it</small></span><b>Rs <span id="bt">0</span></b></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">3</span><b>Every doctor round, charged</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row d3"><span class="nm">Dr. Ayesha Khan<small>Attending · 5 rounds</small></span><b>Rs 15,000</b></div>
+    <div class="row d3"><span class="nm">Dr. Bilal Shah<small>Visiting · 2 rounds</small></span><b>Rs 6,000</b></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">4</span><b>Ward medicines, on the bill</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row d4"><span class="nm">Ceftriaxone 1 g<small>Ordered 10 · delivered 10</small></span><span class="tag">ON BILL</span></div>
+    <div class="row d4"><span class="nm">IV Drip N/S 1 L<small>Ordered 6 · delivered 6</small></span><span class="tag">ON BILL</span></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">5</span><b>Lab and X-ray orders</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="row d5"><span class="nm">CBC · LFT<small>Lab · result ready</small></span><b>Rs 2,500</b></div>
+    <div class="row d5"><span class="nm">X-Ray Chest<small>Radiology · reported</small></span><b>Rs 1,800</b></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">6</span><b>One live bill</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="tiles"><div class="d6"><small>Charges</small><b id="t1">0</b></div><div class="d6"><small>Advance</small><b id="t2">0</b></div><div class="d6 du"><small>Due</small><b id="t3">0</b></div></div>
+    <div class="meter d6"><span id="mt"></span></div>
+   </div></div></div>
+   <div class="card st"><div class="sth"><span class="num">7</span><b>Clear before discharge</b><span class="tk">✓</span></div><div class="stb"><div>
+    <div class="ck d7"><i class="y">✓</i><span>Discharge done</span></div>
+    <div class="ck d7"><i id="ck2i">✗</i><span id="ck2t">Balance due Rs 96,000</span></div>
+    <div class="ck d7"><i class="y">✓</i><span>No open orders</span></div>
+    <div class="row hl d7b"><span class="nm">Discharge papers<small>Print only when the balance is zero</small></span><b>✓</b></div>
+   </div></div></div>
+  </div></div>
+ </div></section>
+
+ <section class="sc" id="sE">
+  <div class="k">City Care Hospital · With Tranzlo</div>
+  <div class="vs">
+   <div class="card bad" id="e1"><i>✗</i><p>Before: bill made from the file<b>15 charges missed</b></p></div>
+   <div class="card good" id="e2"><i>✓</i><p>With Tranzlo: on the bill as it happens<b>Kuch nahi chhoota</b></p></div>
+  </div>
+  <div class="stamp" id="stampE" style="color:var(--ok);border-color:var(--ok)">PURA BILL</div>
+ </section>
+
+ <section class="sc" id="sF">
+  <h1 style="text-align:center;font-size:76px">Aur sab kuch<br>aapke phone par.</h1>
+  <div class="phone">
+   <div class="ph-h">OWNER · IPD TODAY</div><h3>City Care Hospital</h3>
+   <div class="kpi f"><span>Admitted now</span><b>38</b></div>
+   <div class="kpi f g"><span>Beds free</span><b>12</b></div>
+   <div class="kpi f"><span>Charges today</span><b>6,40,000</b></div>
+   <div class="kpi f r"><span>Balance due</span><b>3,20,000</b></div>
+   <div class="kpi f"><span>Discharges today</span><b>7</b></div>
+  </div>
+ </section>
+
+ <section class="sc" id="sG"><div class="cta">
+  <div class="no g1">File + calculator</div>
+  <div class="yes g2">Ready software ✓</div>
+  <h2 class="g3">Aapke hospital ke<br>hisaab se set.</h2>
+  <div class="btn g4">Demo ke liye DM karein</div>
+  <div class="ct g5">WhatsApp +92 371 2359006<br>www.tranzlo.com</div>
+  <img class="g5" src="img/tranzlo.png" alt="Tranzlo">
+ </div></section>
+
+ <div class="cap" id="cap"></div>
+ <div class="prog" id="prog"></div>
+</div></div>
+<div id="ctl"><button id="pp" type="button">Pause</button><input id="sk" type="range" min="0" max="76" step="0.05" value="0" aria-label="Time"><span id="tt">0.0 s</span></div>
+<script>
+const DUR = 76;
+const $ = id => document.getElementById(id);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ez = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const out = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = .4) => cl((t - a) / f) * (1 - cl((t - (b - f)) / f)); // fade in at a, out by b
+const fmt = n => Math.round(n).toLocaleString('en-IN');
+const show = (el, o, y = 0, s = 1) => { el.style.opacity = o; el.style.transform = `translateY(${y}px) scale(${s})`; };
+
+const SC = [['sA', 0, 10], ['sB', 10, 20.2], ['sC', 20.2, 25.4], ['sD', 25.4, 57.4], ['sE', 57.4, 62.4], ['sF', 62.4, 68.6], ['sG', 68.6, 76.5]];
+const CAP = [
+ [0.2, 3.3, 'Discharge day. *62* charges on the ward file.'], [3.3, 6.0, 'Only *47* reached the final bill.'],
+ [6.0, 10.0, '*15* charges missed. *Rs 34,000* lost on one patient.'],
+ [10.2, 13.3, 'How many bed days? Nobody knows.'], [13.3, 16.3, 'How many doctor rounds? Nobody knows.'], [16.3, 20.0, 'Did ward medicines reach the bill? Nobody knows.'],
+ [20.3, 25.2, 'Big hospitals put *every charge* on the admission number.'],
+ [25.5, 30.0, '*One:* admission and advance, on one number.'], [30.0, 34.6, '*Two:* the bed charge posts every 24 hours by itself.'],
+ [34.6, 39.4, '*Three:* every doctor round is charged at its rate.'], [39.4, 43.6, '*Four:* pharmacy delivers to the ward. It goes on the bill.'],
+ [43.6, 48.0, '*Five:* lab and X-ray orders go on the bill.'], [48.0, 52.6, '*Six:* one live bill. Charges, advance, due.'],
+ [52.6, 57.2, '*Seven:* discharge papers print only when the balance is zero.'],
+ [57.5, 62.3, 'Every charge on the bill *as it happens*. Nothing missed.'], [62.5, 68.4, 'Admissions, beds and dues, on your phone.'],
+ [68.7, 72.4, 'No files, no calculator. *Ready software*, set up for your hospital.'], [72.4, 76.0, 'For a demo, send us a *DM*.']
+];
+const ST = [25.6, 30.0, 34.6, 39.4, 43.6, 48.0, 52.6, 57.4];
+const steps = [...document.querySelectorAll('.st')], bodies = steps.map(s => s.querySelector('.stb')), tks = steps.map(s => s.querySelector('.tk'));
+let bodyH = [];
+function measure() { steps.forEach(s => s.style.display = ''); bodyH = bodies.map(b => { b.style.height = 'auto'; return b.scrollHeight; }); }
+
+let capKey = '';
+function caption(t) {
+  const c = CAP.find(([a, b]) => t >= a && t < b);
+  const el = $('cap');
+  if (!c) { el.style.opacity = 0; return; }
+  const [a, b, tx] = c, key = a + '';
+  if (key !== capKey) {
+    capKey = key;
+    let ink = false; el.innerHTML = '<div>' + tx.split(' ').map(w => { const st = w.startsWith('*'); if (st) ink = true; const k = ink; if (/\*[.,?!:]*$/.test(w)) ink = false; return `<span${k ? ' data-k="1"' : ''}>${w.replace(/\*/g, '')}</span>`; }).join(' ') + '</div>';
+  }
+  const ws = el.querySelectorAll('span'), p = cl((t - a) / Math.min(1.6, (b - a) * .55));
+  ws.forEach((w, i) => { const on = i < p * ws.length + .5; w.className = on ? (w.dataset.k ? 'key' : 'on') : ''; });
+  el.style.opacity = win(t, a, b + .15, .2);
+}
+const stampIn = (el, s, t) => { const p = cl((t - s) / .35); el.style.opacity = p; el.style.transform = `rotate(-7deg) scale(${1.8 - .8 * back(p)})`; };
+const rows = (sel, s, gap, t, dx = 40) => document.querySelectorAll(sel).forEach((c, i) => { const p = cl((t - s - i * gap) / .3); c.style.opacity = p; c.style.transform = `translateX(${(1 - ez(p)) * dx}px)`; });
+
+function render(t) {
+  for (const [id, a, b] of SC) { const o = win(t, a, b, .35); const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${(1 - ez(cl((t - a) / .45))) * 40}px)`; e.style.visibility = o > 0 ? 'visible' : 'hidden'; }
+  // A
+  $('cA1').textContent = fmt(62 * out((t - .5) / 1.4));
+  $('cA2').textContent = fmt(47 * out((t - 3.3) / 1.2));
+  $('cardB').classList.toggle('bad', t > 4.4);
+  stampIn($('stampA'), 4.8, t);
+  { const p = cl((t - 6) / .45); show($('lossA'), p, (1 - ez(p)) * 60); $('lossN').textContent = fmt(34000 * out((t - 6.3) / 1.4)); $('moA').style.opacity = cl((t - 8) / .4); }
+  // B
+  ['q1', 'q2', 'q3'].forEach((id, i) => { const s = 10.4 + i * 3; const p = cl((t - s) / .45); show($(id), p, (1 - ez(p)) * 80); const pn = $(id).querySelector('.pn'); const q = cl((t - s - 1.5) / .3); pn.style.opacity = q; pn.style.transform = `rotate(-6deg) scale(${1.8 - .8 * back(q)})`; });
+  // C
+  { const p1 = cl((t - 20.8) / .45), p2 = cl((t - 21.8) / .45); show($('c1'), p1, (1 - ez(p1)) * 60); show($('c2'), p2, (1 - ez(p2)) * 60);
+    $('ar1').style.transform = `scaleX(${ez((t - 22.4) / .8)})`; $('ar2').style.transform = `scaleX(${ez((t - 23.2) / .8)})`; $('c3').style.opacity = cl((t - 23.8) / .4); }
+  // D
+  steps.forEach((s, i) => {
+    const a = ST[i], b = ST[i + 1];
+    const appear = cl((t - a + .1) / .4);
+    s.style.opacity = appear; s.style.transform = `translateY(${(1 - ez(appear)) * 50}px)`;
+    s.style.display = t < a - .15 ? 'none' : '';
+    const open = ez((t - a) / .45) * (1 - ez((t - b + .1) / .45));
+    bodies[i].style.height = (bodyH[i] * open) + 'px';
+    s.style.borderColor = open > .5 ? 'var(--brand)' : '';
+    tks[i].style.opacity = cl((t - b + .3) / .3);
+  });
+  { const h = $('steps').offsetHeight; $('steps').style.transform = `translateY(${-Math.max(0, h - 1180)}px)`; }
+  rows('.d1', 26.3, .8, t);
+  rows('.d2', 30.6, .4, t, 0); $('bt').textContent = fmt(8000 * cl(Math.floor((t - 30.6) / .4) + 1, 0, 5));
+  rows('.d3', 35.3, .9, t); rows('.d4', 40.1, .8, t); rows('.d5', 44.3, .8, t);
+  rows('.d6', 48.6, .3, t, 0);
+  $('t1').textContent = fmt(146000 * out((t - 48.8) / 1.2)); $('t2').textContent = fmt(50000 * out((t - 49.4) / 1)); $('t3').textContent = fmt(96000 * out((t - 50) / 1));
+  $('mt').style.width = (34 * ez((t - 50) / 1)) + '%';
+  rows('.d7', 53.2, .5, t); rows('.d7b', 56.0, .3, t);
+  { const ok = t > 55.0; $('ck2i').className = ok ? 'y' : ''; $('ck2i').textContent = ok ? '✓' : '✗'; $('ck2t').textContent = ok ? 'Balance paid · zero due' : 'Balance due Rs 96,000'; }
+  // E
+  { const p1 = cl((t - 57.8) / .45), p2 = cl((t - 58.9) / .45); show($('e1'), p1, (1 - ez(p1)) * 60); show($('e2'), p2, (1 - ez(p2)) * 60); stampIn($('stampE'), 60.2, t); }
+  // F
+  document.querySelectorAll('.kpi.f').forEach((k, i) => { const p = cl((t - 63.6 - i * .5) / .35); show(k, p, (1 - ez(p)) * 40); });
+  // G
+  [['g1', 69.0], ['g2', 69.8], ['g3', 70.8], ['g4', 72.4], ['g5', 73.4]].forEach(([c, s]) => document.querySelectorAll('.' + c).forEach(e => { const p = cl((t - s) / .4); show(e, p, (1 - ez(p)) * 40, c === 'g4' ? .8 + .2 * back(p) : 1); }));
+  caption(t);
+  $('prog').style.width = (t / DUR * 100) + '%';
+}
+
+// preview player (the recorder calls window.renderAt instead)
+function fit() { const s = Math.min(innerWidth / 1080, (innerHeight - 70) / 1920); const f = $('fit'); f.style.width = 1080 * s + 'px'; f.style.height = 1920 * s + 'px'; $('v').style.transform = `scale(${s})`; }
+window.renderAt = t => { render(t); };
+const rec = new URLSearchParams(location.search).has('rec');
+if (rec) document.body.classList.add('rec');
+let T = 0, playing = !rec, last = performance.now();
+$('pp').onclick = () => { playing = !playing; $('pp').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); };
+$('sk').oninput = e => { T = +e.target.value; render(T); };
+function loop(now) { if (playing) { T += (now - last) / 1000; if (T > DUR) T = 0; $('sk').value = T; $('tt').textContent = T.toFixed(1) + ' s'; render(T); } last = now; requestAnimationFrame(loop); }
+document.fonts.ready.then(() => { measure(); render(0); window.ready = true; if (!rec) { fit(); addEventListener('resize', fit); requestAnimationFrame(loop); } });
+</script>
+</body></html>
